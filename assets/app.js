@@ -6,6 +6,34 @@ function createDefaultProject(name, color) {
   return { id: crypto.randomUUID(), name, color, tasks: [] };
 }
 
+function animateNumber(element, target, duration = 1000) {
+  if (!element) return;
+
+  const start = 0;
+  const startTime = performance.now();
+
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+
+    // Smooth easing
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    const value = Math.round(
+      start + (target - start) * eased
+    );
+
+    element.textContent = `${value}m`;
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+
 function createDefaultState() {
   return {
     projects: [
