@@ -452,6 +452,108 @@ function renderWeeklyReport() {
     generateWeeklyInsight(currentStats, previousStats);
 }
 
+function calculateWeeklyStats(sessions, weekStart) {
+  const totalMinutes = sessions.reduce(
+    (sum, session) => sum + session.minutes,
+    0
+  );
+
+  const studyDaysSet = new Set(
+    sessions.map(session => {
+      const date = new Date(session.completedAt);
+      return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+    })
+  );
+
+  const studyDays = studyDaysSet.size;
+
+  const averageSession = sessions.length
+    ? Math.round(totalMinutes / sessions.length)
+    : 0;
+
+  const longestStreak = calculateWeekStreak(sessions, weekStart);
+
+  // Most studied subject
+  const subjectTotals = {};
+
+  sessions.forEach(session => {
+    const name = session.projectName || 'Unknown';
+    subjectTotals[name] =
+      (subjectTotals[name] || 0) + session.minutes;
+  });
+
+  const topSubject = Object.entries(subjectTotals)
+    .sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+
+  // Most productive day
+  const dayTotals = {};
+
+  sessions.forEach(session => {
+    const date = new Date(session.completedAt);
+    const key = date.toDateString();
+
+    dayTotals[key] =
+      (dayTotals[key] || 0) + session.minutes;
+  });
+
+  let bestDay = null;
+  let bestDayMinutes = 0;
+
+  Object.entries(dayTotals).forEach(([dateString, minutes]) => {
+    if (minutes > bestDayMinutes) {
+      bestDayMinutes = minutes;
+      bestDay = new Date(dateString);
+    }
+  });
+
+  const bestDayLabel = bestDay
+    ? bestDay.toLocaleDateString([], {
+        weekday: 'long'
+      })
+    : null;
+
+  // Best study time
+  const hourTotals = {};
+
+  sessions.forEach(session => {
+    const date = new Date(session.completedAt);
+    const hour = date.getHours();
+
+    hourTotals[hour] =
+      (hourTotals[hour] || 0) + session.minutes;
+  });
+
+  let bestHour = null;
+  let bestHourMinutes = 0;
+
+  Object.entries(hourTotals).forEach(([hour, minutes]) => {
+    if (minutes > bestHourMinutes) {
+      bestHourMinutes = minutes;
+      bestHour = Number(hour);
+    }
+  });
+
+  const bestTime = bestHour !== null
+    ? getTimeRange(bestHour)
+    : null;
+
+  // Tasks
+  const taskStats = calculateWeeklyTaskStats(weekStart);
+
+  return {
+    totalMinutes,
+    studyDays,
+    averageSession,
+    longestStreak,
+    topSubject,
+    bestDay: bestDayLabel,
+    bestTime,
+    tasksTotal: taskStats.total,
+    tasksOnTime: taskStats.onTime,
+    tasksPercentage: taskStats.percentage
+  };
+}
+
 function startClockLoop() {
   window.clearInterval(intervalId);
   intervalId = window.setInterval(async () => {
