@@ -465,10 +465,10 @@ function renderWeeklyReport() {
     `${formatShortDate(currentMonday)} – ${formatShortDate(currentSunday)}`;
 
   // Main statistics
-  animateNumber(
+  animateStudyDuration(
   els.reportTotalTime,
-  currentStats.totalMinutes,
-  1200);
+  currentStats.totalMinutes
+);
 
   els.reportStudyDays.textContent =
     `${currentStats.studyDays} / 7`;
