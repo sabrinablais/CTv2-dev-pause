@@ -631,6 +631,35 @@ function formatHour(hour) {
 
   return `${normalized}${suffix}`;
 }
+
+function generateWeeklyInsight(current, previous) {
+  if (current.totalMinutes === 0) {
+    return 'Complete a few study sessions this week to discover your study patterns.';
+  }
+
+  if (current.studyDays >= 5) {
+    return `You studied on ${current.studyDays} different days this week. Your consistency is becoming one of your biggest strengths.`;
+  }
+
+  if (
+    previous.totalMinutes > 0 &&
+    current.totalMinutes > previous.totalMinutes
+  ) {
+    const increase = current.totalMinutes - previous.totalMinutes;
+
+    return `You studied ${increase} more minutes than last week. You're building momentum.`;
+  }
+
+  if (current.longestStreak >= 5) {
+    return `You maintained a ${current.longestStreak}-day study streak this week. That's strong consistency.`;
+  }
+
+  if (current.topSubject) {
+    return `${current.topSubject} was your most studied subject this week.`;
+  }
+
+  return 'Keep studying throughout the week and Cégep Tracker will start identifying your personal study patterns.';
+}
 function formatChange(current, previous, unit) {
   if (previous === 0 && current === 0) {
     return '—';
