@@ -554,6 +554,81 @@ function calculateWeeklyStats(sessions, weekStart) {
   };
 }
 
+function getMonday(date) {
+  const monday = new Date(date);
+  monday.setHours(0, 0, 0, 0);
+
+  const day = monday.getDay();
+  const difference = (day + 6) % 7;
+
+  monday.setDate(monday.getDate() - difference);
+
+  return monday;
+}
+
+function formatShortDate(date) {
+  return date.toLocaleDateString([], {
+    month: 'short',
+    day: 'numeric'
+  });
+}
+
+function formatStudyDuration(minutes) {
+  if (minutes < 60) {
+    return `${minutes}m`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  const remaining = minutes % 60;
+
+  return remaining
+    ? `${hours}h ${remaining}m`
+    : `${hours}h`;
+}
+
+function getTimeRange(hour) {
+  const start = hour;
+  const end = (hour + 3) % 24;
+
+  return `${formatHour(start)}–${formatHour(end)}`;
+}
+
+function formatHour(hour) {
+  const suffix = hour >= 12 ? 'PM' : 'AM';
+  const normalized = hour % 12 || 12;
+
+  return `${normalized}${suffix}`;
+}
+
+function calculateWeekStreak(sessions, weekStart) {
+  const studiedDays = new Set(
+    sessions.map(session => {
+      const date = new Date(session.completedAt);
+      return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+    })
+  );
+
+  let longest = 0;
+  let current = 0;
+
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(weekStart);
+    date.setDate(weekStart.getDate() + i);
+
+    const key =
+      `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+
+    if (studiedDays.has(key)) {
+      current++;
+      longest = Math.max(longest, current);
+    } else {
+      current = 0;
+    }
+  }
+
+  return longest;
+}
+
 function startClockLoop() {
   window.clearInterval(intervalId);
   intervalId = window.setInterval(async () => {
