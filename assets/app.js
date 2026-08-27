@@ -51,7 +51,21 @@ const els = {
   currentStreak: document.getElementById('currentStreak'), bestStreak: document.getElementById('bestStreak'), activeDays30: document.getElementById('activeDays30'), heatmap: document.getElementById('heatmap'),
   goalForm: document.getElementById('goalForm'), goalMinutesInput: document.getElementById('goalMinutesInput'), goalRing: document.getElementById('goalRing'), goalProgressPercent: document.getElementById('goalProgressPercent'), goalProgressLabel: document.getElementById('goalProgressLabel'), goalRemaining: document.getElementById('goalRemaining'), goalMessage: document.getElementById('goalMessage'),
   sessionList: document.getElementById('sessionList'), weeklyChart: document.getElementById('weeklyChart'), soundToggle: document.getElementById('soundToggle'),
-  taskForm: document.getElementById('taskForm'), taskTitleInput: document.getElementById('taskTitleInput'), taskDueDateInput: document.getElementById('taskDueDateInput'), taskPriorityInput: document.getElementById('taskPriorityInput'), taskList: document.getElementById('taskList'), taskProjectMeta: document.getElementById('taskProjectMeta'), deadlineList: document.getElementById('deadlineList')
+  taskForm: document.getElementById('taskForm'), taskTitleInput: document.getElementById('taskTitleInput'), taskDueDateInput: document.getElementById('taskDueDateInput'), taskPriorityInput: document.getElementById('taskPriorityInput'), taskList: document.getElementById('taskList'), taskProjectMeta: document.getElementById('taskProjectMeta'), deadlineList: document.getElementById('deadlineList').
+  reportDateRange: document.getElementById('reportDateRange'),
+  reportTotalTime: document.getElementById('reportTotalTime'),
+  reportStudyDays: document.getElementById('reportStudyDays'),
+  reportAverageSession: document.getElementById('reportAverageSession'),
+  reportLongestStreak: document.getElementById('reportLongestStreak'),
+  reportTopSubject: document.getElementById('reportTopSubject'),
+  reportBestDay: document.getElementById('reportBestDay'),
+  reportBestTime: document.getElementById('reportBestTime'),
+  reportTasksOnTime: document.getElementById('reportTasksOnTime'),
+  reportTimeChange: document.getElementById('reportTimeChange'),
+  reportDaysChange: document.getElementById('reportDaysChange'),
+  reportSessionChange: document.getElementById('reportSessionChange'),
+  reportTaskChange: document.getElementById('reportTaskChange'),
+  reportInsight: document.getElementById('reportInsight'),
 };
 
 init();
