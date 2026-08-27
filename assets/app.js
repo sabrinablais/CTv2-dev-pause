@@ -849,6 +849,31 @@ function getThisWeekMinutes() {
   const monday = new Date(now); monday.setHours(0,0,0,0); monday.setDate(now.getDate() - diffToMonday);
   return state.sessions.filter((session) => new Date(session.completedAt) >= monday).reduce((sum, session) => sum + session.minutes, 0);
 }
+
+function animateStudyDuration(element, targetMinutes, duration = 1200) {
+  if (!element) return;
+
+  const startTime = performance.now();
+
+  function update(currentTime) {
+    const progress = Math.min(
+      (currentTime - startTime) / duration,
+      1
+    );
+
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.round(targetMinutes * eased);
+
+    element.textContent = formatStudyDuration(value);
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
 function ensureAudioContext() { if (!audioContext) { const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; audioContext = new Ctx(); } if (audioContext && audioContext.state === 'suspended') audioContext.resume(); }
 function playAlarm() { if (!state.settings.soundEnabled) return; try { ensureAudioContext(); if (!audioContext) return; const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain(); oscillator.type = 'square'; oscillator.frequency.value = 880; gain.gain.value = 0.3; oscillator.connect(gain); gain.connect(audioContext.destination); const now = audioContext.currentTime; oscillator.start(now); oscillator.stop(now + 0.4); } catch (e) { console.warn('Could not play alarm sound', e); } }
 function applyTheme() { let theme = state.settings.theme; if (theme === 'system') theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', theme); els.themeToggle.setAttribute('aria-label', `Theme: ${state.settings.theme}`); els.themeIcon.innerHTML = theme === 'dark' ? '<path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/><circle cx="12" cy="12" r="4"></circle>' : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'; }
