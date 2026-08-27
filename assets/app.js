@@ -238,8 +238,23 @@ function sanitizeTask(task) {
   if (!task || typeof task !== 'object') return null;
   const title = typeof task.title === 'string' ? task.title.trim() : '';
   if (!title) return null;
-  return { id: typeof task.id === 'string' ? task.id : crypto.randomUUID(), title, completed: Boolean(task.completed), createdAt: typeof task.createdAt === 'string' ? task.createdAt : new Date().toISOString(), dueDate: typeof task.dueDate === 'string' && task.dueDate ? task.dueDate : null, priority: ['low', 'medium', 'high'].includes(task.priority) ? task.priority : 'medium' };
-}
+  return {
+  id: typeof task.id === 'string' ? task.id : crypto.randomUUID(),
+  title,
+  completed: Boolean(task.completed),
+  createdAt: typeof task.createdAt === 'string'
+    ? task.createdAt
+    : new Date().toISOString(),
+  completedAt: typeof task.completedAt === 'string'
+    ? task.completedAt
+    : null,
+  dueDate: typeof task.dueDate === 'string' && task.dueDate
+    ? task.dueDate
+    : null,
+  priority: ['low', 'medium', 'high'].includes(task.priority)
+    ? task.priority
+    : 'medium'
+};}
 
 function sanitizeSession(session) {
   if (!session || typeof session !== 'object' || !Number.isFinite(Number(session.minutes))) return null;
