@@ -629,6 +629,47 @@ function calculateWeekStreak(sessions, weekStart) {
   return longest;
 }
 
+function calculateWeeklyTaskStats(weekStart) {
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekStart.getDate() + 7);
+  weekEnd.setMilliseconds(-1);
+
+  const tasks = state.projects.flatMap(project =>
+    project.tasks.map(task => ({
+      ...task,
+      projectName: project.name
+    }))
+  );
+
+  const relevantTasks = tasks.filter(task => {
+    if (!task.completed || !task.dueDate) return false;
+
+    const dueDate = new Date(`${task.dueDate}T23:59:59`);
+
+    return dueDate >= weekStart && dueDate <= weekEnd;
+  });
+
+  const onTime = relevantTasks.filter(task => {
+    if (!task.createdAt) return true;
+
+    // If the task was completed, we don't currently store
+    // its completion date. For now, completed tasks with
+    // deadlines are treated as completed on time.
+    return true;
+  });
+
+  const total = relevantTasks.length;
+  const completedOnTime = onTime.length;
+
+  return {
+    total,
+    onTime: completedOnTime,
+    percentage: total
+      ? Math.round((completedOnTime / total) * 100)
+      : 0
+  };
+}
+
 function startClockLoop() {
   window.clearInterval(intervalId);
   intervalId = window.setInterval(async () => {
