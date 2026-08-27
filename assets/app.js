@@ -362,7 +362,16 @@ function renderTasks() {
   if (!activeProject.tasks.length) return els.taskList.innerHTML = '<div class="empty-state">No tasks yet for this project. Add one above to start planning your work.</div>';
   const tasks = activeProject.tasks.slice().sort((a, b) => Number(a.completed) - Number(b.completed) || compareDueDates(a.dueDate, b.dueDate));
   els.taskList.innerHTML = tasks.map((task) => `<article class="task-card ${task.completed ? 'completed' : ''}"><button class="task-check ${task.completed ? 'is-complete' : ''}" data-task-toggle="${task.id}" type="button" aria-label="Mark task ${task.completed ? 'incomplete' : 'complete'}"></button><div class="task-main"><div class="task-topline"><span class="task-title">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${capitalize(task.priority)}</span></div><div class="task-meta">${formatTaskMeta(task)}</div></div><div class="task-actions"><button class="mini-btn" data-task-edit="${task.id}" type="button">Edit</button><button class="mini-btn warn" data-task-delete="${task.id}" type="button">Delete</button></div></article>`).join('');
-  els.taskList.querySelectorAll('[data-task-toggle]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskToggle); if (!task) return; task.completed = !task.completed; renderAll(); await persistState(); }));
+  els.taskList.querySelectorAll('[data-task-toggle]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskToggle); if (!task) task.completed = !task.completed;
+
+if (task.completed) {
+  task.completedAt = new Date().toISOString();
+} else {
+  task.completedAt = null;
+}
+
+renderAll();
+await persistState(); }));
   els.taskList.querySelectorAll('[data-task-delete]').forEach((button) => button.addEventListener('click', async () => { activeProject.tasks = activeProject.tasks.filter((task) => task.id !== button.dataset.taskDelete); renderAll(); await persistState(); }));
   els.taskList.querySelectorAll('[data-task-edit]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskEdit); if (!task) return; const nextTitle = prompt('Edit task name', task.title)?.trim(); if (!nextTitle) return; task.title = nextTitle; const nextDueDate = prompt('Edit deadline (YYYY-MM-DD) or leave blank to remove', task.dueDate || '')?.trim(); task.dueDate = nextDueDate || null; const nextPriority = prompt('Priority: low, medium, or high', task.priority)?.trim().toLowerCase(); if (['low', 'medium', 'high'].includes(nextPriority)) task.priority = nextPriority; renderAll(); await persistState(); }));
 }
