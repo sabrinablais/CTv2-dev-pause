@@ -134,7 +134,15 @@ function bindEvents() {
     if (!activeProject) return alert('Select or create a project first.');
     const title = els.taskTitleInput.value.trim();
     if (!title) return;
-    activeProject.tasks.unshift({ id: crypto.randomUUID(), title, completed: false, createdAt: new Date().toISOString(), dueDate: els.taskDueDateInput.value || null, priority: els.taskPriorityInput.value || 'medium' });
+    activeProject.tasks.unshift({
+  id: crypto.randomUUID(),
+  title,
+  completed: false,
+  createdAt: new Date().toISOString(),
+  completedAt: null,
+  dueDate: els.taskDueDateInput.value || null,
+  priority: els.taskPriorityInput.value || 'medium'
+});
     els.taskForm.reset();
     els.taskPriorityInput.value = 'medium';
     renderAll();
