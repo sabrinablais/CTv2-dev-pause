@@ -362,6 +362,96 @@ function renderWeeklyChart() {
   els.weeklyChart.innerHTML = totals.map(({ date, total }) => `<div class="day-column"><div class="day-minutes">${total}m</div><div class="day-bar-wrap"><div class="day-bar" style="height:${Math.max(8, (total / max) * 180)}px;"></div></div><div class="day-label">${date.toLocaleDateString([], { weekday: 'short' })}</div></div>`).join('');
 }
 
+function renderWeeklyReport() {
+  if (!els.reportTotalTime) return;
+
+  const now = new Date();
+
+  // Monday → Sunday
+  const currentMonday = getMonday(now);
+  const currentSunday = new Date(currentMonday);
+  currentSunday.setDate(currentMonday.getDate() + 6);
+  currentSunday.setHours(23, 59, 59, 999);
+
+  // Previous Monday → Sunday
+  const previousMonday = new Date(currentMonday);
+  previousMonday.setDate(currentMonday.getDate() - 7);
+
+  const previousSunday = new Date(currentMonday);
+  previousSunday.setMilliseconds(-1);
+
+  const currentSessions = state.sessions.filter(session => {
+    const date = new Date(session.completedAt);
+    return date >= currentMonday && date <= currentSunday;
+  });
+
+  const previousSessions = state.sessions.filter(session => {
+    const date = new Date(session.completedAt);
+    return date >= previousMonday && date <= previousSunday;
+  });
+
+  const currentStats = calculateWeeklyStats(
+    currentSessions,
+    currentMonday
+  );
+
+  const previousStats = calculateWeeklyStats(
+    previousSessions,
+    previousMonday
+  );
+
+  // Date range
+  els.reportDateRange.textContent =
+    `${formatShortDate(currentMonday)} – ${formatShortDate(currentSunday)}`;
+
+  // Main statistics
+  els.reportTotalTime.textContent =
+    formatStudyDuration(currentStats.totalMinutes);
+
+  els.reportStudyDays.textContent =
+    `${currentStats.studyDays} / 7`;
+
+  els.reportAverageSession.textContent =
+    `${currentStats.averageSession}m`;
+
+  els.reportLongestStreak.textContent =
+    `${currentStats.longestStreak} day${currentStats.longestStreak === 1 ? '' : 's'} 🔥`;
+
+  els.reportTopSubject.textContent =
+    currentStats.topSubject || '—';
+
+  els.reportBestDay.textContent =
+    currentStats.bestDay || '—';
+
+  els.reportBestTime.textContent =
+    currentStats.bestTime || '—';
+
+  els.reportTasksOnTime.textContent =
+    currentStats.tasksTotal > 0
+      ? `${currentStats.tasksOnTime} / ${currentStats.tasksTotal} (${currentStats.tasksPercentage}%)`
+      : 'No tasks';
+
+  // Comparisons
+  els.reportTimeChange.textContent =
+    formatChange(currentStats.totalMinutes, previousStats.totalMinutes, 'min');
+
+  els.reportDaysChange.textContent =
+    formatChange(currentStats.studyDays, previousStats.studyDays, 'day');
+
+  els.reportSessionChange.textContent =
+    formatChange(currentStats.averageSession, previousStats.averageSession, 'min');
+
+  els.reportTaskChange.textContent =
+    formatPercentageChange(
+      currentStats.tasksPercentage,
+      previousStats.tasksPercentage
+    );
+
+  // Personalized insight
+  els.reportInsight.textContent =
+    generateWeeklyInsight(currentStats, previousStats);
+}
+
 function startClockLoop() {
   window.clearInterval(intervalId);
   intervalId = window.setInterval(async () => {
