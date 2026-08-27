@@ -186,3 +186,92 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(i
 .tab-panel.active {
   display: block;
 }
+.weekly-report-grid {
+  margin-top: 1.5rem;
+}
+
+.weekly-report-panel {
+  width: 100%;
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.report-stats .stat-card {
+  min-height: 100px;
+}
+
+.report-stats .stat-card strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.report-comparison {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.comparison-grid > div {
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--color-surface-alt);
+}
+
+.comparison-grid span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin-bottom: 0.35rem;
+}
+
+.comparison-grid strong {
+  font-size: 1rem;
+}
+
+.report-insight {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: var(--color-surface-alt);
+}
+
+.report-insight-icon {
+  font-size: 1.5rem;
+}
+
+.report-insight p:last-child {
+  margin: 0.25rem 0 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .report-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .comparison-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .report-stats,
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
