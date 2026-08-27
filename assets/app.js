@@ -245,7 +245,17 @@ function setTimerSettings(focusMinutes, breakMinutes) {
 }
 
 function renderAll() {
-  renderProjects(); renderTimer(); renderStats(); renderHeatmapAndStreaks(); renderGoal(); renderTasks(); renderDeadlines(); renderSessions(); renderWeeklyChart();
+  renderProjects();
+  renderTimer();
+  renderStats();
+  renderHeatmapAndStreaks();
+  renderGoal();
+  renderTasks();
+  renderDeadlines();
+  renderSessions();
+  renderWeeklyChart();
+  renderWeeklyReport();
+
   if (els.soundToggle) els.soundToggle.checked = state.settings.soundEnabled !== false;
   if (els.goalMinutesInput) els.goalMinutesInput.value = state.settings.weeklyGoalMinutes;
 }
