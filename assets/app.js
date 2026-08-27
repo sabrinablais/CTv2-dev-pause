@@ -631,6 +631,41 @@ function formatHour(hour) {
 
   return `${normalized}${suffix}`;
 }
+function formatChange(current, previous, unit) {
+  if (previous === 0 && current === 0) {
+    return '—';
+  }
+
+  if (previous === 0) {
+    return `↑ ${current}${unit}`;
+  }
+
+  const difference = current - previous;
+
+  if (difference === 0) {
+    return '→ Same';
+  }
+
+  return difference > 0
+    ? `↑ ${difference}${unit}`
+    : `↓ ${Math.abs(difference)}${unit}`;
+}
+
+function formatPercentageChange(current, previous) {
+  if (previous === 0 && current === 0) {
+    return '—';
+  }
+
+  const difference = current - previous;
+
+  if (difference === 0) {
+    return '→ Same';
+  }
+
+  return difference > 0
+    ? `↑ ${difference}%`
+    : `↓ ${Math.abs(difference)}%`;
+}
 
 function calculateWeekStreak(sessions, weekStart) {
   const studiedDays = new Set(
