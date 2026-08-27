@@ -674,20 +674,18 @@ function calculateWeeklyTaskStats(weekStart) {
   );
 
   const relevantTasks = tasks.filter(task => {
-    if (!task.completed || !task.dueDate) return false;
+    if (!task.completed || !task.dueDate || !task.completedAt) return false;
 
-    const dueDate = new Date(`${task.dueDate}T23:59:59`);
+    const completedDate = new Date(task.completedAt);
 
-    return dueDate >= weekStart && dueDate <= weekEnd;
+    return completedDate >= weekStart && completedDate <= weekEnd;
   });
 
   const onTime = relevantTasks.filter(task => {
-    if (!task.createdAt) return true;
+    const dueDate = new Date(`${task.dueDate}T23:59:59`);
+    const completedDate = new Date(task.completedAt);
 
-    // If the task was completed, we don't currently store
-    // its completion date. For now, completed tasks with
-    // deadlines are treated as completed on time.
-    return true;
+    return completedDate <= dueDate;
   });
 
   const total = relevantTasks.length;
