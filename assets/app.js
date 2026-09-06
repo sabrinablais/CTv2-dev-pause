@@ -5,12 +5,13 @@ const STATE_KEY = 'main';
 // --- Firebase config -------------------------------------------------
 // Replace with the values from Firebase Console > Project settings > General > Your apps.
 const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.appspot.com',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: "AIzaSyBNewv0WH02w8-Dtv52NQ10oW9baTiOo-k",
+  authDomain: "cegep-tracker.firebaseapp.com",
+  projectId: "cegep-tracker",
+  storageBucket: "cegep-tracker.firebasestorage.app",
+  messagingSenderId: "599905927249",
+  appId: "1:599905927249:web:4fc302ca700c5285ce3870",
+  measurementId: "G-NG3LXZM9FL"
 };
 
 firebase.initializeApp(firebaseConfig);
@@ -33,7 +34,7 @@ function createDefaultState() {
     projects: [
       createDefaultProject('Biology', '#01696f'),
       createDefaultProject('Chemistry', '#437a22'),
-      createDefaultProject('Essay Writing', '#a12c7b')
+      createDefaultProject('English', '#a12c7b')
     ],
     sessions: [],
     settings: {
