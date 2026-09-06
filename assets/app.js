@@ -149,20 +149,23 @@ function startAuthQuotes() {
 
 async function handleAuthChange(user) {
   currentUser = user;
-  renderAccount();
+
+  // The screen switch is the most important thing that happens here — it must
+  // never be skipped because of an error somewhere else (missing element,
+  // network hiccup, etc.), so it runs first and unconditionally.
+  if (els.authScreen) els.authScreen.hidden = Boolean(user);
+  if (els.appShell) els.appShell.hidden = !user;
 
   if (!user) {
-    els.authScreen.hidden = false;
-    els.appShell.hidden = true;
+    safeRenderAccount();
     return;
   }
 
-  els.authScreen.hidden = true;
-  els.appShell.hidden = false;
   window.clearTimeout(quoteTimerId);
   quoteTimerId = null;
+  safeRenderAccount();
 
-  els.syncStatus.textContent = 'Syncing…';
+  if (els.syncStatus) els.syncStatus.textContent = 'Syncing…';
   try {
     const remoteSnap = await firestore.collection('userStates').doc(user.uid).get();
     if (remoteSnap.exists) {
@@ -176,24 +179,31 @@ async function handleAuthChange(user) {
       // First time this account syncs: push whatever is currently on this device up.
       await pushRemoteState();
     }
-    els.syncStatus.textContent = 'Synced.';
+    if (els.syncStatus) els.syncStatus.textContent = 'Synced.';
   } catch (error) {
     console.error('Cloud sync failed:', error);
-    els.syncStatus.textContent = 'Sync failed — check your connection.';
+    if (els.syncStatus) els.syncStatus.textContent = 'Sync failed — check your connection.';
+  }
+}
+
+function safeRenderAccount() {
+  try {
+    renderAccount();
+  } catch (error) {
+    console.error('renderAccount failed (a UI element is likely missing from index.html):', error);
   }
 }
 
 function renderAccount() {
   if (!currentUser) {
-    els.authStatus.textContent = firebaseConfigIsPlaceholder ? els.authStatus.textContent : '';
+    if (els.authStatus) els.authStatus.textContent = firebaseConfigIsPlaceholder ? els.authStatus.textContent : '';
     return;
   }
   const isGuest = currentUser.isAnonymous;
-  els.accountAvatar.hidden = !currentUser.photoURL;
-  els.accountAvatar.src = currentUser.photoURL || '';
-  els.accountName.textContent = isGuest ? 'Guest account' : (currentUser.displayName || currentUser.email || 'Signed in');
-  els.accountEmail.textContent = isGuest ? '' : (currentUser.email || '');
-  els.guestUpgrade.hidden = !isGuest;
+  if (els.accountAvatar) { els.accountAvatar.hidden = !currentUser.photoURL; els.accountAvatar.src = currentUser.photoURL || ''; }
+  if (els.accountName) els.accountName.textContent = isGuest ? 'Guest account' : (currentUser.displayName || currentUser.email || 'Signed in');
+  if (els.accountEmail) els.accountEmail.textContent = isGuest ? '' : (currentUser.email || '');
+  if (els.guestUpgrade) els.guestUpgrade.hidden = !isGuest;
 }
 
 async function signInWithGoogle() {
