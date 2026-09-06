@@ -2,8 +2,14 @@ const DB_NAME = 'study-focus-pro-db';
 const STORE_NAME = 'appState';
 const STATE_KEY = 'main';
 
-// --- Firebase config -------------------------------------------------
-// Replace with the values from Firebase Console > Project settings > General > Your apps.
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyBNewv0WH02w8-Dtv52NQ10oW9baTiOo-k",
   authDomain: "cegep-tracker.firebaseapp.com",
@@ -13,6 +19,10 @@ const firebaseConfig = {
   appId: "1:599905927249:web:4fc302ca700c5285ce3870",
   measurementId: "G-NG3LXZM9FL"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
