@@ -109,6 +109,32 @@ async function init() {
 
   startAuthQuotes();
   auth.onAuthStateChanged(handleAuthChange);
+
+  // Finishes any Google sign-in or account-link started via signInWithRedirect /
+  // linkWithRedirect below (we use redirect instead of popup because many hosts
+  // send a Cross-Origin-Opener-Policy header that silently breaks popup-based auth).
+  try {
+    const redirectResult = await auth.getRedirectResult();
+    if (redirectResult && redirectResult.user && els.authStatus) {
+      els.authStatus.textContent = '';
+    }
+  } catch (error) {
+    console.error('Google redirect sign-in failed:', error);
+    if (error.code === 'auth/credential-already-in-use' && error.credential) {
+      // Happened while linking a guest account to a Google account that already
+      // has its own data — sign into the existing Google account instead.
+      try {
+        await auth.signInWithCredential(error.credential);
+        if (els.syncStatus) els.syncStatus.textContent = 'That Google account already had its own data — signed into it instead of merging.';
+      } catch (fallbackError) {
+        console.error('Fallback sign-in failed:', fallbackError);
+        if (els.syncStatus) els.syncStatus.textContent = friendlyAuthError(fallbackError);
+      }
+    } else {
+      if (els.authStatus) els.authStatus.textContent = friendlyAuthError(error);
+      if (els.syncStatus) els.syncStatus.textContent = friendlyAuthError(error);
+    }
+  }
 }
 
 const AUTH_QUOTES = [
@@ -207,13 +233,14 @@ function renderAccount() {
 }
 
 async function signInWithGoogle() {
-  els.authStatus.textContent = 'Opening Google sign-in…';
+  if (els.authStatus) els.authStatus.textContent = 'Redirecting to Google…';
   try {
-    await auth.signInWithPopup(googleProvider);
-    els.authStatus.textContent = '';
+    await auth.signInWithRedirect(googleProvider);
+    // The page navigates away here; getRedirectResult() in init() picks up
+    // the result when the user is sent back to this page.
   } catch (error) {
     console.error('Google sign-in failed:', error);
-    els.authStatus.textContent = error.code === 'auth/popup-closed-by-user' ? '' : 'Sign-in failed. Please try again.';
+    if (els.authStatus) els.authStatus.textContent = friendlyAuthError(error);
   }
 }
 
@@ -256,16 +283,14 @@ async function continueAsGuest() {
 // document / data) instead of creating a brand-new, empty account.
 async function linkGoogleAccount() {
   if (!currentUser || !currentUser.isAnonymous) return;
+  if (els.syncStatus) els.syncStatus.textContent = 'Redirecting to Google…';
   try {
-    await currentUser.linkWithPopup(googleProvider);
+    await currentUser.linkWithRedirect(googleProvider);
+    // Page navigates away; the redirect result handler in init() finishes the
+    // link (or falls back to a plain sign-in) once the user comes back.
   } catch (error) {
     console.error('Linking Google account failed:', error);
-    if (error.code === 'auth/credential-already-in-use') {
-      els.syncStatus.textContent = 'That Google account already has its own data — signing into it instead of merging.';
-      await auth.signInWithCredential(error.credential);
-    } else {
-      els.syncStatus.textContent = 'Could not link that account.';
-    }
+    if (els.syncStatus) els.syncStatus.textContent = 'Could not link that account.';
   }
 }
 
