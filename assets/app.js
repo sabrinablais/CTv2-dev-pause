@@ -2,50 +2,21 @@ const DB_NAME = 'study-focus-pro-db';
 const STORE_NAME = 'appState';
 const STATE_KEY = 'main';
 
-// Import the functions you need from the SDKs
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// 1. Import Authentication modules
-import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
-
-// Your web app's Firebase configuration
+// --- Firebase config -------------------------------------------------
 const firebaseConfig = {
-  apiKey: "AIzaSyBNewv0WH02w8-Dtv52NQ10oW9baTiOo-k",
-  authDomain: "cegep-tracker.firebaseapp.com",
-  projectId: "cegep-tracker",
-  storageBucket: "cegep-tracker.firebasestorage.app",
-  messagingSenderId: "599905927249",
-  appId: "1:599905927249:web:4fc302ca700c5285ce3870",
-  measurementId: "G-NG3LXZM9FL"
+  apiKey: 'AIzaSyBNewv0WH02w8-Dtv52NQ10oW9baTiOo-k',
+  authDomain: 'cegep-tracker.firebaseapp.com',
+  projectId: 'cegep-tracker',
+  storageBucket: 'cegep-tracker.firebasestorage.app',
+  messagingSenderId: '599905927249',
+  appId: '1:599905927249:web:4fc302ca700c5285ce3870'
 };
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-
-// 2. Initialize Firebase Authentication and Google Provider
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
-
-// 3. Create a function to trigger the Google Sign-In popup
-export async function loginWithGoogle() {
-  try {
-    const result = await signInWithPopup(auth, provider);
-    
-    // The signed-in user info
-    const user = result.user;
-    console.log("Successfully logged in:", user);
-    return user;
-  } catch (error) {
-    console.error("Error during Google Sign-In:", error);
-  }
-}
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const firestore = firebase.firestore();
 const googleProvider = new firebase.auth.GoogleAuthProvider();
-const firebaseConfigIsPlaceholder = firebaseConfig.apiKey === 'AIzaSyBNewv0WH02w8-Dtv52NQ10oW9baTiOo-k';
+const firebaseConfigIsPlaceholder = firebaseConfig.apiKey === 'YOUR_API_KEY';
 
 let currentUser = null;
 let suppressNextPush = false; // avoids re-pushing state we just pulled from the cloud
@@ -61,7 +32,7 @@ function createDefaultState() {
     projects: [
       createDefaultProject('Biology', '#01696f'),
       createDefaultProject('Chemistry', '#437a22'),
-      createDefaultProject('English', '#a12c7b')
+      createDefaultProject('Essay Writing', '#a12c7b')
     ],
     sessions: [],
     settings: {
@@ -174,12 +145,6 @@ function startAuthQuotes() {
     typeChar();
   };
   type();
-}
-
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
 }
 
 async function handleAuthChange(user) {
