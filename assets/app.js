@@ -78,6 +78,17 @@ const els = {
   guestUpgrade: document.getElementById('guestUpgrade'), upgradeGoogleBtn: document.getElementById('upgradeGoogleBtn'), upgradeEmailForm: document.getElementById('upgradeEmailForm'), upgradeEmailInput: document.getElementById('upgradeEmailInput'), upgradePasswordInput: document.getElementById('upgradePasswordInput'), upgradeEmailBtn: document.getElementById('upgradeEmailBtn')
 };
 
+// If index.html is out of sync with this app.js, the auth gate can silently
+// fail to switch screens with no console error. Make that impossible to miss.
+if (!els.authScreen || !els.appShell) {
+  const missing = [!els.authScreen && '#authScreen', !els.appShell && '#appShell'].filter(Boolean).join(' and ');
+  console.error(`Cégep Tracker: ${missing} not found in index.html — the login screen can never switch to the dashboard. Make sure index.html matches the latest version of this file.`);
+  const banner = document.createElement('div');
+  banner.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#a12c7b;color:#fff;display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center;font-family:sans-serif;font-size:1.1rem;';
+  banner.textContent = `Configuration error: ${missing} missing from index.html. This index.html is out of date — replace it with the latest version.`;
+  document.body.appendChild(banner);
+}
+
 init();
 
 async function init() {
@@ -174,6 +185,7 @@ function startAuthQuotes() {
 }
 
 async function handleAuthChange(user) {
+  console.log('Cégep Tracker: auth state changed —', user ? `signed in as ${user.email || user.uid} (anonymous: ${user.isAnonymous})` : 'signed out');
   currentUser = user;
 
   // The screen switch is the most important thing that happens here — it must
