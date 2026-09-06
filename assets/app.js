@@ -2,14 +2,13 @@ const DB_NAME = 'study-focus-pro-db';
 const STORE_NAME = 'appState';
 const STATE_KEY = 'main';
 
-// Import the functions you need from the SDKs you need
+// Import the functions you need from the SDKs
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+// 1. Import Authentication modules
+import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 
 // Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyBNewv0WH02w8-Dtv52NQ10oW9baTiOo-k",
   authDomain: "cegep-tracker.firebaseapp.com",
@@ -24,11 +23,29 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 
+// 2. Initialize Firebase Authentication and Google Provider
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+// 3. Create a function to trigger the Google Sign-In popup
+export async function loginWithGoogle() {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    
+    // The signed-in user info
+    const user = result.user;
+    console.log("Successfully logged in:", user);
+    return user;
+  } catch (error) {
+    console.error("Error during Google Sign-In:", error);
+  }
+}
+
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const firestore = firebase.firestore();
 const googleProvider = new firebase.auth.GoogleAuthProvider();
-const firebaseConfigIsPlaceholder = firebaseConfig.apiKey === 'YOUR_API_KEY';
+const firebaseConfigIsPlaceholder = firebaseConfig.apiKey === 'AIzaSyBNewv0WH02w8-Dtv52NQ10oW9baTiOo-k';
 
 let currentUser = null;
 let suppressNextPush = false; // avoids re-pushing state we just pulled from the cloud
