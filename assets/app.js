@@ -77,9 +77,21 @@ const els = {
   sessionList: document.getElementById('sessionList'), weeklyChart: document.getElementById('weeklyChart'), soundToggle: document.getElementById('soundToggle'),
   taskForm: document.getElementById('taskForm'), taskTitleInput: document.getElementById('taskTitleInput'), taskDueDateInput: document.getElementById('taskDueDateInput'), taskPriorityInput: document.getElementById('taskPriorityInput'), taskList: document.getElementById('taskList'), taskProjectMeta: document.getElementById('taskProjectMeta'), deadlineList: document.getElementById('deadlineList'),
   signInBtn: document.getElementById('signInBtn'), signOutBtn: document.getElementById('signOutBtn'), authScreen: document.getElementById('authScreen'), appShell: document.getElementById('appShell'), accountAvatar: document.getElementById('accountAvatar'), accountName: document.getElementById('accountName'), accountEmail: document.getElementById('accountEmail'), authStatus: document.getElementById('authStatus'), syncStatus: document.getElementById('syncStatus'), authQuoteText: document.getElementById('authQuoteText'),
-  emailForm: document.getElementById('emailForm'), emailInput: document.getElementById('emailInput'), passwordInput: document.getElementById('passwordInput'), emailSignInBtn: document.getElementById('emailSignInBtn'), emailSignUpBtn: document.getElementById('emailSignUpBtn'), anonBtn: document.getElementById('anonBtn'),
-  guestUpgrade: document.getElementById('guestUpgrade'), upgradeGoogleBtn: document.getElementById('upgradeGoogleBtn'), upgradeEmailForm: document.getElementById('upgradeEmailForm'), upgradeEmailInput: document.getElementById('upgradeEmailInput'), upgradePasswordInput: document.getElementById('upgradePasswordInput'), upgradeEmailBtn: document.getElementById('upgradeEmailBtn')
-};
+  emailForm: document.getElementById('emailForm'),
+  emailInput: document.getElementById('emailInput'),
+  passwordInput: document.getElementById('passwordInput'),
+  emailSignInBtn: document.getElementById('emailSignInBtn'),
+  emailSignUpBtn: document.getElementById('emailSignUpBtn'),
+  anonBtn: document.getElementById('anonBtn'),
+  
+  passwordToggle: document.getElementById('passwordToggle'),
+  forgotPasswordBtn: document.getElementById('forgotPasswordBtn'),
+  passwordResetPanel: document.getElementById('passwordResetPanel'),
+  passwordResetForm: document.getElementById('passwordResetForm'),
+  resetEmailInput: document.getElementById('resetEmailInput'),
+  sendResetBtn: document.getElementById('sendResetBtn'),
+  backToSignInBtn: document.getElementById('backToSignInBtn'),  guestUpgrade: document.getElementById('guestUpgrade'), upgradeGoogleBtn: document.getElementById('upgradeGoogleBtn'), upgradeEmailForm: document.getElementById('upgradeEmailForm'), upgradeEmailInput: document.getElementById('upgradeEmailInput'), upgradePasswordInput: document.getElementById('upgradePasswordInput'), upgradeEmailBtn: document.getElementById('upgradeEmailBtn')
+  };
 
 // If index.html is out of sync with this app.js, the auth gate can silently
 // fail to switch screens with no console error. Make that impossible to miss.
