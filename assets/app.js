@@ -417,15 +417,43 @@ async function signUpWithEmail(email, password) {
   }
 }
 
-async function signInWithEmail(email, password) {
-  if (!email || !password) return;
-  els.authStatus.textContent = 'Signing in…';
+async function signInWithEmail(
+  email,
+  password
+) {
+  if (!email || !password) {
+    return;
+  }
+
+  const cleanEmail =
+    email.trim().toLowerCase();
+
+  if (els.authStatus) {
+    els.authStatus.textContent =
+      'Signing in…';
+  }
+
   try {
-    await auth.signInWithEmailAndPassword(email, password);
-    els.authStatus.textContent = '';
+    await auth.signInWithEmailAndPassword(
+      cleanEmail,
+      password
+    );
+
+    if (els.authStatus) {
+      els.authStatus.textContent =
+        '';
+    }
+
   } catch (error) {
-    console.error('Email sign-in failed:', error);
-    els.authStatus.textContent = friendlyAuthError(error);
+    console.error(
+      'Email sign-in failed:',
+      error
+    );
+
+    if (els.authStatus) {
+      els.authStatus.textContent =
+        friendlyAuthError(error);
+    }
   }
 }
 
