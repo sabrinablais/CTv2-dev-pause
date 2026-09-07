@@ -647,11 +647,23 @@ async function pushRemoteState() {
 // Debounce cloud writes so rapid local changes (e.g. the timer ticking) don't
 // trigger a Firestore write every second.
 function schedulePush() {
-  if (!currentUser) return;
-  window.clearTimeout(pushTimeoutId);
-  pushTimeoutId = window.setTimeout(pushRemoteState, 1500);
-}
+  if (
+    !currentUser ||
+    currentUser.isAnonymous
+  ) {
+    return;
+  }
 
+  window.clearTimeout(
+    pushTimeoutId
+  );
+
+  pushTimeoutId =
+    window.setTimeout(
+      pushRemoteState,
+      1500
+    );
+}
 function initTabs() {
   const tabs = document.querySelectorAll('.tab-btn');
   const panels = document.querySelectorAll('.tab-panel');
