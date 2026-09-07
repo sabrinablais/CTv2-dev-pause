@@ -600,20 +600,47 @@ async function signOutUser() {
 }
 
 async function pushRemoteState() {
-  if (!currentUser) return;
-  if (suppressNextPush) { suppressNextPush = false; return; }
+  // Guests never write to Firestore.
+  if (
+    !currentUser ||
+    currentUser.isAnonymous
+  ) {
+    return;
+  }
+
+  if (suppressNextPush) {
+    suppressNextPush = false;
+    return;
+  }
+
   try {
-    await firestore.collection('userStates').doc(currentUser.uid).set({
-      projects: state.projects,
-      sessions: state.sessions,
-      settings: state.settings,
-      timer: state.timer,
-      updatedAt: new Date().toISOString()
-    });
-    if (els.syncStatus) els.syncStatus.textContent = 'Synced.';
+    await firestore
+      .collection('userStates')
+      .doc(currentUser.uid)
+      .set({
+        projects: state.projects,
+        sessions: state.sessions,
+        settings: state.settings,
+        timer: state.timer,
+        updatedAt:
+          new Date().toISOString()
+      });
+
+    if (els.syncStatus) {
+      els.syncStatus.textContent =
+        'Synced.';
+    }
+
   } catch (error) {
-    console.error('Cloud push failed:', error);
-    if (els.syncStatus) els.syncStatus.textContent = 'Sync failed — check your connection.';
+    console.error(
+      'Cloud push failed:',
+      error
+    );
+
+    if (els.syncStatus) {
+      els.syncStatus.textContent =
+        'Sync failed — check your connection.';
+    }
   }
 }
 
