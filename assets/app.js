@@ -1121,24 +1121,183 @@ function playAlarm() { if (!state.settings.soundEnabled) return; try { ensureAud
 function applyTheme() { let theme = state.settings.theme; if (theme === 'system') theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', theme); els.themeToggle.setAttribute('aria-label', `Theme: ${state.settings.theme}`); els.themeIcon.innerHTML = theme === 'dark' ? '<path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/><circle cx="12" cy="12" r="4"></circle>' : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'; }
 function exportBackup() { state.settings.lastBackupAt = new Date().toISOString(); const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'study-focus-backup.json'; a.click(); URL.revokeObjectURL(url); }
 async function hydrateState() {
-  try {
-    const saved = await loadState();
-    if (!saved) {
-      replaceState(createDefaultState());
-      return true;
-    }
-    replaceState(buildSanitizedState(saved));
-    return true;
-  } catch (error) {
-    console.error('Failed to hydrate state from IndexedDB:', error);
-    return false;
-  }
+  // Start with a clean in-memory state.
+  // Firebase will load the correct account-specific state
+  // once authentication has finished resolving.
+  replaceState(
+    createDefaultState()
+  );
+
+  return false;
 }
-async function persistState() { await saveState({ projects: state.projects, sessions: state.sessions, settings: state.settings, timer: state.timer }); schedulePush(); }
-function openDatabase() { if (dbPromise) return dbPromise; dbPromise = new Promise((resolve, reject) => { const request = indexedDB.open(DB_NAME, 1); request.onupgradeneeded = () => { const db = request.result; if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME); }; request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); }); return dbPromise; }
-async function saveState(data) { const db = await openDatabase(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, 'readwrite'); tx.objectStore(STORE_NAME).put(data, STATE_KEY); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
-async function loadState() { const db = await openDatabase(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, 'readonly'); const request = tx.objectStore(STORE_NAME).get(STATE_KEY); request.onsuccess = () => resolve(request.result || null); request.onerror = () => reject(request.error); }); }
-async function clearSavedState() { const db = await openDatabase(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, 'readwrite'); tx.objectStore(STORE_NAME).delete(STATE_KEY); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
+
+
+function getPersistableState() {
+  return {
+    projects: state.projects,
+    sessions: state.sessions,
+    settings: state.settings,
+    timer: state.timer
+  };
+}
+
+
+async function persistState() {
+  await saveState(
+    getPersistableState(),
+    activeStateKey
+  );
+
+  schedulePush();
+}
+
+
+function openDatabase() {
+  if (dbPromise) {
+    return dbPromise;
+  }
+
+  dbPromise =
+    new Promise(
+      (resolve, reject) => {
+        const request =
+          indexedDB.open(
+            DB_NAME,
+            1
+          );
+
+        request.onupgradeneeded =
+          () => {
+            const db =
+              request.result;
+
+            if (
+              !db.objectStoreNames.contains(
+                STORE_NAME
+              )
+            ) {
+              db.createObjectStore(
+                STORE_NAME
+              );
+            }
+          };
+
+        request.onsuccess =
+          () =>
+            resolve(
+              request.result
+            );
+
+        request.onerror =
+          () =>
+            reject(
+              request.error
+            );
+      }
+    );
+
+  return dbPromise;
+}
+
+
+async function saveState(
+  data,
+  key = activeStateKey
+) {
+  const db =
+    await openDatabase();
+
+  return new Promise(
+    (resolve, reject) => {
+      const tx =
+        db.transaction(
+          STORE_NAME,
+          'readwrite'
+        );
+
+      tx.objectStore(
+        STORE_NAME
+      ).put(
+        data,
+        key
+      );
+
+      tx.oncomplete =
+        () => resolve();
+
+      tx.onerror =
+        () => reject(
+          tx.error
+        );
+    }
+  );
+}
+
+
+async function loadState(
+  key = activeStateKey
+) {
+  const db =
+    await openDatabase();
+
+  return new Promise(
+    (resolve, reject) => {
+      const tx =
+        db.transaction(
+          STORE_NAME,
+          'readonly'
+        );
+
+      const request =
+        tx.objectStore(
+          STORE_NAME
+        ).get(key);
+
+      request.onsuccess =
+        () =>
+          resolve(
+            request.result ||
+            null
+          );
+
+      request.onerror =
+        () =>
+          reject(
+            request.error
+          );
+    }
+  );
+}
+
+
+async function clearSavedState(
+  key = activeStateKey
+) {
+  const db =
+    await openDatabase();
+
+  return new Promise(
+    (resolve, reject) => {
+      const tx =
+        db.transaction(
+          STORE_NAME,
+          'readwrite'
+        );
+
+      tx.objectStore(
+        STORE_NAME
+      ).delete(key);
+
+      tx.oncomplete =
+        () => resolve();
+
+      tx.onerror =
+        () => reject(
+          tx.error
+        );
+    }
+  );
+}
 function formatTime(totalSeconds) { const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0'); const seconds = String(totalSeconds % 60).padStart(2, '0'); return `${minutes}:${seconds}`; }
 function formatDateTime(value) { return new Date(value).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
 function formatDate(value) { return new Date(`${value}T00:00:00`).toLocaleDateString([], { month: 'short', day: 'numeric' }); }
