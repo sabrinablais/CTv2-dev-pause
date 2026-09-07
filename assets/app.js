@@ -637,6 +637,111 @@ function bindEvents() {
     );
   }
 );
+// -----------------------------------------------------------
+// PASSWORD VISIBILITY
+// -----------------------------------------------------------
+
+els.passwordToggle?.addEventListener(
+  'click',
+  () => {
+    const showing =
+      els.passwordInput.type ===
+      'text';
+
+    els.passwordInput.type =
+      showing
+        ? 'password'
+        : 'text';
+
+    els.passwordToggle.setAttribute(
+      'aria-label',
+      showing
+        ? 'Show password'
+        : 'Hide password'
+    );
+
+    els.passwordToggle.setAttribute(
+      'title',
+      showing
+        ? 'Show password'
+        : 'Hide password'
+    );
+  }
+);
+
+
+// -----------------------------------------------------------
+// FORGOT PASSWORD
+// -----------------------------------------------------------
+
+els.forgotPasswordBtn?.addEventListener(
+  'click',
+  () => {
+    if (
+      els.resetEmailInput &&
+      els.emailInput
+    ) {
+      els.resetEmailInput.value =
+        els.emailInput.value.trim();
+    }
+
+    if (els.passwordResetPanel) {
+      els.passwordResetPanel.hidden =
+        false;
+    }
+
+    if (els.emailForm) {
+      els.emailForm.hidden =
+        true;
+    }
+
+    if (els.authStatus) {
+      els.authStatus.textContent =
+        '';
+    }
+  }
+);
+
+
+// -----------------------------------------------------------
+// BACK TO SIGN IN
+// -----------------------------------------------------------
+
+els.backToSignInBtn?.addEventListener(
+  'click',
+  () => {
+    if (els.passwordResetPanel) {
+      els.passwordResetPanel.hidden =
+        true;
+    }
+
+    if (els.emailForm) {
+      els.emailForm.hidden =
+        false;
+    }
+
+    if (els.authStatus) {
+      els.authStatus.textContent =
+        '';
+    }
+  }
+);
+
+
+// -----------------------------------------------------------
+// SEND PASSWORD RESET
+// -----------------------------------------------------------
+
+els.passwordResetForm?.addEventListener(
+  'submit',
+  (event) => {
+    event.preventDefault();
+
+    sendPasswordReset(
+      els.resetEmailInput.value
+    );
+  }
+);
 
 els.emailSignUpBtn?.addEventListener(
   'click',
