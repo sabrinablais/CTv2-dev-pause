@@ -25,6 +25,12 @@ let currentUser = null;
 let suppressNextPush = false; // avoids re-pushing state we just pulled from the cloud
 let pushTimeoutId = null;
 let quoteTimerId = null;
+// Bumped every time handleAuthChange runs. If the user switches accounts again
+// (e.g. sign out -> guest) while an earlier call is still awaiting Firestore/
+// IndexedDB, the earlier call's generation goes stale and it must NOT apply
+// its (now outdated) result — otherwise the old account's data can overwrite
+// the new one's, which is exactly the "guest inherits my data" bug.
+let authGeneration = 0;
 
 function createDefaultProject(name, color) {
   return { id: crypto.randomUUID(), name, color, tasks: [] };
@@ -132,11 +138,8 @@ async function init() {
 
   startAuthQuotes();
   auth.onAuthStateChanged(handleAuthChange);
+}
 
-  // Finishes any Google sign-in or account-link started via signInWithRedirect /
-  // linkWithRedirect below (we use redirect instead of popup because many hosts
-  // send a Cross-Origin-Opener-Policy header that silently breaks popup-based auth).
-  
 const AUTH_QUOTES = [
   'Small sessions. Big progress.',
   'Discipline beats motivation.',
@@ -174,6 +177,8 @@ function startAuthQuotes() {
 }
 
 async function handleAuthChange(user) {
+  const myGeneration = ++authGeneration;
+
   console.log(
     'Cégep Tracker: auth state changed —',
     user
@@ -238,6 +243,10 @@ async function handleAuthChange(user) {
         activeStateKey
       );
 
+    // A newer sign-in/sign-out happened while this was loading — the result
+    // belongs to an account that's no longer active, so discard it.
+    if (myGeneration !== authGeneration) return;
+
     if (guestState) {
       replaceState(
         buildSanitizedState(
@@ -296,6 +305,10 @@ async function handleAuthChange(user) {
         .collection('userStates')
         .doc(user.uid)
         .get();
+
+    // A newer sign-in/sign-out happened while this was loading — the result
+    // belongs to an account that's no longer active, so discard it.
+    if (myGeneration !== authGeneration) return;
 
     if (remoteSnap.exists) {
       // Existing account:
