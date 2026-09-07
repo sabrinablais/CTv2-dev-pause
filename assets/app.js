@@ -526,6 +526,44 @@ function friendlyAuthError(error) {
   );
 }
 
+async function sendPasswordReset(email) {
+  const cleanEmail =
+    (email || '')
+      .trim()
+      .toLowerCase();
+
+  if (!cleanEmail) {
+    return;
+  }
+
+  if (els.authStatus) {
+    els.authStatus.textContent =
+      'Sending reset link…';
+  }
+
+  try {
+    await auth.sendPasswordResetEmail(
+      cleanEmail
+    );
+
+    if (els.authStatus) {
+      els.authStatus.textContent =
+        'Password reset link sent. Check your email.';
+    }
+
+  } catch (error) {
+    console.error(
+      'Password reset failed:',
+      error
+    );
+
+    if (els.authStatus) {
+      els.authStatus.textContent =
+        friendlyAuthError(error);
+    }
+  }
+}
+  
 async function signOutUser() {
   await auth.signOut();
 }
