@@ -440,18 +440,35 @@ async function continueAsGuest() {
 // Upgrading a guest account keeps the same uid (and therefore the same Firestore
 // document / data) instead of creating a brand-new, empty account.
 async function linkGoogleAccount() {
-  if (!currentUser || !currentUser.isAnonymous) return;
-  if (els.syncStatus) els.syncStatus.textContent = 'Redirecting to Google…';
+  if (
+    !currentUser ||
+    !currentUser.isAnonymous
+  ) {
+    return;
+  }
+
+  if (els.syncStatus) {
+    els.syncStatus.textContent =
+      'Opening Google…';
+  }
+
   try {
-    await currentUser.linkWithRedirect(googleProvider);
-    // Page navigates away; the redirect result handler in init() finishes the
-    // link (or falls back to a plain sign-in) once the user comes back.
+    await currentUser.linkWithPopup(
+      googleProvider
+    );
+
   } catch (error) {
-    console.error('Linking Google account failed:', error);
-    if (els.syncStatus) els.syncStatus.textContent = 'Could not link that account.';
+    console.error(
+      'Linking Google account failed:',
+      error
+    );
+
+    if (els.syncStatus) {
+      els.syncStatus.textContent =
+        friendlyAuthError(error);
+    }
   }
 }
-
 async function linkEmailAccount(email, password) {
   if (!currentUser || !currentUser.isAnonymous || !email || !password) return;
   try {
