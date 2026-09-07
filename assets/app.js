@@ -107,7 +107,7 @@ if (!els.authScreen || !els.appShell) {
 init();
 
 async function init() {
-  const didLoad = await hydrateState();
+  await hydrateState();
 
   if (typeof state.settings.soundEnabled !== 'boolean') state.settings.soundEnabled = true;
   if (!Number.isFinite(Number(state.settings.weeklyGoalMinutes))) state.settings.weeklyGoalMinutes = 300;
