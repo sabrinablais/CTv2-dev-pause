@@ -174,42 +174,197 @@ function startAuthQuotes() {
 }
 
 async function handleAuthChange(user) {
-  console.log('Cégep Tracker: auth state changed —', user ? `signed in as ${user.email || user.uid} (anonymous: ${user.isAnonymous})` : 'signed out');
+  console.log(
+    'Cégep Tracker: auth state changed —',
+    user
+      ? `signed in as ${user.email || user.uid} (anonymous: ${user.isAnonymous})`
+      : 'signed out'
+  );
+
   currentUser = user;
 
-  // The screen switch is the most important thing that happens here — it must
-  // never be skipped because of an error somewhere else (missing element,
-  // network hiccup, etc.), so it runs first and unconditionally.
-  if (els.authScreen) els.authScreen.hidden = Boolean(user);
-  if (els.appShell) els.appShell.hidden = !user;
+  // Show the correct screen immediately.
+  if (els.authScreen) {
+    els.authScreen.hidden = Boolean(user);
+  }
+
+  if (els.appShell) {
+    els.appShell.hidden = !user;
+  }
+
+  // -----------------------------------------------------------
+  // SIGNED OUT
+  // -----------------------------------------------------------
 
   if (!user) {
+    window.clearTimeout(pushTimeoutId);
+    pushTimeoutId = null;
+
+    stopRunningTimer();
+
+    // Never keep the previous user's data in memory.
+    activeStateKey = 'guest:local';
+    suppressNextPush = false;
+
+    replaceState(
+      createDefaultState()
+    );
+
+    renderAll();
     safeRenderAccount();
+
+    if (els.syncStatus) {
+      els.syncStatus.textContent = '';
+    }
+
     return;
   }
 
   window.clearTimeout(quoteTimerId);
   quoteTimerId = null;
+
   safeRenderAccount();
 
-  if (els.syncStatus) els.syncStatus.textContent = 'Syncing…';
-  try {
-    const remoteSnap = await firestore.collection('userStates').doc(user.uid).get();
-    if (remoteSnap.exists) {
-      // A cloud backup already exists for this account: it becomes the source of truth
-      // on this device. (Simple last-writer-wins — no merge across devices.)
-      suppressNextPush = true;
-      replaceState(buildSanitizedState(remoteSnap.data()));
-      renderAll();
-      await saveState({ projects: state.projects, sessions: state.sessions, settings: state.settings, timer: state.timer });
+  // -----------------------------------------------------------
+  // GUEST ACCOUNT
+  // -----------------------------------------------------------
+
+  if (user.isAnonymous) {
+    activeStateKey =
+      `guest:${user.uid}`;
+
+    const guestState =
+      await loadState(
+        activeStateKey
+      );
+
+    if (guestState) {
+      replaceState(
+        buildSanitizedState(
+          guestState
+        )
+      );
     } else {
-      // First time this account syncs: push whatever is currently on this device up.
+      replaceState(
+        createDefaultState()
+      );
+    }
+
+    if (
+      !state.timer.activeProjectId &&
+      state.projects[0]
+    ) {
+      state.timer.activeProjectId =
+        state.projects[0].id;
+    }
+
+    renderAll();
+
+    await saveState(
+      {
+        projects: state.projects,
+        sessions: state.sessions,
+        settings: state.settings,
+        timer: state.timer
+      },
+      activeStateKey
+    );
+
+    if (els.syncStatus) {
+      els.syncStatus.textContent =
+        'Guest mode — saved on this device.';
+    }
+
+    return;
+  }
+
+  // -----------------------------------------------------------
+  // PERMANENT FIREBASE ACCOUNT
+  // -----------------------------------------------------------
+
+  activeStateKey =
+    `user:${user.uid}`;
+
+  if (els.syncStatus) {
+    els.syncStatus.textContent =
+      'Syncing…';
+  }
+
+  try {
+    const remoteSnap =
+      await firestore
+        .collection('userStates')
+        .doc(user.uid)
+        .get();
+
+    if (remoteSnap.exists) {
+      // Existing account:
+      // Firestore is the source of truth.
+      suppressNextPush = true;
+
+      replaceState(
+        buildSanitizedState(
+          remoteSnap.data()
+        )
+      );
+
+      renderAll();
+
+      await saveState(
+        {
+          projects: state.projects,
+          sessions: state.sessions,
+          settings: state.settings,
+          timer: state.timer
+        },
+        activeStateKey
+      );
+
+    } else {
+      // Brand-new account:
+      // IMPORTANT — do NOT inherit old browser/guest data.
+      replaceState(
+        createDefaultState()
+      );
+
+      if (
+        !state.timer.activeProjectId &&
+        state.projects[0]
+      ) {
+        state.timer.activeProjectId =
+          state.projects[0].id;
+      }
+
+      renderAll();
+
+      await saveState(
+        {
+          projects: state.projects,
+          sessions: state.sessions,
+          settings: state.settings,
+          timer: state.timer
+        },
+        activeStateKey
+      );
+
       await pushRemoteState();
     }
-    if (els.syncStatus) els.syncStatus.textContent = 'Synced.';
+
+    if (els.syncStatus) {
+      els.syncStatus.textContent =
+        'Synced.';
+    }
+
   } catch (error) {
-    console.error('Cloud sync failed:', error);
-    if (els.syncStatus) els.syncStatus.textContent = 'Sync failed — check your connection.';
+    console.error(
+      'Cloud sync failed:',
+      error
+    );
+
+    if (els.syncStatus) {
+      els.syncStatus.textContent =
+        'Sync failed — check your connection.';
+    }
   }
 }
 
