@@ -121,9 +121,6 @@ async function init() {
   renderAll();
   startClockLoop();
 
-  if (didLoad) {
-    await persistState();
-  }
 
   if (firebaseConfigIsPlaceholder) {
     els.authStatus.textContent = 'App not configured yet: replace the placeholder firebaseConfig values in assets/app.js with your real Firebase project keys.';
