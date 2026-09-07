@@ -245,14 +245,16 @@ function renderAccount() {
 }
 
 async function signInWithGoogle() {
-  if (els.authStatus) els.authStatus.textContent = 'Redirecting to Google…';
+  if (els.authStatus) els.authStatus.textContent = 'Opening Google…';
+
   try {
-    await auth.signInWithRedirect(googleProvider);
-    // The page navigates away here; getRedirectResult() in init() picks up
-    // the result when the user is sent back to this page.
+    await auth.signInWithPopup(googleProvider);
   } catch (error) {
     console.error('Google sign-in failed:', error);
-    if (els.authStatus) els.authStatus.textContent = friendlyAuthError(error);
+
+    if (els.authStatus) {
+      els.authStatus.textContent = friendlyAuthError(error);
+    }
   }
 }
 
