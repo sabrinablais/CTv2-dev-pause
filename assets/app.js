@@ -136,30 +136,7 @@ async function init() {
   // Finishes any Google sign-in or account-link started via signInWithRedirect /
   // linkWithRedirect below (we use redirect instead of popup because many hosts
   // send a Cross-Origin-Opener-Policy header that silently breaks popup-based auth).
-  try {
-    const redirectResult = await auth.getRedirectResult();
-    if (redirectResult && redirectResult.user && els.authStatus) {
-      els.authStatus.textContent = '';
-    }
-  } catch (error) {
-    console.error('Google redirect sign-in failed:', error);
-    if (error.code === 'auth/credential-already-in-use' && error.credential) {
-      // Happened while linking a guest account to a Google account that already
-      // has its own data — sign into the existing Google account instead.
-      try {
-        await auth.signInWithCredential(error.credential);
-        if (els.syncStatus) els.syncStatus.textContent = 'That Google account already had its own data — signed into it instead of merging.';
-      } catch (fallbackError) {
-        console.error('Fallback sign-in failed:', fallbackError);
-        if (els.syncStatus) els.syncStatus.textContent = friendlyAuthError(fallbackError);
-      }
-    } else {
-      if (els.authStatus) els.authStatus.textContent = friendlyAuthError(error);
-      if (els.syncStatus) els.syncStatus.textContent = friendlyAuthError(error);
-    }
-  }
-}
-
+  
 const AUTH_QUOTES = [
   'Small sessions. Big progress.',
   'Discipline beats motivation.',
