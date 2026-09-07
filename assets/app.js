@@ -1,6 +1,9 @@
 const DB_NAME = 'study-focus-pro-db';
 const STORE_NAME = 'appState';
-const STATE_KEY = 'main';
+
+// Each account gets its own local storage key.
+// This prevents signed-in users and guests from sharing data.
+let activeStateKey = 'guest:local';
 
 // --- Firebase config -------------------------------------------------
 const firebaseConfig = {
