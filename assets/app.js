@@ -487,7 +487,7 @@ async function linkEmailAccount(email, password) {
 function friendlyAuthError(error) {
   const map = {
     'auth/email-already-in-use':
-      'An account with that email already exists — try signing in instead.',
+      'An account with that email already exists, try signing in instead.',
 
     'auth/invalid-email':
       'That email address looks invalid.',
