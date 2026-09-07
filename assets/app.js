@@ -406,7 +406,10 @@ async function signUpWithEmail(email, password) {
   if (!email || !password) return;
   els.authStatus.textContent = 'Creating account…';
   try {
-    await auth.createUserWithEmailAndPassword(email, password);
+    await auth.createUserWithEmailAndPassword(
+  email.trim().toLowerCase(),
+  password
+);
     els.authStatus.textContent = '';
   } catch (error) {
     console.error('Email sign-up failed:', error);
