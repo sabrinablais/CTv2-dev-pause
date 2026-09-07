@@ -624,8 +624,31 @@ function bindEvents() {
   els.signInBtn?.addEventListener('click', signInWithGoogle);
   els.signOutBtn?.addEventListener('click', signOutUser);
   els.anonBtn?.addEventListener('click', continueAsGuest);
-  els.emailForm?.addEventListener('submit', (event) => { event.preventDefault(); signInWithEmail(els.emailInput.value.trim(), els.passwordInput.value); });
-  els.emailSignUpBtn?.addEventListener('click', () => signUpWithEmail(els.emailInput.value.trim(), els.passwordInput.value));
+  els.emailForm?.addEventListener(
+  'submit',
+  (event) => {
+    event.preventDefault();
+
+    signInWithEmail(
+      els.emailInput.value
+        .trim()
+        .toLowerCase(),
+      els.passwordInput.value
+    );
+  }
+);
+
+els.emailSignUpBtn?.addEventListener(
+  'click',
+  () => {
+    signUpWithEmail(
+      els.emailInput.value
+        .trim()
+        .toLowerCase(),
+      els.passwordInput.value
+    );
+  }
+);
   els.upgradeGoogleBtn?.addEventListener('click', () => linkGoogleAccount());
   els.upgradeEmailForm?.addEventListener('submit', (event) => { event.preventDefault(); linkEmailAccount(els.upgradeEmailInput.value.trim(), els.upgradePasswordInput.value); });
   els.projectForm.addEventListener('submit', async (event) => {
