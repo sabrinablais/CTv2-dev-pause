@@ -486,14 +486,44 @@ async function linkEmailAccount(email, password) {
 
 function friendlyAuthError(error) {
   const map = {
-    'auth/email-already-in-use': 'An account with that email already exists — try signing in instead.',
-    'auth/invalid-email': 'That email address looks invalid.',
-    'auth/weak-password': 'Password should be at least 6 characters.',
-    'auth/wrong-password': 'Incorrect password.',
-    'auth/user-not-found': 'No account found with that email.',
-    'auth/invalid-credential': 'Incorrect email or password.'
+    'auth/email-already-in-use':
+      'An account with that email already exists — try signing in instead.',
+
+    'auth/invalid-email':
+      'That email address looks invalid.',
+
+    'auth/weak-password':
+      'Password should be at least 6 characters.',
+
+    'auth/wrong-password':
+      'Incorrect password. Try again or use “Forgot password?”.',
+
+    'auth/user-not-found':
+      'No account was found with that email.',
+
+    'auth/invalid-credential':
+      'The email or password was not accepted. Try “Forgot password?” if you are sure this is the right account.',
+
+    'auth/too-many-requests':
+      'Too many attempts. Please wait a little and try again.',
+
+    'auth/network-request-failed':
+      'Network error. Check your connection and try again.',
+
+    'auth/popup-closed-by-user':
+      'The sign-in window was closed.',
+
+    'auth/popup-blocked':
+      'Your browser blocked the sign-in window. Please allow pop-ups for Cégep Tracker.',
+
+    'auth/account-exists-with-different-credential':
+      'An account already exists with this email using another sign-in method.'
   };
-  return map[error.code] || 'Something went wrong. Please try again.';
+
+  return (
+    map[error.code] ||
+    'Something went wrong. Please try again.'
+  );
 }
 
 async function signOutUser() {
