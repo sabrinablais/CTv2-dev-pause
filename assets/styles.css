@@ -266,7 +266,7 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(i
 .auth-brand-mark { width: 3.6rem; height: 3.6rem; box-shadow: var(--shadow-md); }
 .auth-brand h1 {
   margin: 0;
-  font-size: var(--text-xl);
+  font-size: calc(var(--text-xl) * 1.25);
   letter-spacing: -0.01em;
   color: #173330;
   text-shadow: 0 1px 3px rgba(255,255,255,0.5);
