@@ -146,7 +146,7 @@ const AUTH_QUOTES = [
   'You can do it. Probably.',
   'Look at you, being productive.',
   'Your R-Score called. It wants attention.',
-  'One step closer to not cramming.',
+  'One step closer to not cramming.'
 ];
 
 function startAuthQuotes() {
