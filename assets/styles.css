@@ -344,6 +344,23 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(i
   .auth-brand h1 { font-size: var(--text-lg); }
 }
 
+/* Phone-only (not tablets/iPads) — shrink the login card so the background shows */
+@media (max-width: 600px) {
+  .auth-content { padding: var(--space-4) var(--space-4); gap: var(--space-2); }
+  .auth-brand { gap: var(--space-2); }
+  .auth-brand-mark { width: 3rem; height: 3rem; }
+  .auth-brand h1 { font-size: var(--text-base); }
+  .auth-quote { min-height: 0; }
+  .auth-quote p { font-size: var(--text-xs); }
+  .auth-panel { margin-top: var(--space-2); }
+  .auth-card { max-width: 20rem; padding: var(--space-4); gap: var(--space-2); }
+  .auth-card h2 { font-size: var(--text-base); margin: 0 0 0.15rem; }
+  .auth-card .subtle { font-size: var(--text-xs); margin: 0 0 var(--space-1); }
+  .btn-google { padding: 0.65rem 0.9rem; }
+  .stack-form { gap: var(--space-2); }
+  .auth-divider { margin: var(--space-1) 0; }
+}
+
 
 /* Auth visibility fix */
 [hidden] {
