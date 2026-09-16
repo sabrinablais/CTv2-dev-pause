@@ -272,10 +272,10 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(i
   color: #173330;
   text-shadow: 0 1px 3px rgba(255,255,255,0.5);
 }
-.auth-quote { min-height: 1.6rem; text-align: center; }
+.auth-quote { min-height: 1.8rem; text-align: center; }
 .auth-quote p {
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 500;
   color: #173330;
   text-shadow: 0 1px 3px rgba(255,255,255,0.5);
