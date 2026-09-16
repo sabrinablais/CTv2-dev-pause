@@ -141,14 +141,12 @@ async function init() {
 }
 
 const AUTH_QUOTES = [
-  'Small sessions. Big progress.',
-  'Discipline beats motivation.',
-  'One focused hour changes everything.',
-  'Progress is quiet until it isn\u2019t.',
-  'Consistency compounds.',
-  'Show up. Especially today.',
-  'Deep work, done daily.',
-  'Track it, and it changes.'
+  'Academic weapon loading...',
+  'Just lock in for a bit.',
+  'You can do it. Probably.',
+  'Look at you, being productive.',
+  'Your R-Score called. It wants attention.',
+  'One step closer to not cramming.',
 ];
 
 function startAuthQuotes() {
