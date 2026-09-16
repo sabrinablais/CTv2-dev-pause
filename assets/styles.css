@@ -344,14 +344,18 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(i
   .auth-brand h1 { font-size: var(--text-lg); }
 }
 
-/* Phone-only (not tablets/iPads) — shrink the login card so the background shows */
+/* Phone-only (not tablets/iPads) — keep brand/logo/quote big, shrink just the card, and let the page scroll instead of forcing everything to fit on one screen */
 @media (max-width: 600px) {
-  .auth-content { padding: var(--space-2) var(--space-3); gap: 0.35rem; justify-content: flex-start; padding-top: var(--space-6); }
-  .auth-brand { gap: 0.35rem; }
-  .auth-brand-mark { width: 2rem; height: 2rem; }
-  .auth-brand h1 { font-size: 1rem; }
-  .auth-quote { display: none; }
-  .auth-panel { margin-top: 0.5rem; }
+  .auth-content {
+    justify-content: flex-start;
+    padding: var(--space-8) var(--space-4) var(--space-8);
+    gap: var(--space-4);
+  }
+  .auth-brand-mark { width: 4.5rem; height: 4.5rem; }
+  .auth-brand h1 { font-size: 1.9rem; }
+  .auth-quote p { font-size: 1rem; }
+  .auth-panel { margin-top: var(--space-2); }
+
   .auth-card {
     max-width: 17rem;
     padding: 0.85rem;
