@@ -521,7 +521,7 @@ async function linkEmailAccount(email, password) {
   } catch (error) {
     console.error('Linking email account failed:', error);
     if (error.code === 'auth/credential-already-in-use' || error.code === 'auth/email-already-in-use') {
-      els.syncStatus.textContent = 'An account with that email already exists — sign out and sign in with it instead.';
+      els.syncStatus.textContent = 'An account with that email already exists. Sign out and sign in with it instead.';
     } else {
       els.syncStatus.textContent = friendlyAuthError(error);
     }
