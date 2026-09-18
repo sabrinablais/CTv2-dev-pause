@@ -265,6 +265,7 @@ async function handleAuthChange(user) {
         state.projects[0].id;
     }
 
+    recoverRunningTimer();
     renderAll();
 
     await saveState(
@@ -319,6 +320,7 @@ async function handleAuthChange(user) {
         )
       );
 
+      recoverRunningTimer();
       renderAll();
 
       await saveState(
@@ -937,7 +939,6 @@ function buildSanitizedState(parsed) {
     settings: { ...fallback.settings, ...(parsed.settings || {}) },
     timer: { ...fallback.timer, ...(parsed.timer || {}) }
   };
-  next.timer.isRunning = false; next.timer.startedAt = null; next.timer.expectedEndAt = null;
   if (!next.projects.find((project) => project.id === next.timer.activeProjectId)) next.timer.activeProjectId = next.projects[0]?.id ?? null;
   next.timer.remainingSeconds = Number.isFinite(next.timer.remainingSeconds) && next.timer.remainingSeconds > 0 ? next.timer.remainingSeconds : next.settings.focusMinutes * 60;
   if (typeof next.settings.soundEnabled !== 'boolean') next.settings.soundEnabled = true;
