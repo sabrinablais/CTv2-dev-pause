@@ -280,7 +280,7 @@ async function handleAuthChange(user) {
 
     if (els.syncStatus) {
       els.syncStatus.textContent =
-        'Guest mode — saved on this device.';
+        'Guest mode, saved on this device.';
     }
 
     return;
