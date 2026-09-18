@@ -142,9 +142,9 @@ async function init() {
 
 const AUTH_QUOTES = [
   'Academic weapon loading...',
-  'Just lock in for a bit.',
-  'You can do it. Probably.',
-  'Look at you, being productive.',
+  'Focus mode: on.',
+  'One thing at a time.',
+  'Back at it.',
   'Your R-Score called. It wants attention.',
   'One step closer to not cramming.'
 ];
