@@ -41,7 +41,7 @@ function createDefaultState() {
     projects: [
       createDefaultProject('Biology', '#01696f'),
       createDefaultProject('Chemistry', '#437a22'),
-      createDefaultProject('Essay Writing', '#a12c7b')
+      createDefaultProject('English', '#a12c7b')
     ],
     sessions: [],
     settings: {
