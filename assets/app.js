@@ -1442,6 +1442,7 @@ function renderTimer() {
   els.focusMessage.textContent = els.timerMessage.textContent;
   els.focusStartPauseBtn.textContent = els.startPauseBtn.textContent;
   els.focusTimerRing.style.setProperty('--progress', progress.toFixed(2));
+  els.focusTimerRing.style.background = `radial-gradient(closest-side, var(--color-surface) 74%, transparent 75% 100%), conic-gradient(var(--color-primary) ${progress.toFixed(2)}%, color-mix(in srgb, var(--color-text) 10%, transparent) 0)`;
 }
 
 function renderStats() {
