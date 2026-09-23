@@ -1317,6 +1317,9 @@ els.emailSignUpBtn?.addEventListener(
   document.addEventListener('fullscreenchange', () => {
     if (!document.fullscreenElement) els.focusOverlay.classList.remove('active');
   });
+  document.addEventListener('webkitfullscreenchange', () => {
+    if (!document.webkitFullscreenElement) els.focusOverlay.classList.remove('active');
+  });
   els.skipBtn.addEventListener('click', async () => { stopRunningTimer(); state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null; renderAll(); await persistState(); });
   els.presetList.addEventListener('click', async (event) => {
     const button = event.target.closest('.preset-card');
@@ -1537,11 +1540,15 @@ async function completeCurrentBlock() {
 function enterFocusMode() {
   renderTimer();
   els.focusOverlay.classList.add('active');
-  if (els.focusOverlay.requestFullscreen) els.focusOverlay.requestFullscreen().catch(() => {});
+  const el = els.focusOverlay;
+  const request = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+  if (request) request.call(el).catch(() => {});
 }
 function exitFocusMode() {
   els.focusOverlay.classList.remove('active');
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+  if (fsEl && exit) exit.call(document).catch(() => {});
 }
 function stopRunningTimer() { state.timer.isRunning = false; state.timer.startedAt = null; state.timer.expectedEndAt = null; }
 function recoverRunningTimer() {
