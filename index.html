@@ -464,11 +464,15 @@
     <button class="icon-btn focus-exit" id="focusExitBtn" type="button" data-i18n-aria="focus_exitAria" aria-label="Exit focus mode">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
     </button>
-    <p class="focus-banner" data-i18n="focus_banner"> Put your phone aside and focus on your task.</p>
-    <p class="eyebrow" id="focusProjectEyebrow" data-i18n="timer_remaining">Remaining</p>
+    <p class="focus-banner" data-i18n="focus_banner">📵 Put your phone aside and focus on your task.</p>
     <h2 id="focusProjectTitle" data-i18n="timer_noProject">No project selected</h2>
-    <div class="timer-value focus-time" id="focusTimeDisplay">25:00</div>
-    <p class="subtle" id="focusMessage" data-i18n="timer_chooseProject">Choose a project and start your next session.</p>
+    <div class="timer-ring focus-ring" id="focusTimerRing" aria-live="polite">
+      <div class="timer-core">
+        <p class="eyebrow" data-i18n="timer_remaining">Remaining</p>
+        <div class="timer-value" id="focusTimeDisplay">25:00</div>
+        <p class="subtle" id="focusMessage" data-i18n="timer_chooseProject">Choose a project and start your next session.</p>
+      </div>
+    </div>
     <div class="timer-controls">
       <button class="btn btn-primary" id="focusStartPauseBtn" type="button" data-i18n="timer_start">Start</button>
       <button class="btn btn-secondary" id="focusResetBtn" type="button" data-i18n="timer_reset">Reset</button>
