@@ -1,6 +1,447 @@
 const DB_NAME = 'study-focus-pro-db';
 const STORE_NAME = 'appState';
 
+// --- Language / translations -----------------------------------------
+function getInitialLanguage() {
+  try {
+    const saved = localStorage.getItem('ct_lang');
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch (e) { /* localStorage unavailable — fall back to default */ }
+  return 'en';
+}
+
+const I18N = {
+  en: {
+    skipToContent: 'Skip to content',
+    langToggleLabel: 'FR',
+    langToggleAria: 'Switch to French',
+    auth_welcome: 'Welcome',
+    auth_title: 'Sign in to your study space',
+    auth_subtitle: 'Each person gets their own private, synced dashboard.',
+    auth_google: 'Continue with Google',
+    auth_orEmail: 'or use email',
+    auth_email: 'Email',
+    auth_password: 'Password',
+    auth_emailPlaceholder: 'you@example.com',
+    auth_passwordPlaceholder: 'At least 6 characters',
+    auth_forgotPassword: 'Forgot password?',
+    auth_createAccount: 'Create account',
+    auth_signIn: 'Sign in',
+    auth_resetEyebrow: 'Password reset',
+    auth_resetHeading: 'Reset your password',
+    auth_resetBody: "Enter your email and we'll send you a link to choose a new password.",
+    auth_sendResetLink: 'Send reset link',
+    auth_backToSignIn: '← Back to sign in',
+    auth_continueGuest: 'Continue without an account',
+    auth_showPassword: 'Show password',
+    auth_hidePassword: 'Hide password',
+    status_openingGoogle: 'Opening Google…',
+    status_creatingAccount: 'Creating account…',
+    status_signingIn: 'Signing in…',
+    status_continuingGuest: 'Continuing as guest…',
+    status_couldNotStartGuest: 'Could not start a guest session.',
+    status_sendingReset: 'Sending reset link…',
+    status_resetSent: 'Password reset link sent. Check your email.',
+    status_syncing: 'Syncing…',
+    status_synced: 'Synced.',
+    status_syncFailed: 'Sync failed — check your connection.',
+    status_guestSaved: 'Guest mode, saved on this device.',
+    status_emailExistsSwitch: 'An account with that email already exists. Sign out and sign in with it instead.',
+    status_couldNotLink: 'Could not link that account.',
+    status_configPlaceholder: 'App not configured yet: replace the placeholder firebaseConfig values in assets/app.js with your real Firebase project keys.',
+    err_emailInUse: 'An account with that email already exists, try signing in instead.',
+    err_invalidEmail: 'That email address looks invalid.',
+    err_weakPassword: 'Password should be at least 6 characters.',
+    err_wrongPassword: 'Incorrect password. Try again or use “Forgot password?”.',
+    err_userNotFound: 'No account was found with that email.',
+    err_invalidCredential: 'The email or password was not accepted. Try “Forgot password?” if you are sure this is the right account.',
+    err_tooManyRequests: 'Too many attempts. Please wait a little and try again.',
+    err_networkFailed: 'Network error. Check your connection and try again.',
+    err_popupClosed: 'The sign-in window was closed.',
+    err_popupBlocked: 'Your browser blocked the sign-in window. Please allow pop-ups for Cégep Tracker.',
+    err_accountExistsDifferentCred: 'An account already exists with this email using another sign-in method.',
+    err_generic: 'Something went wrong. Please try again.',
+    account_eyebrow: 'Account',
+    account_heading: 'Your profile',
+    account_guestWarning: "You're using a guest account — this data only lives on this device/browser. Add a permanent sign-in to keep it safe:",
+    account_linkGoogle: 'Link Google account',
+    account_linkEmail: 'Link email account',
+    account_signOut: 'Sign out',
+    account_guestLabel: 'Guest account',
+    account_signedIn: 'Signed in',
+    projects_eyebrow: 'Projects',
+    projects_heading: 'Your study spaces',
+    projects_empty: 'No projects yet. Add a subject to begin.',
+    projects_minutesLogged: '{n} minutes logged · {open}/{total} open tasks',
+    projects_edit: 'Edit',
+    projects_delete: 'Delete',
+    projects_renamePrompt: 'Rename project',
+    projects_deleteConfirm: 'Delete {name}, all its tasks, and all its sessions?',
+    addProject_eyebrow: 'Add project',
+    addProject_heading: 'Create a new subject',
+    addProject_nameLabel: 'Project name',
+    addProject_namePlaceholder: 'Ex. Organic chemistry',
+    addProject_colorLabel: 'Color',
+    color_teal: 'Teal', color_green: 'Green', color_berry: 'Berry', color_orange: 'Orange', color_blue: 'Blue', color_purple: 'Purple',
+    addProject_submit: 'Create project',
+    data_eyebrow: 'Data',
+    data_heading: 'Import / export',
+    data_export: 'Export backup',
+    data_import: 'Import backup',
+    data_reset: 'Reset everything',
+    data_helper: 'Your projects, tasks, settings, and study history are automatically saved to your account.',
+    data_resetConfirm: 'Reset all saved projects, tasks, sessions, and timer settings?',
+    data_importSuccess: 'Backup imported successfully.',
+    data_importFail: 'That file could not be imported.',
+    dashboard_eyebrow: 'Dashboard',
+    dashboard_heading: 'Your study buddy, all in one place',
+    dashboard_subtitle: 'Pick a subject, start studying, and keep track of everything in one place.',
+    topbar_sidebarAria: 'Open or close sidebar',
+    topbar_themeAria: 'Toggle dark mode',
+    timer_eyebrow: 'Timer',
+    timer_noProject: 'No project selected',
+    timer_focusMode: 'Focus mode',
+    timer_breakMode: 'Break mode',
+    timer_remaining: 'Remaining',
+    timer_chooseProject: 'Choose a project and start your next session.',
+    timer_stayWithTask: 'Stay with this task until the timer ends.',
+    timer_breakReady: 'Break is ready whenever you are.',
+    timer_shortRecovery: 'Short recovery before the next focus block.',
+    timer_start: 'Start',
+    timer_pause: 'Pause',
+    timer_reset: 'Reset',
+    timer_skipBreak: 'Skip break',
+    preset_focus25: 'Focus 25',
+    preset_classicPomodoro: 'Classic Pomodoro',
+    preset_deepWork45: 'Deep work 45',
+    preset_longStudy: 'Long study block',
+    preset_sprint60: 'Sprint 60',
+    preset_examPrep: 'Exam preparation',
+    timer_focusMinLabel: 'Focus (min)',
+    timer_breakMinLabel: 'Break (min)',
+    timer_apply: 'Apply',
+    timer_soundToggle: 'Sound on when timer ends',
+    alert_selectProjectFirst: 'Create or select a project first.',
+    alert_selectOrCreateProject: 'Select or create a project first.',
+    today_eyebrow: 'Today',
+    today_heading: 'Live study summary',
+    stats_focusedMinutes: 'Focused minutes',
+    stats_completedSessions: 'Completed sessions',
+    stats_selectedProject: 'Selected project',
+    stats_currentBreak: 'Current break',
+    breakdown_eyebrow: 'Breakdown',
+    breakdown_heading: 'Time by project',
+    breakdown_empty: 'Project totals will appear after your first saved session.',
+    consistency_eyebrow: 'Consistency',
+    consistency_heading: 'Heatmap & streaks',
+    streak_current: 'Current streak',
+    streak_best: 'Best streak',
+    streak_last30: 'Last 30 days',
+    streak_active: '{n} active',
+    streak_days: '{n} day',
+    streak_days_plural: '{n} days',
+    heatmap_helper: 'Each square represents one of the last 30 days. Darker tiles mean more focused minutes.',
+    goal_eyebrow: 'Weekly goal',
+    goal_heading: 'Set a target',
+    goal_targetLabel: 'Target minutes / week',
+    goal_save: 'Save goal',
+    goal_minLeft: '{n} min left',
+    goal_complete: 'Goal complete',
+    goal_keepGoing: 'Keep going to reach your weekly target.',
+    goal_niceWork: 'Nice work — you reached this week’s goal.',
+    tasks_eyebrow: 'Tasks',
+    tasks_heading: 'Project task board',
+    tasks_selectProject: 'Select a project to manage tasks.',
+    tasks_noTasks: 'No tasks yet for this project. Add one above to start planning your work.',
+    tasks_taskLabel: 'Task',
+    tasks_taskPlaceholder: 'Ex. Finish chapter 5 review questions',
+    tasks_deadlineLabel: 'Deadline',
+    tasks_priorityLabel: 'Priority',
+    priority_low: 'Low', priority_medium: 'Medium', priority_high: 'High',
+    tasks_addTask: 'Add task',
+    tasks_openTotal: '{open} open · {total} total tasks',
+    tasks_renamePrompt: 'Edit task name',
+    tasks_editDeadlinePrompt: 'Edit deadline (YYYY-MM-DD) or leave blank to remove',
+    tasks_editPriorityPrompt: 'Priority: low, medium, or high',
+    tasks_completed: 'Completed',
+    tasks_open: 'Open',
+    tasks_due: 'Due {date}',
+    tasks_noDeadline: 'No deadline',
+    tasks_markComplete: 'Mark task complete',
+    tasks_markIncomplete: 'Mark task incomplete',
+    deadlines_eyebrow: 'Deadlines',
+    deadlines_heading: 'Coming up next',
+    deadlines_empty: 'No upcoming deadlines yet. Add due dates to tasks so this section can guide your study schedule.',
+    deadlines_helper: 'Deadlines come from tasks inside each project and are sorted by the soonest due date.',
+    deadline_meta: '{name} · Due {date}',
+    deadline_late: '{n} day late',
+    deadline_late_plural: '{n} days late',
+    deadline_today: 'Today',
+    deadline_oneDayLeft: '1 day left',
+    deadline_daysLeft: '{n} days left',
+    history_eyebrow: 'History',
+    history_heading: 'Recent sessions',
+    history_empty: 'Complete a focus session to build your study log.',
+    history_focusLabel: 'focus',
+    weekly_eyebrow: 'Weekly view',
+    weekly_heading: 'Last 7 days',
+    weekly_helper: 'This graph updates from your saved session history.'
+  },
+  fr: {
+    skipToContent: 'Passer au contenu',
+    langToggleLabel: 'EN',
+    langToggleAria: 'Passer en anglais',
+    auth_welcome: 'Bienvenue',
+    auth_title: 'Connecte-toi à ton espace d\u2019étude',
+    auth_subtitle: 'Chaque personne a son propre tableau de bord privé et synchronisé.',
+    auth_google: 'Continuer avec Google',
+    auth_orEmail: 'ou utilise ton courriel',
+    auth_email: 'Courriel',
+    auth_password: 'Mot de passe',
+    auth_emailPlaceholder: 'toi@exemple.com',
+    auth_passwordPlaceholder: 'Au moins 6 caractères',
+    auth_forgotPassword: 'Mot de passe oublié?',
+    auth_createAccount: 'Créer un compte',
+    auth_signIn: 'Se connecter',
+    auth_resetEyebrow: 'Réinitialisation',
+    auth_resetHeading: 'Réinitialise ton mot de passe',
+    auth_resetBody: 'Entre ton courriel et on t\u2019enverra un lien pour choisir un nouveau mot de passe.',
+    auth_sendResetLink: 'Envoyer le lien',
+    auth_backToSignIn: '← Retour à la connexion',
+    auth_continueGuest: 'Continuer sans compte',
+    auth_showPassword: 'Afficher le mot de passe',
+    auth_hidePassword: 'Masquer le mot de passe',
+    status_openingGoogle: 'Ouverture de Google…',
+    status_creatingAccount: 'Création du compte…',
+    status_signingIn: 'Connexion en cours…',
+    status_continuingGuest: 'Connexion en tant qu\u2019invité…',
+    status_couldNotStartGuest: 'Impossible de démarrer une session invité.',
+    status_sendingReset: 'Envoi du lien en cours…',
+    status_resetSent: 'Lien envoyé. Vérifie ton courriel.',
+    status_syncing: 'Synchronisation…',
+    status_synced: 'Synchronisé.',
+    status_syncFailed: 'Échec de synchronisation — vérifie ta connexion.',
+    status_guestSaved: 'Mode invité, enregistré sur cet appareil.',
+    status_emailExistsSwitch: 'Un compte avec ce courriel existe déjà. Déconnecte-toi et connecte-toi avec celui-ci.',
+    status_couldNotLink: 'Impossible de lier ce compte.',
+    status_configPlaceholder: "L'app n'est pas encore configurée : remplace les valeurs firebaseConfig dans assets/app.js par tes vraies clés Firebase.",
+    err_emailInUse: 'Un compte avec ce courriel existe déjà, essaie de te connecter.',
+    err_invalidEmail: 'Cette adresse courriel semble invalide.',
+    err_weakPassword: 'Le mot de passe doit contenir au moins 6 caractères.',
+    err_wrongPassword: 'Mot de passe incorrect. Réessaie ou utilise « Mot de passe oublié? ».',
+    err_userNotFound: 'Aucun compte trouvé avec ce courriel.',
+    err_invalidCredential: 'Le courriel ou le mot de passe n\u2019a pas été accepté. Essaie « Mot de passe oublié? » si tu es certain\u00b7e que c\u2019est le bon compte.',
+    err_tooManyRequests: 'Trop de tentatives. Attends un peu avant de réessayer.',
+    err_networkFailed: 'Erreur réseau. Vérifie ta connexion et réessaie.',
+    err_popupClosed: 'La fenêtre de connexion a été fermée.',
+    err_popupBlocked: 'Ton navigateur a bloqué la fenêtre de connexion. Autorise les pop-ups pour Cégep Tracker.',
+    err_accountExistsDifferentCred: 'Un compte existe déjà avec ce courriel via une autre méthode de connexion.',
+    err_generic: 'Une erreur est survenue. Réessaie.',
+    account_eyebrow: 'Compte',
+    account_heading: 'Ton profil',
+    account_guestWarning: 'Tu utilises un compte invité — ces données ne vivent que sur cet appareil/navigateur. Ajoute une connexion permanente pour les protéger :',
+    account_linkGoogle: 'Lier un compte Google',
+    account_linkEmail: 'Lier un compte courriel',
+    account_signOut: 'Se déconnecter',
+    account_guestLabel: 'Compte invité',
+    account_signedIn: 'Connecté',
+    projects_eyebrow: 'Projets',
+    projects_heading: 'Tes espaces d\u2019étude',
+    projects_empty: 'Aucun projet pour l\u2019instant. Ajoute une matière pour commencer.',
+    projects_minutesLogged: '{n} minutes enregistrées · {open}/{total} tâches ouvertes',
+    projects_edit: 'Modifier',
+    projects_delete: 'Supprimer',
+    projects_renamePrompt: 'Renommer le projet',
+    projects_deleteConfirm: 'Supprimer {name}, toutes ses tâches et toutes ses sessions?',
+    addProject_eyebrow: 'Ajouter un projet',
+    addProject_heading: 'Créer une nouvelle matière',
+    addProject_nameLabel: 'Nom du projet',
+    addProject_namePlaceholder: 'Ex. Chimie organique',
+    addProject_colorLabel: 'Couleur',
+    color_teal: 'Sarcelle', color_green: 'Vert', color_berry: 'Baie', color_orange: 'Orange', color_blue: 'Bleu', color_purple: 'Violet',
+    addProject_submit: 'Créer le projet',
+    data_eyebrow: 'Données',
+    data_heading: 'Importer / exporter',
+    data_export: 'Exporter une sauvegarde',
+    data_import: 'Importer une sauvegarde',
+    data_reset: 'Tout réinitialiser',
+    data_helper: 'Tes projets, tâches, réglages et historique d\u2019étude sont sauvegardés automatiquement dans ton compte.',
+    data_resetConfirm: 'Réinitialiser tous les projets, tâches, sessions et réglages du minuteur enregistrés?',
+    data_importSuccess: 'Sauvegarde importée avec succès.',
+    data_importFail: 'Ce fichier n\u2019a pas pu être importé.',
+    dashboard_eyebrow: 'Tableau de bord',
+    dashboard_heading: 'Ton copain d\u2019étude, tout au même endroit',
+    dashboard_subtitle: 'Choisis une matière, commence à étudier, et garde tout en un seul endroit.',
+    topbar_sidebarAria: 'Ouvrir ou fermer le menu',
+    topbar_themeAria: 'Basculer le mode sombre',
+    timer_eyebrow: 'Minuteur',
+    timer_noProject: 'Aucun projet sélectionné',
+    timer_focusMode: 'Mode concentration',
+    timer_breakMode: 'Mode pause',
+    timer_remaining: 'Restant',
+    timer_chooseProject: 'Choisis un projet et démarre ta prochaine session.',
+    timer_stayWithTask: 'Reste concentré\u00b7e jusqu\u2019à la fin du minuteur.',
+    timer_breakReady: 'La pause est prête quand tu veux.',
+    timer_shortRecovery: 'Petite pause avant le prochain bloc de concentration.',
+    timer_start: 'Démarrer',
+    timer_pause: 'Pause',
+    timer_reset: 'Réinitialiser',
+    timer_skipBreak: 'Passer la pause',
+    preset_focus25: 'Focus 25',
+    preset_classicPomodoro: 'Pomodoro classique',
+    preset_deepWork45: 'Travail profond 45',
+    preset_longStudy: 'Long bloc d\u2019étude',
+    preset_sprint60: 'Sprint 60',
+    preset_examPrep: 'Préparation d\u2019examen',
+    timer_focusMinLabel: 'Concentration (min)',
+    timer_breakMinLabel: 'Pause (min)',
+    timer_apply: 'Appliquer',
+    timer_soundToggle: 'Son à la fin du minuteur',
+    alert_selectProjectFirst: 'Crée ou sélectionne d\u2019abord un projet.',
+    alert_selectOrCreateProject: 'Sélectionne ou crée d\u2019abord un projet.',
+    today_eyebrow: 'Aujourd\u2019hui',
+    today_heading: 'Résumé d\u2019étude en direct',
+    stats_focusedMinutes: 'Minutes concentrées',
+    stats_completedSessions: 'Sessions complétées',
+    stats_selectedProject: 'Projet sélectionné',
+    stats_currentBreak: 'Pause actuelle',
+    breakdown_eyebrow: 'Répartition',
+    breakdown_heading: 'Temps par projet',
+    breakdown_empty: 'Les totaux par projet apparaîtront après ta première session enregistrée.',
+    consistency_eyebrow: 'Constance',
+    consistency_heading: 'Carte de chaleur et séries',
+    streak_current: 'Série actuelle',
+    streak_best: 'Meilleure série',
+    streak_last30: '30 derniers jours',
+    streak_active: '{n} actif(s)',
+    streak_days: '{n} jour',
+    streak_days_plural: '{n} jours',
+    heatmap_helper: 'Chaque case représente un jour des 30 derniers jours. Plus la case est foncée, plus tu as étudié.',
+    goal_eyebrow: 'Objectif hebdomadaire',
+    goal_heading: 'Fixe un objectif',
+    goal_targetLabel: 'Minutes cibles / semaine',
+    goal_save: 'Enregistrer l\u2019objectif',
+    goal_minLeft: '{n} min restantes',
+    goal_complete: 'Objectif atteint',
+    goal_keepGoing: 'Continue pour atteindre ton objectif hebdomadaire.',
+    goal_niceWork: 'Bravo — tu as atteint ton objectif cette semaine.',
+    tasks_eyebrow: 'Tâches',
+    tasks_heading: 'Tableau des tâches du projet',
+    tasks_selectProject: 'Sélectionne un projet pour gérer les tâches.',
+    tasks_noTasks: 'Aucune tâche pour ce projet. Ajoutes-en une ci-dessus pour commencer à planifier.',
+    tasks_taskLabel: 'Tâche',
+    tasks_taskPlaceholder: 'Ex. Terminer les questions de révision du chapitre 5',
+    tasks_deadlineLabel: 'Échéance',
+    tasks_priorityLabel: 'Priorité',
+    priority_low: 'Faible', priority_medium: 'Moyenne', priority_high: 'Élevée',
+    tasks_addTask: 'Ajouter une tâche',
+    tasks_openTotal: '{open} ouvertes · {total} tâches au total',
+    tasks_renamePrompt: 'Modifier le nom de la tâche',
+    tasks_editDeadlinePrompt: 'Modifier l\u2019échéance (AAAA-MM-JJ) ou laisser vide pour retirer',
+    tasks_editPriorityPrompt: 'Priorité : faible, moyenne ou élevée',
+    tasks_completed: 'Terminée',
+    tasks_open: 'Ouverte',
+    tasks_due: 'Échéance {date}',
+    tasks_noDeadline: 'Aucune échéance',
+    tasks_markComplete: 'Marquer la tâche comme terminée',
+    tasks_markIncomplete: 'Marquer la tâche comme non terminée',
+    deadlines_eyebrow: 'Échéances',
+    deadlines_heading: 'À venir',
+    deadlines_empty: 'Aucune échéance à venir. Ajoute des dates d\u2019échéance à tes tâches pour que cette section guide ton horaire.',
+    deadlines_helper: 'Les échéances proviennent des tâches de chaque projet et sont triées par date la plus proche.',
+    deadline_meta: '{name} · Échéance {date}',
+    deadline_late: '{n} jour de retard',
+    deadline_late_plural: '{n} jours de retard',
+    deadline_today: 'Aujourd\u2019hui',
+    deadline_oneDayLeft: '1 jour restant',
+    deadline_daysLeft: '{n} jours restants',
+    history_eyebrow: 'Historique',
+    history_heading: 'Sessions récentes',
+    history_empty: 'Complète une session de concentration pour bâtir ton historique.',
+    history_focusLabel: 'concentration',
+    weekly_eyebrow: 'Vue hebdomadaire',
+    weekly_heading: '7 derniers jours',
+    weekly_helper: 'Ce graphique se met à jour à partir de ton historique de sessions enregistrées.'
+  }
+};
+
+const AUTH_QUOTES_BY_LANG = {
+  en: [
+    'Academic weapon loading...',
+    'Focus mode: on.',
+    'One thing at a time.',
+    'Back at it.',
+    'Your R-Score called. It wants attention.',
+    'One step closer to not cramming.'
+  ],
+  fr: [
+    'Chargement du mode acad\u00e9mique...',
+    'Mode concentration\u00a0: activ\u00e9.',
+    'Une chose \u00e0 la fois.',
+    'On retourne au travail.',
+    'Ta cote R a appel\u00e9. Elle veut de l\u2019attention.',
+    'Un pas de plus vers moins de cram.'
+  ]
+};
+
+function t(key, vars) {
+  const lang = (state && state.settings && state.settings.language) || 'en';
+  const dict = I18N[lang] || I18N.en;
+  let text = dict[key] ?? I18N.en[key] ?? key;
+  if (vars) {
+    Object.keys(vars).forEach((k) => {
+      text = text.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]);
+    });
+  }
+  return text;
+}
+
+function tPlural(baseKey, n) {
+  const key = Math.abs(n) === 1 ? baseKey : `${baseKey}_plural`;
+  return t(key, { n });
+}
+
+function currentLocale() {
+  return state.settings.language === 'fr' ? 'fr-CA' : 'en-US';
+}
+
+function applyStaticTranslations() {
+  document.documentElement.lang = state.settings.language;
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  if (els.langToggleBtn) {
+    els.langToggleBtn.textContent = t('langToggleLabel');
+    els.langToggleBtn.setAttribute('aria-label', t('langToggleAria'));
+  }
+  if (els.langToggleBtnAuth) {
+    els.langToggleBtnAuth.textContent = t('langToggleLabel');
+    els.langToggleBtnAuth.setAttribute('aria-label', t('langToggleAria'));
+  }
+}
+
+async function setLanguage(lang) {
+  if (lang !== 'en' && lang !== 'fr') return;
+  state.settings.language = lang;
+  try { localStorage.setItem('ct_lang', lang); } catch (e) { /* ignore */ }
+  applyStaticTranslations();
+  window.clearTimeout(quoteTimerId);
+  quoteTimerId = null;
+  startAuthQuotes();
+  renderAll();
+  safeRenderAccount();
+  if (els.syncStatus && currentUser) {
+    els.syncStatus.textContent = currentUser.isAnonymous ? t('status_guestSaved') : t('status_synced');
+  }
+  await persistState();
+}
+
 // Each account gets its own local storage key.
 // This prevents signed-in users and guests from sharing data.
 let activeStateKey = 'guest:local';
@@ -52,7 +493,8 @@ function createDefaultState() {
       schemaVersion: 3,
       weeklyGoalMinutes: 300,
       lastBackupAt: null,
-      activeTab: 'timer'
+      activeTab: 'timer',
+      language: getInitialLanguage()
     },
     timer: {
       activeProjectId: null,
@@ -96,7 +538,8 @@ const els = {
   passwordResetForm: document.getElementById('passwordResetForm'),
   resetEmailInput: document.getElementById('resetEmailInput'),
   sendResetBtn: document.getElementById('sendResetBtn'),
-  backToSignInBtn: document.getElementById('backToSignInBtn'),  guestUpgrade: document.getElementById('guestUpgrade'), upgradeGoogleBtn: document.getElementById('upgradeGoogleBtn'), upgradeEmailForm: document.getElementById('upgradeEmailForm'), upgradeEmailInput: document.getElementById('upgradeEmailInput'), upgradePasswordInput: document.getElementById('upgradePasswordInput'), upgradeEmailBtn: document.getElementById('upgradeEmailBtn')
+  backToSignInBtn: document.getElementById('backToSignInBtn'),  guestUpgrade: document.getElementById('guestUpgrade'), upgradeGoogleBtn: document.getElementById('upgradeGoogleBtn'), upgradeEmailForm: document.getElementById('upgradeEmailForm'), upgradeEmailInput: document.getElementById('upgradeEmailInput'), upgradePasswordInput: document.getElementById('upgradePasswordInput'), upgradeEmailBtn: document.getElementById('upgradeEmailBtn'),
+  langToggleBtn: document.getElementById('langToggleBtn'), langToggleBtnAuth: document.getElementById('langToggleBtnAuth')
   };
 
 // If index.html is out of sync with this app.js, the auth gate can silently
@@ -123,13 +566,14 @@ async function init() {
   recoverRunningTimer();
   bindEvents();
   applyTheme();
+  applyStaticTranslations();
   initTabs();
   renderAll();
   startClockLoop();
 
 
   if (firebaseConfigIsPlaceholder) {
-    els.authStatus.textContent = 'App not configured yet: replace the placeholder firebaseConfig values in assets/app.js with your real Firebase project keys.';
+    els.authStatus.textContent = t('status_configPlaceholder');
     els.signInBtn.disabled = true;
     els.emailSignInBtn.disabled = true;
     els.emailSignUpBtn.disabled = true;
@@ -140,20 +584,12 @@ async function init() {
   auth.onAuthStateChanged(handleAuthChange);
 }
 
-const AUTH_QUOTES = [
-  'Academic weapon loading...',
-  'Focus mode: on.',
-  'One thing at a time.',
-  'Back at it.',
-  'Your R-Score called. It wants attention.',
-  'One step closer to not cramming.'
-];
-
 function startAuthQuotes() {
   if (!els.authQuoteText || quoteTimerId) return;
   let index = 0;
   const type = () => {
-    const text = AUTH_QUOTES[index % AUTH_QUOTES.length];
+    const quotes = AUTH_QUOTES_BY_LANG[state.settings.language] || AUTH_QUOTES_BY_LANG.en;
+    const text = quotes[index % quotes.length];
     let charIndex = 0;
     els.authQuoteText.innerHTML = '<span class="cursor">&nbsp;</span>';
     const typeChar = () => {
@@ -280,7 +716,7 @@ async function handleAuthChange(user) {
 
     if (els.syncStatus) {
       els.syncStatus.textContent =
-        'Guest mode, saved on this device.';
+        t('status_guestSaved');
     }
 
     return;
@@ -295,28 +731,34 @@ async function handleAuthChange(user) {
 
   if (els.syncStatus) {
     els.syncStatus.textContent =
-      'Syncing…';
+      t('status_syncing');
   }
 
   try {
-    const remoteSnap =
-      await firestore
-        .collection('userStates')
-        .doc(user.uid)
-        .get();
+    const [remoteSnap, localSaved] = await Promise.all([
+      firestore.collection('userStates').doc(user.uid).get(),
+      loadState(activeStateKey)
+    ]);
 
     // A newer sign-in/sign-out happened while this was loading — the result
     // belongs to an account that's no longer active, so discard it.
     if (myGeneration !== authGeneration) return;
 
     if (remoteSnap.exists) {
-      // Existing account:
-      // Firestore is the source of truth.
-      suppressNextPush = true;
+      const remoteData = remoteSnap.data();
+      // The local copy can be more recent than Firestore if the debounced
+      // cloud push (schedulePush, ~1.5s) hadn't fired yet — e.g. the person
+      // reloaded right after starting a timer. Compare timestamps and keep
+      // whichever is actually newer instead of always trusting the cloud.
+      const remoteTime = remoteData?.updatedAt ? Date.parse(remoteData.updatedAt) : 0;
+      const localTime = localSaved?.updatedAt ? Date.parse(localSaved.updatedAt) : 0;
+      const useLocal = localSaved && localTime > remoteTime;
+
+      suppressNextPush = !useLocal;
 
       replaceState(
         buildSanitizedState(
-          remoteSnap.data()
+          useLocal ? localSaved : remoteData
         )
       );
 
@@ -324,14 +766,13 @@ async function handleAuthChange(user) {
       renderAll();
 
       await saveState(
-        {
-          projects: state.projects,
-          sessions: state.sessions,
-          settings: state.settings,
-          timer: state.timer
-        },
+        getPersistableState(),
         activeStateKey
       );
+
+      if (useLocal) {
+        await pushRemoteState();
+      }
 
     } else {
       // Brand-new account:
@@ -365,7 +806,7 @@ async function handleAuthChange(user) {
 
     if (els.syncStatus) {
       els.syncStatus.textContent =
-        'Synced.';
+        t('status_synced');
     }
 
   } catch (error) {
@@ -376,7 +817,7 @@ async function handleAuthChange(user) {
 
     if (els.syncStatus) {
       els.syncStatus.textContent =
-        'Sync failed — check your connection.';
+        t('status_syncFailed');
     }
   }
 }
@@ -396,13 +837,13 @@ function renderAccount() {
   }
   const isGuest = currentUser.isAnonymous;
   if (els.accountAvatar) { els.accountAvatar.hidden = !currentUser.photoURL; els.accountAvatar.src = currentUser.photoURL || ''; }
-  if (els.accountName) els.accountName.textContent = isGuest ? 'Guest account' : (currentUser.displayName || currentUser.email || 'Signed in');
+  if (els.accountName) els.accountName.textContent = isGuest ? t('account_guestLabel') : (currentUser.displayName || currentUser.email || t('account_signedIn'));
   if (els.accountEmail) els.accountEmail.textContent = isGuest ? '' : (currentUser.email || '');
   if (els.guestUpgrade) els.guestUpgrade.hidden = !isGuest;
 }
 
 async function signInWithGoogle() {
-  if (els.authStatus) els.authStatus.textContent = 'Opening Google…';
+  if (els.authStatus) els.authStatus.textContent = t('status_openingGoogle');
 
   try {
     await auth.signInWithPopup(googleProvider);
@@ -417,7 +858,7 @@ async function signInWithGoogle() {
 
 async function signUpWithEmail(email, password) {
   if (!email || !password) return;
-  els.authStatus.textContent = 'Creating account…';
+  els.authStatus.textContent = t('status_creatingAccount');
   try {
     await auth.createUserWithEmailAndPassword(
   email.trim().toLowerCase(),
@@ -443,7 +884,7 @@ async function signInWithEmail(
 
   if (els.authStatus) {
     els.authStatus.textContent =
-      'Signing in…';
+      t('status_signingIn');
   }
 
   try {
@@ -471,13 +912,13 @@ async function signInWithEmail(
 }
 
 async function continueAsGuest() {
-  els.authStatus.textContent = 'Continuing as guest…';
+  els.authStatus.textContent = t('status_continuingGuest');
   try {
     await auth.signInAnonymously();
     els.authStatus.textContent = '';
   } catch (error) {
     console.error('Anonymous sign-in failed:', error);
-    els.authStatus.textContent = 'Could not start a guest session.';
+    els.authStatus.textContent = t('status_couldNotStartGuest');
   }
 }
 
@@ -493,7 +934,7 @@ async function linkGoogleAccount() {
 
   if (els.syncStatus) {
     els.syncStatus.textContent =
-      'Opening Google…';
+      t('status_openingGoogle');
   }
 
   try {
@@ -521,7 +962,7 @@ async function linkEmailAccount(email, password) {
   } catch (error) {
     console.error('Linking email account failed:', error);
     if (error.code === 'auth/credential-already-in-use' || error.code === 'auth/email-already-in-use') {
-      els.syncStatus.textContent = 'An account with that email already exists. Sign out and sign in with it instead.';
+      els.syncStatus.textContent = t('status_emailExistsSwitch');
     } else {
       els.syncStatus.textContent = friendlyAuthError(error);
     }
@@ -530,43 +971,22 @@ async function linkEmailAccount(email, password) {
 
 function friendlyAuthError(error) {
   const map = {
-    'auth/email-already-in-use':
-      'An account with that email already exists, try signing in instead.',
-
-    'auth/invalid-email':
-      'That email address looks invalid.',
-
-    'auth/weak-password':
-      'Password should be at least 6 characters.',
-
-    'auth/wrong-password':
-      'Incorrect password. Try again or use “Forgot password?”.',
-
-    'auth/user-not-found':
-      'No account was found with that email.',
-
-    'auth/invalid-credential':
-      'The email or password was not accepted. Try “Forgot password?” if you are sure this is the right account.',
-
-    'auth/too-many-requests':
-      'Too many attempts. Please wait a little and try again.',
-
-    'auth/network-request-failed':
-      'Network error. Check your connection and try again.',
-
-    'auth/popup-closed-by-user':
-      'The sign-in window was closed.',
-
-    'auth/popup-blocked':
-      'Your browser blocked the sign-in window. Please allow pop-ups for Cégep Tracker.',
-
-    'auth/account-exists-with-different-credential':
-      'An account already exists with this email using another sign-in method.'
+    'auth/email-already-in-use': t('err_emailInUse'),
+    'auth/invalid-email': t('err_invalidEmail'),
+    'auth/weak-password': t('err_weakPassword'),
+    'auth/wrong-password': t('err_wrongPassword'),
+    'auth/user-not-found': t('err_userNotFound'),
+    'auth/invalid-credential': t('err_invalidCredential'),
+    'auth/too-many-requests': t('err_tooManyRequests'),
+    'auth/network-request-failed': t('err_networkFailed'),
+    'auth/popup-closed-by-user': t('err_popupClosed'),
+    'auth/popup-blocked': t('err_popupBlocked'),
+    'auth/account-exists-with-different-credential': t('err_accountExistsDifferentCred')
   };
 
   return (
     map[error.code] ||
-    'Something went wrong. Please try again.'
+    t('err_generic')
   );
 }
 
@@ -582,7 +1002,7 @@ async function sendPasswordReset(email) {
 
   if (els.authStatus) {
     els.authStatus.textContent =
-      'Sending reset link…';
+      t('status_sendingReset');
   }
 
   try {
@@ -592,7 +1012,7 @@ async function sendPasswordReset(email) {
 
     if (els.authStatus) {
       els.authStatus.textContent =
-        'Password reset link sent. Check your email.';
+        t('status_resetSent');
     }
 
   } catch (error) {
@@ -641,7 +1061,7 @@ async function pushRemoteState() {
 
     if (els.syncStatus) {
       els.syncStatus.textContent =
-        'Synced.';
+        t('status_synced');
     }
 
   } catch (error) {
@@ -652,7 +1072,7 @@ async function pushRemoteState() {
 
     if (els.syncStatus) {
       els.syncStatus.textContent =
-        'Sync failed — check your connection.';
+        t('status_syncFailed');
     }
   }
 }
@@ -704,6 +1124,8 @@ function initTabs() {
 
 function bindEvents() {
   els.sidebarToggle?.addEventListener('click', () => els.sidebar.classList.toggle('open'));
+  els.langToggleBtn?.addEventListener('click', () => setLanguage(state.settings.language === 'fr' ? 'en' : 'fr'));
+  els.langToggleBtnAuth?.addEventListener('click', () => setLanguage(state.settings.language === 'fr' ? 'en' : 'fr'));
   els.signInBtn?.addEventListener('click', signInWithGoogle);
   els.signOutBtn?.addEventListener('click', signOutUser);
   els.anonBtn?.addEventListener('click', continueAsGuest);
@@ -739,15 +1161,15 @@ els.passwordToggle?.addEventListener(
     els.passwordToggle.setAttribute(
       'aria-label',
       showing
-        ? 'Show password'
-        : 'Hide password'
+        ? t('auth_showPassword')
+        : t('auth_hidePassword')
     );
 
     els.passwordToggle.setAttribute(
       'title',
       showing
-        ? 'Show password'
-        : 'Hide password'
+        ? t('auth_showPassword')
+        : t('auth_hidePassword')
     );
   }
 );
@@ -853,7 +1275,7 @@ els.emailSignUpBtn?.addEventListener(
   els.taskForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const activeProject = getActiveProject();
-    if (!activeProject) return alert('Select or create a project first.');
+    if (!activeProject) return alert(t('alert_selectOrCreateProject'));
     const title = els.taskTitleInput.value.trim();
     if (!title) return;
     activeProject.tasks.unshift({ id: crypto.randomUUID(), title, completed: false, createdAt: new Date().toISOString(), dueDate: els.taskDueDateInput.value || null, priority: els.taskPriorityInput.value || 'medium' });
@@ -869,7 +1291,7 @@ els.emailSignUpBtn?.addEventListener(
     await persistState();
   });
   els.startPauseBtn.addEventListener('click', async () => {
-    if (!state.timer.isBreak && !getActiveProject()) return alert('Create or select a project first.');
+    if (!state.timer.isBreak && !getActiveProject()) return alert(t('alert_selectProjectFirst'));
     if (state.timer.isRunning) stopRunningTimer();
     else {
       ensureAudioContext();
@@ -914,12 +1336,12 @@ els.emailSignUpBtn?.addEventListener(
       replaceState(buildSanitizedState(parsed));
       renderAll();
       await persistState();
-      alert('Backup imported successfully.');
-    } catch { alert('That file could not be imported.'); }
+      alert(t('data_importSuccess'));
+    } catch { alert(t('data_importFail')); }
     finally { els.importInput.value = ''; }
   });
   els.resetDataBtn.addEventListener('click', async () => {
-    if (!confirm('Reset all saved projects, tasks, sessions, and timer settings?')) return;
+    if (!confirm(t('data_resetConfirm'))) return;
     stopRunningTimer(); await clearSavedState(); replaceState(createDefaultState()); renderAll(); await persistState();
   });
   if (els.soundToggle) els.soundToggle.addEventListener('change', async () => { state.settings.soundEnabled = els.soundToggle.checked; await persistState(); });
@@ -972,32 +1394,32 @@ function renderAll() {
 }
 
 function renderProjects() {
-  if (!state.projects.length) return els.projectList.innerHTML = '<div class="empty-state">No projects yet. Add a subject to begin.</div>';
+  if (!state.projects.length) return els.projectList.innerHTML = `<div class="empty-state">${t('projects_empty')}</div>`;
   els.projectList.innerHTML = state.projects.map((project) => {
     const total = getProjectTotalMinutes(project.id);
     const taskCount = project.tasks.length;
     const openTasks = project.tasks.filter((task) => !task.completed).length;
-    return `<div class="project-item ${project.id === state.timer.activeProjectId ? 'active' : ''}"><button class="project-select" data-project-select="${project.id}" type="button" style="all:unset; cursor:pointer; flex:1; min-width:0;"><span class="project-meta"><span class="project-dot" style="background:${project.color};"></span><span class="project-text"><span class="project-name">${escapeHtml(project.name)}</span><span class="project-minutes">${total} minutes logged · ${openTasks}/${taskCount} open tasks</span></span></span></button><span class="project-actions"><button class="mini-btn" data-project-edit="${project.id}" type="button">Edit</button><button class="mini-btn" data-project-delete="${project.id}" type="button">Delete</button></span></div>`;
+    return `<div class="project-item ${project.id === state.timer.activeProjectId ? 'active' : ''}"><button class="project-select" data-project-select="${project.id}" type="button" style="all:unset; cursor:pointer; flex:1; min-width:0;"><span class="project-meta"><span class="project-dot" style="background:${project.color};"></span><span class="project-text"><span class="project-name">${escapeHtml(project.name)}</span><span class="project-minutes">${t('projects_minutesLogged', { n: total, open: openTasks, total: taskCount })}</span></span></span></button><span class="project-actions"><button class="mini-btn" data-project-edit="${project.id}" type="button">${t('projects_edit')}</button><button class="mini-btn" data-project-delete="${project.id}" type="button">${t('projects_delete')}</button></span></div>`;
   }).join('');
   els.projectList.querySelectorAll('[data-project-select]').forEach((button) => button.addEventListener('click', async () => { state.timer.activeProjectId = button.dataset.projectSelect; renderAll(); await persistState(); }));
-  els.projectList.querySelectorAll('[data-project-edit]').forEach((button) => button.addEventListener('click', async () => { const project = state.projects.find((item) => item.id === button.dataset.projectEdit); if (!project) return; const nextName = prompt('Rename project', project.name)?.trim(); if (!nextName) return; project.name = nextName; renderAll(); await persistState(); }));
-  els.projectList.querySelectorAll('[data-project-delete]').forEach((button) => button.addEventListener('click', async () => { const projectId = button.dataset.projectDelete; const project = state.projects.find((item) => item.id === projectId); if (!project) return; if (!confirm(`Delete ${project.name}, all its tasks, and all its sessions?`)) return; state.projects = state.projects.filter((item) => item.id !== projectId); state.sessions = state.sessions.filter((session) => session.projectId !== projectId); if (state.timer.activeProjectId === projectId) state.timer.activeProjectId = state.projects[0]?.id ?? null; renderAll(); await persistState(); }));
+  els.projectList.querySelectorAll('[data-project-edit]').forEach((button) => button.addEventListener('click', async () => { const project = state.projects.find((item) => item.id === button.dataset.projectEdit); if (!project) return; const nextName = prompt(t('projects_renamePrompt'), project.name)?.trim(); if (!nextName) return; project.name = nextName; renderAll(); await persistState(); }));
+  els.projectList.querySelectorAll('[data-project-delete]').forEach((button) => button.addEventListener('click', async () => { const projectId = button.dataset.projectDelete; const project = state.projects.find((item) => item.id === projectId); if (!project) return; if (!confirm(t('projects_deleteConfirm', { name: project.name }))) return; state.projects = state.projects.filter((item) => item.id !== projectId); state.sessions = state.sessions.filter((session) => session.projectId !== projectId); if (state.timer.activeProjectId === projectId) state.timer.activeProjectId = state.projects[0]?.id ?? null; renderAll(); await persistState(); }));
 }
 
 function renderTimer() {
   const activeProject = getActiveProject();
   const totalSeconds = (state.timer.isBreak ? state.settings.breakMinutes : state.settings.focusMinutes) * 60;
   const progress = totalSeconds ? Math.max(0, (state.timer.remainingSeconds / totalSeconds) * 100) : 100;
-  els.activeProjectTitle.textContent = activeProject ? activeProject.name : 'No project selected';
-  els.modeChip.textContent = state.timer.isBreak ? 'Break mode' : 'Focus mode';
+  els.activeProjectTitle.textContent = activeProject ? activeProject.name : t('timer_noProject');
+  els.modeChip.textContent = state.timer.isBreak ? t('timer_breakMode') : t('timer_focusMode');
   els.timeDisplay.textContent = formatTime(state.timer.remainingSeconds);
   els.timerRing.style.setProperty('--progress', progress.toFixed(2));
   els.breakLength.textContent = `${state.settings.breakMinutes}m`;
   els.focusMinutesInput.value = state.settings.focusMinutes;
   els.breakMinutesInput.value = state.settings.breakMinutes;
-  els.startPauseBtn.textContent = state.timer.isRunning ? 'Pause' : 'Start';
+  els.startPauseBtn.textContent = state.timer.isRunning ? t('timer_pause') : t('timer_start');
   els.skipBtn.style.display = state.timer.isBreak ? 'inline-flex' : 'none';
-  els.timerMessage.textContent = state.timer.isBreak ? (state.timer.isRunning ? 'Short recovery before the next focus block.' : 'Break is ready whenever you are.') : (state.timer.isRunning ? 'Stay with this task until the timer ends.' : 'Choose a project and start your next session.');
+  els.timerMessage.textContent = state.timer.isBreak ? (state.timer.isRunning ? t('timer_shortRecovery') : t('timer_breakReady')) : (state.timer.isRunning ? t('timer_stayWithTask') : t('timer_chooseProject'));
 }
 
 function renderStats() {
@@ -1010,7 +1432,7 @@ function renderStats() {
   els.activeProjectMinutes.textContent = `${activeMinutes}m`;
   els.breakLength.textContent = `${state.settings.breakMinutes}m`;
   const totals = state.projects.map((project) => ({ ...project, minutes: todaySessions.filter((session) => session.projectId === project.id).reduce((sum, session) => sum + session.minutes, 0) })).sort((a, b) => b.minutes - a.minutes);
-  if (!totals.length) return els.breakdownList.innerHTML = '<div class="empty-state">Project totals will appear after your first saved session.</div>';
+  if (!totals.length) return els.breakdownList.innerHTML = `<div class="empty-state">${t('breakdown_empty')}</div>`;
   const max = Math.max(...totals.map((project) => project.minutes), 1);
   els.breakdownList.innerHTML = totals.map((project) => `<div class="breakdown-row"><div class="breakdown-header" style="display:flex; justify-content:space-between; gap:1rem; align-items:center;"><span style="display:flex; align-items:center; gap:0.6rem; min-width:0;"><span class="project-dot" style="background:${project.color};"></span><span class="breakdown-name">${escapeHtml(project.name)}</span></span><span class="breakdown-minutes">${project.minutes} min</span></div><div class="breakdown-bar"><div class="breakdown-fill" style="width:${(project.minutes / max) * 100}%; background:${project.color};"></div></div></div>`).join('');
 }
@@ -1021,9 +1443,9 @@ function renderHeatmapAndStreaks() {
   const max = Math.max(...values, 1);
   const activeDays = daily.filter((day) => day.total > 0).length;
   const { current, best } = getStreaks();
-  els.currentStreak.textContent = `${current} day${current === 1 ? '' : 's'}`;
-  els.bestStreak.textContent = `${best} day${best === 1 ? '' : 's'}`;
-  els.activeDays30.textContent = `${activeDays} active`;
+  els.currentStreak.textContent = tPlural('streak_days', current);
+  els.bestStreak.textContent = tPlural('streak_days', best);
+  els.activeDays30.textContent = t('streak_active', { n: activeDays });
   els.heatmap.innerHTML = daily.map(({ date, total }) => {
     const level = total === 0 ? 0 : total < max * 0.25 ? 1 : total < max * 0.5 ? 2 : total < max * 0.75 ? 3 : 4;
     return `<div class="heatmap-cell heatmap-level-${level}" title="${formatDateISO(date)} · ${total} minutes"><span>${date.getDate()}</span></div>`;
@@ -1038,39 +1460,39 @@ function renderGoal() {
   els.goalRing.style.setProperty('--goal-progress', percent);
   els.goalProgressPercent.textContent = `${percent}%`;
   els.goalProgressLabel.textContent = `${progressMinutes} / ${goal} min`;
-  els.goalRemaining.textContent = remaining > 0 ? `${remaining} min left` : 'Goal complete';
-  els.goalMessage.textContent = remaining > 0 ? `Keep going to reach your weekly target.` : 'Nice work — you reached this week’s goal.';
+  els.goalRemaining.textContent = remaining > 0 ? t('goal_minLeft', { n: remaining }) : t('goal_complete');
+  els.goalMessage.textContent = remaining > 0 ? t('goal_keepGoing') : t('goal_niceWork');
 }
 
 function renderTasks() {
   const activeProject = getActiveProject();
-  if (!activeProject) { els.taskProjectMeta.innerHTML = '<div class="empty-state">Select a project to manage tasks.</div>'; els.taskList.innerHTML = ''; return; }
+  if (!activeProject) { els.taskProjectMeta.innerHTML = `<div class="empty-state">${t('tasks_selectProject')}</div>`; els.taskList.innerHTML = ''; return; }
   const openTasks = activeProject.tasks.filter((task) => !task.completed).length;
-  els.taskProjectMeta.innerHTML = `<div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;"><span class="project-dot" style="background:${activeProject.color};"></span><strong>${escapeHtml(activeProject.name)}</strong><span class="task-project-chip">${openTasks} open · ${activeProject.tasks.length} total tasks</span></div>`;
-  if (!activeProject.tasks.length) return els.taskList.innerHTML = '<div class="empty-state">No tasks yet for this project. Add one above to start planning your work.</div>';
+  els.taskProjectMeta.innerHTML = `<div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;"><span class="project-dot" style="background:${activeProject.color};"></span><strong>${escapeHtml(activeProject.name)}</strong><span class="task-project-chip">${t('tasks_openTotal', { open: openTasks, total: activeProject.tasks.length })}</span></div>`;
+  if (!activeProject.tasks.length) return els.taskList.innerHTML = `<div class="empty-state">${t('tasks_noTasks')}</div>`;
   const tasks = activeProject.tasks.slice().sort((a, b) => Number(a.completed) - Number(b.completed) || compareDueDates(a.dueDate, b.dueDate));
-  els.taskList.innerHTML = tasks.map((task) => `<article class="task-card ${task.completed ? 'completed' : ''}"><button class="task-check ${task.completed ? 'is-complete' : ''}" data-task-toggle="${task.id}" type="button" aria-label="Mark task ${task.completed ? 'incomplete' : 'complete'}"></button><div class="task-main"><div class="task-topline"><span class="task-title">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${capitalize(task.priority)}</span></div><div class="task-meta">${formatTaskMeta(task)}</div></div><div class="task-actions"><button class="mini-btn" data-task-edit="${task.id}" type="button">Edit</button><button class="mini-btn warn" data-task-delete="${task.id}" type="button">Delete</button></div></article>`).join('');
+  els.taskList.innerHTML = tasks.map((task) => `<article class="task-card ${task.completed ? 'completed' : ''}"><button class="task-check ${task.completed ? 'is-complete' : ''}" data-task-toggle="${task.id}" type="button" aria-label="${task.completed ? t('tasks_markIncomplete') : t('tasks_markComplete')}"></button><div class="task-main"><div class="task-topline"><span class="task-title">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${translatePriority(task.priority)}</span></div><div class="task-meta">${formatTaskMeta(task)}</div></div><div class="task-actions"><button class="mini-btn" data-task-edit="${task.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-task-delete="${task.id}" type="button">${t('projects_delete')}</button></div></article>`).join('');
   els.taskList.querySelectorAll('[data-task-toggle]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskToggle); if (!task) return; task.completed = !task.completed; renderAll(); await persistState(); }));
   els.taskList.querySelectorAll('[data-task-delete]').forEach((button) => button.addEventListener('click', async () => { activeProject.tasks = activeProject.tasks.filter((task) => task.id !== button.dataset.taskDelete); renderAll(); await persistState(); }));
-  els.taskList.querySelectorAll('[data-task-edit]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskEdit); if (!task) return; const nextTitle = prompt('Edit task name', task.title)?.trim(); if (!nextTitle) return; task.title = nextTitle; const nextDueDate = prompt('Edit deadline (YYYY-MM-DD) or leave blank to remove', task.dueDate || '')?.trim(); task.dueDate = nextDueDate || null; const nextPriority = prompt('Priority: low, medium, or high', task.priority)?.trim().toLowerCase(); if (['low', 'medium', 'high'].includes(nextPriority)) task.priority = nextPriority; renderAll(); await persistState(); }));
+  els.taskList.querySelectorAll('[data-task-edit]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskEdit); if (!task) return; const nextTitle = prompt(t('tasks_renamePrompt'), task.title)?.trim(); if (!nextTitle) return; task.title = nextTitle; const nextDueDate = prompt(t('tasks_editDeadlinePrompt'), task.dueDate || '')?.trim(); task.dueDate = nextDueDate || null; const nextPriority = prompt(t('tasks_editPriorityPrompt'), task.priority)?.trim().toLowerCase(); if (['low', 'medium', 'high'].includes(nextPriority)) task.priority = nextPriority; renderAll(); await persistState(); }));
 }
 
 function renderDeadlines() {
   const upcoming = getAllUpcomingTasks();
-  if (!upcoming.length) return els.deadlineList.innerHTML = '<div class="empty-state">No upcoming deadlines yet. Add due dates to tasks so this section can guide your study schedule.</div>';
-  els.deadlineList.innerHTML = upcoming.slice(0, 8).map(({ project, task }) => { const deadline = getDeadlineDescriptor(task.dueDate); return `<article class="deadline-card"><span class="deadline-dot" style="background:${project.color};"></span><div class="deadline-main"><div class="deadline-topline"><span class="deadline-project">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${capitalize(task.priority)}</span></div><div class="deadline-meta">${escapeHtml(project.name)} · Due ${formatDate(task.dueDate)}</div></div><div class="deadline-days ${deadline.className}">${deadline.label}</div></article>`; }).join('');
+  if (!upcoming.length) return els.deadlineList.innerHTML = `<div class="empty-state">${t('deadlines_empty')}</div>`;
+  els.deadlineList.innerHTML = upcoming.slice(0, 8).map(({ project, task }) => { const deadline = getDeadlineDescriptor(task.dueDate); return `<article class="deadline-card"><span class="deadline-dot" style="background:${project.color};"></span><div class="deadline-main"><div class="deadline-topline"><span class="deadline-project">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${translatePriority(task.priority)}</span></div><div class="deadline-meta">${t('deadline_meta', { name: escapeHtml(project.name), date: formatDate(task.dueDate) })}</div></div><div class="deadline-days ${deadline.className}">${deadline.label}</div></article>`; }).join('');
 }
 
 function renderSessions() {
-  if (!state.sessions.length) return els.sessionList.innerHTML = '<div class="empty-state">Complete a focus session to build your study log.</div>';
-  els.sessionList.innerHTML = state.sessions.slice().sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt)).slice(0, 18).map((session) => `<article class="session-item"><span class="session-dot" style="background:${session.color};"></span><div><div class="session-title">${escapeHtml(session.projectName)}</div><div class="session-date">${formatDateTime(session.completedAt)}</div></div><div style="text-align:right;"><div class="session-title">${session.minutes}m</div><div class="session-time">focus</div></div></article>`).join('');
+  if (!state.sessions.length) return els.sessionList.innerHTML = `<div class="empty-state">${t('history_empty')}</div>`;
+  els.sessionList.innerHTML = state.sessions.slice().sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt)).slice(0, 18).map((session) => `<article class="session-item"><span class="session-dot" style="background:${session.color};"></span><div><div class="session-title">${escapeHtml(session.projectName)}</div><div class="session-date">${formatDateTime(session.completedAt)}</div></div><div style="text-align:right;"><div class="session-title">${session.minutes}m</div><div class="session-time">${t('history_focusLabel')}</div></div></article>`).join('');
 }
 
 function renderWeeklyChart() {
   const days = Array.from({ length: 7 }, (_, offset) => { const date = new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate() - (6 - offset)); return date; });
   const totals = days.map((date) => ({ date, total: state.sessions.filter((session) => sameDay(new Date(session.completedAt), date)).reduce((sum, session) => sum + session.minutes, 0) }));
   const max = Math.max(...totals.map((item) => item.total), 1);
-  els.weeklyChart.innerHTML = totals.map(({ date, total }) => `<div class="day-column"><div class="day-minutes">${total}m</div><div class="day-bar-wrap"><div class="day-bar" style="height:${Math.max(8, (total / max) * 180)}px;"></div></div><div class="day-label">${date.toLocaleDateString([], { weekday: 'short' })}</div></div>`).join('');
+  els.weeklyChart.innerHTML = totals.map(({ date, total }) => `<div class="day-column"><div class="day-minutes">${total}m</div><div class="day-bar-wrap"><div class="day-bar" style="height:${Math.max(8, (total / max) * 180)}px;"></div></div><div class="day-label">${date.toLocaleDateString(currentLocale(), { weekday: 'short' })}</div></div>`).join('');
 }
 
 function startClockLoop() {
@@ -1105,8 +1527,8 @@ function getActiveProject() { return state.projects.find((project) => project.id
 function getProjectTotalMinutes(projectId) { return state.sessions.filter((session) => session.projectId === projectId).reduce((sum, session) => sum + session.minutes, 0); }
 function getAllUpcomingTasks() { return state.projects.flatMap((project) => project.tasks.filter((task) => task.dueDate && !task.completed).map((task) => ({ project, task }))).sort((a, b) => compareDueDates(a.task.dueDate, b.task.dueDate)); }
 function compareDueDates(a, b) { if (!a && !b) return 0; if (!a) return 1; if (!b) return -1; return new Date(`${a}T00:00:00`).getTime() - new Date(`${b}T00:00:00`).getTime(); }
-function formatTaskMeta(task) { const parts = [task.completed ? 'Completed' : 'Open']; if (task.dueDate) { const descriptor = getDeadlineDescriptor(task.dueDate); parts.push(`Due ${formatDate(task.dueDate)}`); parts.push(descriptor.label); } else parts.push('No deadline'); return parts.join(' · '); }
-function getDeadlineDescriptor(dateString) { const today = new Date(); today.setHours(0,0,0,0); const due = new Date(`${dateString}T00:00:00`); due.setHours(0,0,0,0); const diffDays = Math.round((due.getTime() - today.getTime()) / 86400000); if (diffDays < 0) return { label: `${Math.abs(diffDays)} day${Math.abs(diffDays) === 1 ? '' : 's'} late`, className: 'overdue' }; if (diffDays === 0) return { label: 'Today', className: 'today' }; if (diffDays === 1) return { label: '1 day left', className: 'soon' }; return { label: `${diffDays} days left`, className: diffDays <= 3 ? 'soon' : '' }; }
+function formatTaskMeta(task) { const parts = [task.completed ? t('tasks_completed') : t('tasks_open')]; if (task.dueDate) { const descriptor = getDeadlineDescriptor(task.dueDate); parts.push(t('tasks_due', { date: formatDate(task.dueDate) })); parts.push(descriptor.label); } else parts.push(t('tasks_noDeadline')); return parts.join(' · '); }
+function getDeadlineDescriptor(dateString) { const today = new Date(); today.setHours(0,0,0,0); const due = new Date(`${dateString}T00:00:00`); due.setHours(0,0,0,0); const diffDays = Math.round((due.getTime() - today.getTime()) / 86400000); if (diffDays < 0) return { label: tPlural('deadline_late', Math.abs(diffDays)), className: 'overdue' }; if (diffDays === 0) return { label: t('deadline_today'), className: 'today' }; if (diffDays === 1) return { label: t('deadline_oneDayLeft'), className: 'soon' }; return { label: t('deadline_daysLeft', { n: diffDays }), className: diffDays <= 3 ? 'soon' : '' }; }
 function getDailyTotals(daysBack) {
   return Array.from({ length: daysBack }, (_, index) => {
     const date = new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate() - (daysBack - 1 - index));
@@ -1149,7 +1571,8 @@ function getPersistableState() {
     projects: state.projects,
     sessions: state.sessions,
     settings: state.settings,
-    timer: state.timer
+    timer: state.timer,
+    updatedAt: new Date().toISOString()
   };
 }
 
@@ -1311,8 +1734,8 @@ async function clearSavedState(
   );
 }
 function formatTime(totalSeconds) { const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0'); const seconds = String(totalSeconds % 60).padStart(2, '0'); return `${minutes}:${seconds}`; }
-function formatDateTime(value) { return new Date(value).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
-function formatDate(value) { return new Date(`${value}T00:00:00`).toLocaleDateString([], { month: 'short', day: 'numeric' }); }
+function formatDateTime(value) { return new Date(value).toLocaleString(currentLocale(), { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+function formatDate(value) { return new Date(`${value}T00:00:00`).toLocaleDateString(currentLocale(), { month: 'short', day: 'numeric' }); }
 function formatDateISO(value) { return new Date(value).toISOString().slice(0, 10); }
 function isToday(value) { return sameDay(new Date(value), new Date()); }
 function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
@@ -1320,4 +1743,5 @@ function clampNumber(value, min, max, fallback) { if (!Number.isFinite(value)) r
 function highlightPreset(minutes) { document.querySelectorAll('.preset-card').forEach((card) => card.classList.toggle('active', Number(card.dataset.minutes) === minutes)); }
 function clearPresetHighlight() { document.querySelectorAll('.preset-card').forEach((card) => card.classList.remove('active')); }
 function capitalize(value) { return value.charAt(0).toUpperCase() + value.slice(1); }
+function translatePriority(priority) { return t(`priority_${priority}`); }
 function escapeHtml(str) { return String(str).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
