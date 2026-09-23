@@ -387,10 +387,6 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(i
 
 /* --- Language toggle -------------------------------------------------- */
 .lang-toggle-auth {
-  position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
-  z-index: 60;
   border: 1px solid color-mix(in srgb, #173330 20%, transparent);
   background: rgba(250, 247, 239, 0.85);
   color: #173330;
