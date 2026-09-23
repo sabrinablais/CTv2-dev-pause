@@ -164,27 +164,48 @@
       </section>
 
       <section class="sidebar-card">
-        <div class="section-head compact">
+        <div class="section-head">
           <div>
-            <p class="eyebrow" data-i18n="spheres_eyebrow">Life areas</p>
-            <h2 data-i18n="spheres_heading">Your spheres</h2>
+            <p class="eyebrow" data-i18n="projects_eyebrow">Projects</p>
+            <h2 data-i18n="projects_heading">Your study spaces</h2>
           </div>
         </div>
-        <div class="sphere-nav" id="sphereNav">
-          <button class="sphere-nav-btn" type="button" data-sphere-nav="ecole">
-            <span class="sphere-nav-icon" aria-hidden="true">🎓</span>
-            <span data-i18n="category_ecole">School</span>
-          </button>
-          <button class="sphere-nav-btn" type="button" data-sphere-nav="parascolaire">
-            <span class="sphere-nav-icon" aria-hidden="true">🏅</span>
-            <span data-i18n="category_parascolaire">Extracurricular</span>
-          </button>
-          <button class="sphere-nav-btn" type="button" data-sphere-nav="personnel">
-            <span class="sphere-nav-icon" aria-hidden="true">🌱</span>
-            <span data-i18n="category_personnel">Personal</span>
-          </button>
+        <div id="projectList" class="project-list"></div>
+      </section>
+
+      <section class="sidebar-card">
+        <div class="section-head compact">
+          <div>
+            <p class="eyebrow" data-i18n="addProject_eyebrow">Add project</p>
+            <h2 data-i18n="addProject_heading">Create a new subject</h2>
+          </div>
         </div>
-        <button class="btn btn-ghost" id="sphereHomeBtn" type="button" data-i18n="spheres_backHome">← Dashboard</button>
+        <form id="projectForm" class="stack-form">
+          <label>
+            <span data-i18n="addProject_nameLabel">Project name</span>
+            <input id="projectName" type="text" maxlength="40" placeholder="Ex. Organic chemistry" data-i18n-placeholder="addProject_namePlaceholder" required />
+          </label>
+          <label>
+            <span data-i18n="addProject_colorLabel">Color</span>
+            <select id="projectColor">
+              <option value="#01696f" data-i18n="color_teal">Teal</option>
+              <option value="#437a22" data-i18n="color_green">Green</option>
+              <option value="#a12c7b" data-i18n="color_berry">Berry</option>
+              <option value="#da7101" data-i18n="color_orange">Orange</option>
+              <option value="#006494" data-i18n="color_blue">Blue</option>
+              <option value="#7a39bb" data-i18n="color_purple">Purple</option>
+            </select>
+          </label>
+          <label id="projectCategoryField">
+            <span data-i18n="addProject_categoryLabel">Life area</span>
+            <select id="projectCategory">
+              <option value="ecole" data-i18n="category_ecole">School</option>
+              <option value="parascolaire" data-i18n="category_parascolaire">Extracurricular</option>
+              <option value="personnel" data-i18n="category_personnel">Personal</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" type="submit" data-i18n="addProject_submit">Create project</button>
+        </form>
       </section>
 
       <section class="sidebar-card">
@@ -207,6 +228,8 @@
     </aside>
 
     <main class="main" id="mainContent">
+      <nav class="sphere-nav" id="sphereNav" aria-label="Life spheres"></nav>
+
       <header class="topbar panel">
         <div>
           <p class="eyebrow" data-i18n="dashboard_eyebrow">Dashboard</p>
@@ -223,82 +246,6 @@
           </button>
         </div>
       </header>
-
-      <section class="home-grid" id="homeView">
-        <article class="panel sphere-card" data-sphere-nav="ecole" role="button" tabindex="0">
-          <span class="sphere-card-icon" aria-hidden="true">🎓</span>
-          <h2 data-i18n="category_ecole">School</h2>
-          <p class="subtle" data-i18n="home_ecole_desc">Courses, homework and study time.</p>
-          <div class="sphere-card-stats">
-            <span id="homeStatsEcole">—</span>
-          </div>
-        </article>
-        <article class="panel sphere-card" data-sphere-nav="parascolaire" role="button" tabindex="0">
-          <span class="sphere-card-icon" aria-hidden="true">🏅</span>
-          <h2 data-i18n="category_parascolaire">Extracurricular</h2>
-          <p class="subtle" data-i18n="home_parascolaire_desc">Sports, clubs and commitments outside class.</p>
-          <div class="sphere-card-stats">
-            <span id="homeStatsParascolaire">—</span>
-          </div>
-        </article>
-        <article class="panel sphere-card" data-sphere-nav="personnel" role="button" tabindex="0">
-          <span class="sphere-card-icon" aria-hidden="true">🌱</span>
-          <h2 data-i18n="category_personnel">Personal</h2>
-          <p class="subtle" data-i18n="home_personnel_desc">Personal projects and habits.</p>
-          <div class="sphere-card-stats">
-            <span id="homeStatsPersonnel">—</span>
-          </div>
-        </article>
-      </section>
-
-      <div class="sphere-view" id="sphereView" hidden>
-        <header class="sphere-header panel">
-          <button class="btn btn-ghost sphere-back" id="sphereBackBtn" type="button" data-i18n="spheres_backHome">← Dashboard</button>
-          <div>
-            <p class="eyebrow" id="sphereEyebrow">Sphere</p>
-            <h2 id="sphereTitle">School</h2>
-            <p class="subtle" id="sphereSubtitle">Courses, homework and study time.</p>
-          </div>
-        </header>
-
-        <section class="content-grid">
-          <article class="panel">
-            <div class="section-head">
-              <div>
-                <p class="eyebrow" id="projectsEyebrow" data-i18n="projects_eyebrow">Projects</p>
-                <h2 id="projectsHeading" data-i18n="projects_heading">Your study spaces</h2>
-              </div>
-            </div>
-            <div id="projectList" class="project-list"></div>
-          </article>
-
-          <article class="panel">
-            <div class="section-head compact">
-              <div>
-                <p class="eyebrow" id="addProjectEyebrow" data-i18n="addProject_eyebrow">Add project</p>
-                <h2 id="addProjectHeading" data-i18n="addProject_heading">Create a new subject</h2>
-              </div>
-            </div>
-            <form id="projectForm" class="stack-form">
-              <label>
-                <span id="addProjectNameLabel" data-i18n="addProject_nameLabel">Project name</span>
-                <input id="projectName" type="text" maxlength="40" placeholder="Ex. Organic chemistry" data-i18n-placeholder="addProject_namePlaceholder" required />
-              </label>
-              <label>
-                <span data-i18n="addProject_colorLabel">Color</span>
-                <select id="projectColor">
-                  <option value="#01696f" data-i18n="color_teal">Teal</option>
-                  <option value="#437a22" data-i18n="color_green">Green</option>
-                  <option value="#a12c7b" data-i18n="color_berry">Berry</option>
-                  <option value="#da7101" data-i18n="color_orange">Orange</option>
-                  <option value="#006494" data-i18n="color_blue">Blue</option>
-                  <option value="#7a39bb" data-i18n="color_purple">Purple</option>
-                </select>
-              </label>
-              <button class="btn btn-primary" type="submit" id="addProjectSubmit" data-i18n="addProject_submit">Create project</button>
-            </form>
-          </article>
-        </section>
 
       <section class="hero-grid">
         <article class="panel timer-panel">
@@ -426,13 +373,13 @@
         <article class="panel">
           <div class="section-head compact">
             <div>
-              <p class="eyebrow" id="goalEyebrow" data-i18n="goal_eyebrow">Weekly goal</p>
-              <h2 id="goalHeading" data-i18n="goal_heading">Set a target</h2>
+              <p class="eyebrow" data-i18n="goal_eyebrow">Weekly goal</p>
+              <h2 data-i18n="goal_heading">Set a target</h2>
             </div>
           </div>
           <form id="goalForm" class="goal-form">
             <label>
-              <span id="goalTargetLabel" data-i18n="goal_targetLabel">Target minutes / week</span>
+              <span data-i18n="goal_targetLabel">Target minutes / week</span>
               <input id="goalMinutesInput" type="number" min="30" max="5000" step="15" value="300" />
             </label>
             <button class="btn btn-primary" type="submit" data-i18n="goal_save">Save goal</button>
@@ -456,8 +403,8 @@
         <article class="panel">
           <div class="section-head compact">
             <div>
-              <p class="eyebrow" id="tasksEyebrow" data-i18n="tasks_eyebrow">Tasks</p>
-              <h2 id="tasksHeading" data-i18n="tasks_heading">Project task board</h2>
+              <p class="eyebrow" data-i18n="tasks_eyebrow">Tasks</p>
+              <h2 data-i18n="tasks_heading">Project task board</h2>
             </div>
           </div>
 
@@ -465,7 +412,7 @@
 
           <form id="taskForm" class="task-form-grid">
             <label>
-              <span id="taskTitleLabel" data-i18n="tasks_taskLabel">Task</span>
+              <span data-i18n="tasks_taskLabel">Task</span>
               <input id="taskTitleInput" type="text" maxlength="120" placeholder="Ex. Finish chapter 5 review questions" data-i18n-placeholder="tasks_taskPlaceholder" required />
             </label>
             <label>
@@ -480,7 +427,7 @@
                 <option value="high" data-i18n="priority_high">High</option>
               </select>
             </label>
-            <button class="btn btn-primary" type="submit" id="tasksAddBtn" data-i18n="tasks_addTask">Add task</button>
+            <button class="btn btn-primary" type="submit" data-i18n="tasks_addTask">Add task</button>
           </form>
 
           <div id="taskList" class="task-list"></div>
@@ -520,7 +467,6 @@
           <p class="helper-text" data-i18n="weekly_helper">This graph updates from your saved session history.</p>
         </article>
       </section>
-      </div>
     </main>
   </div>
 
