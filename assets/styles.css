@@ -70,7 +70,11 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(i
 .project-minutes, .helper-text, .project-actions, .breakdown-minutes, .session-time, .session-date, .task-meta, .deadline-meta, .task-project-chip { color: var(--color-text-muted); font-size: var(--text-xs); }
 .project-minutes { line-height: 1.35; white-space: normal; }
 .project-actions, .task-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-.project-actions { justify-content: flex-end; }
+.project-actions { justify-content: flex-end; align-items: center; }
+.project-group { display: grid; gap: var(--space-3); }
+.project-group-title { margin: 0; }
+.project-group-empty { margin: 0; padding: 0.7rem 0.9rem; border-radius: var(--radius-md); border: 1px dashed color-mix(in srgb, var(--color-text) 15%, transparent); }
+.category-select { border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); background: var(--color-surface); color: var(--color-text-muted); border-radius: var(--radius-full); padding: 0.3rem 0.5rem; font-size: var(--text-xs); font-weight: 700; }
 .mini-btn { border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); background: transparent; border-radius: 999px; padding: 0.35rem 0.65rem; font-size: var(--text-xs); }
 .mini-btn.warn { color: var(--color-error); border-color: color-mix(in srgb, var(--color-error) 18%, transparent); }
 .mini-btn.done { color: var(--color-success); border-color: color-mix(in srgb, var(--color-success) 20%, transparent); }
