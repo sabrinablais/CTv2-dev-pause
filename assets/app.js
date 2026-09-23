@@ -44,7 +44,7 @@ const I18N = {
     status_resetSent: 'Password reset link sent. Check your email.',
     status_syncing: 'Syncing…',
     status_synced: 'Synced.',
-    status_syncFailed: 'Sync failed — check your connection.',
+    status_syncFailed: 'Sync failed: check your connection.',
     status_guestSaved: 'Guest mode, saved on this device.',
     status_emailExistsSwitch: 'An account with that email already exists. Sign out and sign in with it instead.',
     status_couldNotLink: 'Could not link that account.',
@@ -63,7 +63,7 @@ const I18N = {
     err_generic: 'Something went wrong. Please try again.',
     account_eyebrow: 'Account',
     account_heading: 'Your profile',
-    account_guestWarning: "You're using a guest account — this data only lives on this device/browser. Add a permanent sign-in to keep it safe:",
+    account_guestWarning: "You're using a guest account, this data only lives on this device/browser. Add a permanent sign-in to keep it safe:",
     account_linkGoogle: 'Link Google account',
     account_linkEmail: 'Link email account',
     account_signOut: 'Sign out',
@@ -151,7 +151,7 @@ const I18N = {
     goal_minLeft: '{n} min left',
     goal_complete: 'Goal complete',
     goal_keepGoing: 'Keep going to reach your weekly target.',
-    goal_niceWork: 'Nice work — you reached this week’s goal.',
+    goal_niceWork: 'Nice work! You reached this week’s goal.',
     tasks_eyebrow: 'Tasks',
     tasks_heading: 'Project task board',
     tasks_selectProject: 'Select a project to manage tasks.',
@@ -223,7 +223,7 @@ const I18N = {
     status_resetSent: 'Lien envoyé. Vérifie ton courriel.',
     status_syncing: 'Synchronisation…',
     status_synced: 'Synchronisé.',
-    status_syncFailed: 'Échec de synchronisation — vérifie ta connexion.',
+    status_syncFailed: 'Échec de synchronisation: vérifie ta connexion.',
     status_guestSaved: 'Mode invité, enregistré sur cet appareil.',
     status_emailExistsSwitch: 'Un compte avec ce courriel existe déjà. Déconnecte-toi et connecte-toi avec celui-ci.',
     status_couldNotLink: 'Impossible de lier ce compte.',
@@ -242,7 +242,7 @@ const I18N = {
     err_generic: 'Une erreur est survenue. Réessaie.',
     account_eyebrow: 'Compte',
     account_heading: 'Ton profil',
-    account_guestWarning: 'Tu utilises un compte invité — ces données ne vivent que sur cet appareil/navigateur. Ajoute une connexion permanente pour les protéger :',
+    account_guestWarning: 'Tu utilises un compte invité, ces données ne vivent que sur cet appareil/navigateur. Ajoute une connexion permanente pour les protéger :',
     account_linkGoogle: 'Lier un compte Google',
     account_linkEmail: 'Lier un compte courriel',
     account_signOut: 'Se déconnecter',
@@ -283,7 +283,7 @@ const I18N = {
     timer_breakMode: 'Mode pause',
     timer_remaining: 'Restant',
     timer_chooseProject: 'Choisis un projet et démarre ta prochaine session.',
-    timer_stayWithTask: 'Reste concentré\u00b7e jusqu\u2019à la fin du minuteur.',
+    timer_stayWithTask: 'Reste concentré(e) jusqu\u2019à la fin du minuteur.',
     timer_breakReady: 'La pause est prête quand tu veux.',
     timer_shortRecovery: 'Petite pause avant le prochain bloc de concentration.',
     timer_start: 'Démarrer',
@@ -301,7 +301,7 @@ const I18N = {
     timer_apply: 'Appliquer',
     timer_soundToggle: 'Son à la fin du minuteur',
     timer_focusModeAria: 'Passer en plein écran',
-    focus_banner: '📵 Mets ton téléphone de côté et concentre-toi.',
+    focus_banner: 'Mets ton téléphone de côté et concentre-toi.',
     focus_exitAria: 'Quitter le plein écran',
     alert_selectProjectFirst: 'Crée ou sélectionne d\u2019abord un projet.',
     alert_selectOrCreateProject: 'Sélectionne ou crée d\u2019abord un projet.',
@@ -330,7 +330,7 @@ const I18N = {
     goal_minLeft: '{n} min restantes',
     goal_complete: 'Objectif atteint',
     goal_keepGoing: 'Continue pour atteindre ton objectif hebdomadaire.',
-    goal_niceWork: 'Bravo — tu as atteint ton objectif cette semaine.',
+    goal_niceWork: 'Bravo! Tu as atteint ton objectif cette semaine.',
     tasks_eyebrow: 'Tâches',
     tasks_heading: 'Tableau des tâches du projet',
     tasks_selectProject: 'Sélectionne un projet pour gérer les tâches.',
@@ -475,7 +475,7 @@ let quoteTimerId = null;
 // Bumped every time handleAuthChange runs. If the user switches accounts again
 // (e.g. sign out -> guest) while an earlier call is still awaiting Firestore/
 // IndexedDB, the earlier call's generation goes stale and it must NOT apply
-// its (now outdated) result — otherwise the old account's data can overwrite
+// its (now outdated) result, otherwise the old account's data can overwrite
 // the new one's, which is exactly the "guest inherits my data" bug.
 let authGeneration = 0;
 
@@ -553,10 +553,10 @@ const els = {
 // fail to switch screens with no console error. Make that impossible to miss.
 if (!els.authScreen || !els.appShell) {
   const missing = [!els.authScreen && '#authScreen', !els.appShell && '#appShell'].filter(Boolean).join(' and ');
-  console.error(`Cégep Tracker: ${missing} not found in index.html — the login screen can never switch to the dashboard. Make sure index.html matches the latest version of this file.`);
+  console.error(`Cégep Tracker: ${missing} not found in index.html, the login screen can never switch to the dashboard. Make sure index.html matches the latest version of this file.`);
   const banner = document.createElement('div');
   banner.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#a12c7b;color:#fff;display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center;font-family:sans-serif;font-size:1.1rem;';
-  banner.textContent = `Configuration error: ${missing} missing from index.html. This index.html is out of date — replace it with the latest version.`;
+  banner.textContent = `Configuration error: ${missing} missing from index.html. This index.html is out of date, replace it with the latest version.`;
   document.body.appendChild(banner);
 }
 
@@ -684,7 +684,7 @@ async function handleAuthChange(user) {
         activeStateKey
       );
 
-    // A newer sign-in/sign-out happened while this was loading — the result
+    // A newer sign-in/sign-out happened while this was loading the result
     // belongs to an account that's no longer active, so discard it.
     if (myGeneration !== authGeneration) return;
 
@@ -747,7 +747,7 @@ async function handleAuthChange(user) {
       loadState(activeStateKey)
     ]);
 
-    // A newer sign-in/sign-out happened while this was loading — the result
+    // A newer sign-in/sign-out happened while this was loading the result
     // belongs to an account that's no longer active, so discard it.
     if (myGeneration !== authGeneration) return;
 
