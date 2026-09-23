@@ -121,6 +121,9 @@ const I18N = {
     timer_breakMinLabel: 'Break (min)',
     timer_apply: 'Apply',
     timer_soundToggle: 'Sound on when timer ends',
+    timer_focusModeAria: 'Enter focus mode (fullscreen)',
+    focus_banner: '📵 Put your phone aside and focus on your task.',
+    focus_exitAria: 'Exit focus mode',
     alert_selectProjectFirst: 'Create or select a project first.',
     alert_selectOrCreateProject: 'Select or create a project first.',
     today_eyebrow: 'Today',
@@ -297,6 +300,9 @@ const I18N = {
     timer_breakMinLabel: 'Pause (min)',
     timer_apply: 'Appliquer',
     timer_soundToggle: 'Son à la fin du minuteur',
+    timer_focusModeAria: 'Passer en plein écran',
+    focus_banner: '📵 Mets ton téléphone de côté et concentre-toi.',
+    focus_exitAria: 'Quitter le plein écran',
     alert_selectProjectFirst: 'Crée ou sélectionne d\u2019abord un projet.',
     alert_selectOrCreateProject: 'Sélectionne ou crée d\u2019abord un projet.',
     today_eyebrow: 'Aujourd\u2019hui',
@@ -517,6 +523,7 @@ const els = {
   projectList: document.getElementById('projectList'), projectForm: document.getElementById('projectForm'), projectName: document.getElementById('projectName'), projectColor: document.getElementById('projectColor'),
   exportBtn: document.getElementById('exportBtn'), importInput: document.getElementById('importInput'), resetDataBtn: document.getElementById('resetDataBtn'),
   activeProjectTitle: document.getElementById('activeProjectTitle'), modeChip: document.getElementById('modeChip'), timeDisplay: document.getElementById('timeDisplay'), timerMessage: document.getElementById('timerMessage'), timerRing: document.getElementById('timerRing'),
+  focusModeBtn: document.getElementById('focusModeBtn'), focusExitBtn: document.getElementById('focusExitBtn'), focusOverlay: document.getElementById('focusOverlay'), focusProjectTitle: document.getElementById('focusProjectTitle'), focusTimeDisplay: document.getElementById('focusTimeDisplay'), focusMessage: document.getElementById('focusMessage'), focusStartPauseBtn: document.getElementById('focusStartPauseBtn'), focusResetBtn: document.getElementById('focusResetBtn'),
   startPauseBtn: document.getElementById('startPauseBtn'), resetBtn: document.getElementById('resetBtn'), skipBtn: document.getElementById('skipBtn'), presetList: document.getElementById('presetList'),
   focusMinutesInput: document.getElementById('focusMinutesInput'), breakMinutesInput: document.getElementById('breakMinutesInput'), customTimerForm: document.getElementById('customTimerForm'),
   todayMinutes: document.getElementById('todayMinutes'), todaySessions: document.getElementById('todaySessions'), activeProjectMinutes: document.getElementById('activeProjectMinutes'), breakLength: document.getElementById('breakLength'), breakdownList: document.getElementById('breakdownList'),
@@ -1303,6 +1310,13 @@ els.emailSignUpBtn?.addEventListener(
     await persistState();
   });
   els.resetBtn.addEventListener('click', async () => { stopRunningTimer(); state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null; renderAll(); await persistState(); });
+  els.focusStartPauseBtn.addEventListener('click', () => els.startPauseBtn.click());
+  els.focusResetBtn.addEventListener('click', () => els.resetBtn.click());
+  els.focusModeBtn.addEventListener('click', () => enterFocusMode());
+  els.focusExitBtn.addEventListener('click', () => exitFocusMode());
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) els.focusOverlay.classList.remove('active');
+  });
   els.skipBtn.addEventListener('click', async () => { stopRunningTimer(); state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null; renderAll(); await persistState(); });
   els.presetList.addEventListener('click', async (event) => {
     const button = event.target.closest('.preset-card');
@@ -1420,6 +1434,10 @@ function renderTimer() {
   els.startPauseBtn.textContent = state.timer.isRunning ? t('timer_pause') : t('timer_start');
   els.skipBtn.style.display = state.timer.isBreak ? 'inline-flex' : 'none';
   els.timerMessage.textContent = state.timer.isBreak ? (state.timer.isRunning ? t('timer_shortRecovery') : t('timer_breakReady')) : (state.timer.isRunning ? t('timer_stayWithTask') : t('timer_chooseProject'));
+  els.focusProjectTitle.textContent = els.activeProjectTitle.textContent;
+  els.focusTimeDisplay.textContent = els.timeDisplay.textContent;
+  els.focusMessage.textContent = els.timerMessage.textContent;
+  els.focusStartPauseBtn.textContent = els.startPauseBtn.textContent;
 }
 
 function renderStats() {
@@ -1516,6 +1534,15 @@ async function completeCurrentBlock() {
   renderAll(); await persistState();
 }
 
+function enterFocusMode() {
+  renderTimer();
+  els.focusOverlay.classList.add('active');
+  if (els.focusOverlay.requestFullscreen) els.focusOverlay.requestFullscreen().catch(() => {});
+}
+function exitFocusMode() {
+  els.focusOverlay.classList.remove('active');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
 function stopRunningTimer() { state.timer.isRunning = false; state.timer.startedAt = null; state.timer.expectedEndAt = null; }
 function recoverRunningTimer() {
   if (!state.timer.isRunning || !state.timer.expectedEndAt) return stopRunningTimer();
