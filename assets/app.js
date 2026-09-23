@@ -97,8 +97,15 @@ const I18N = {
     data_importSuccess: 'Backup imported successfully.',
     data_importFail: 'That file could not be imported.',
     dashboard_eyebrow: 'Dashboard',
-    dashboard_heading: 'Your study buddy, all in one place',
-    dashboard_subtitle: 'Pick a subject, start studying, and keep track of everything in one place.',
+    dashboard_heading: 'Pick a life area to get started',
+    dashboard_subtitle: 'Each area keeps its own projects, tasks, goal and progress.',
+    spheres_eyebrow: 'Life areas',
+    spheres_heading: 'Your spheres',
+    spheres_backHome: '← Dashboard',
+    home_ecole_desc: 'Courses, homework and study time.',
+    home_parascolaire_desc: 'Sports, clubs and commitments outside class.',
+    home_personnel_desc: 'Personal projects and habits.',
+    home_stats: '{n} projects · {minutes} min this week',
     topbar_sidebarAria: 'Open or close sidebar',
     topbar_themeAria: 'Toggle dark mode',
     timer_eyebrow: 'Timer',
@@ -279,8 +286,15 @@ const I18N = {
     data_importSuccess: 'Sauvegarde importée avec succès.',
     data_importFail: 'Ce fichier n\u2019a pas pu être importé.',
     dashboard_eyebrow: 'Tableau de bord',
-    dashboard_heading: 'Ton copain d\u2019étude, tout au même endroit',
-    dashboard_subtitle: 'Choisis une matière, commence à étudier, et garde tout en un seul endroit.',
+    dashboard_heading: 'Choisis une sphère de vie pour commencer',
+    dashboard_subtitle: 'Chaque sphère garde ses propres projets, tâches, objectif et progrès.',
+    spheres_eyebrow: 'Sphères de vie',
+    spheres_heading: 'Tes sphères',
+    spheres_backHome: '← Tableau de bord',
+    home_ecole_desc: 'Cours, devoirs et temps d\u2019étude.',
+    home_parascolaire_desc: 'Sports, clubs et engagements en dehors des cours.',
+    home_personnel_desc: 'Projets personnels et habitudes.',
+    home_stats: '{n} projets · {minutes} min cette semaine',
     topbar_sidebarAria: 'Ouvrir ou fermer le menu',
     topbar_themeAria: 'Basculer le mode sombre',
     timer_eyebrow: 'Minuteur',
@@ -396,6 +410,69 @@ const AUTH_QUOTES_BY_LANG = {
   ]
 };
 
+// --- Sphere-specific wording --------------------------------------------
+// Each life sphere uses its own vocabulary so "goal" in École isn't the
+// same word/idea as "goal" in Parascolaire or Personnel.
+const SPHERE_TERMS = {
+  en: {
+    ecole: {
+      name: 'School', subtitle: 'Courses, homework and study time.',
+      projectsEyebrow: 'Courses', projectsHeading: 'Your courses',
+      addProjectEyebrow: 'Add course', addProjectHeading: 'Create a new course',
+      addProjectNameLabel: 'Course name', addProjectNamePlaceholder: 'Ex. Organic chemistry', addProjectSubmit: 'Create course',
+      goalEyebrow: 'Study time', goalHeading: 'Weekly study goal', goalTargetLabel: 'Study minutes / week',
+      tasksEyebrow: 'Homework', tasksHeading: 'Homework & assignments', taskLabel: 'Assignment', taskPlaceholder: 'Ex. Finish chapter 5 review questions', addTask: 'Add assignment'
+    },
+    parascolaire: {
+      name: 'Extracurricular', subtitle: 'Sports, clubs and commitments outside class.',
+      projectsEyebrow: 'Activities', projectsHeading: 'Your activities',
+      addProjectEyebrow: 'Add activity', addProjectHeading: 'Create a new activity',
+      addProjectNameLabel: 'Activity name', addProjectNamePlaceholder: 'Ex. Volleyball team', addProjectSubmit: 'Create activity',
+      goalEyebrow: 'Commitment', goalHeading: 'Weekly commitment goal', goalTargetLabel: 'Activity minutes / week',
+      tasksEyebrow: 'To-dos', tasksHeading: 'Activity to-dos', taskLabel: 'To-do', taskPlaceholder: 'Ex. Book the gym', addTask: 'Add to-do'
+    },
+    personnel: {
+      name: 'Personal', subtitle: 'Personal projects and habits.',
+      projectsEyebrow: 'Projects', projectsHeading: 'Your personal projects',
+      addProjectEyebrow: 'Add project', addProjectHeading: 'Create a new personal project',
+      addProjectNameLabel: 'Project name', addProjectNamePlaceholder: 'Ex. Learn guitar', addProjectSubmit: 'Create project',
+      goalEyebrow: 'Well-being', goalHeading: 'Weekly personal goal', goalTargetLabel: 'Minutes / week',
+      tasksEyebrow: 'Tasks', tasksHeading: 'Personal tasks', taskLabel: 'Task', taskPlaceholder: 'Ex. Read 20 pages', addTask: 'Add task'
+    }
+  },
+  fr: {
+    ecole: {
+      name: 'École', subtitle: 'Cours, devoirs et temps d\u2019étude.',
+      projectsEyebrow: 'Cours', projectsHeading: 'Tes cours',
+      addProjectEyebrow: 'Ajouter un cours', addProjectHeading: 'Créer un nouveau cours',
+      addProjectNameLabel: 'Nom du cours', addProjectNamePlaceholder: 'Ex. Chimie organique', addProjectSubmit: 'Créer le cours',
+      goalEyebrow: 'Temps d\u2019étude', goalHeading: 'Objectif d\u2019étude hebdomadaire', goalTargetLabel: 'Minutes d\u2019étude / semaine',
+      tasksEyebrow: 'Devoirs', tasksHeading: 'Devoirs et travaux', taskLabel: 'Devoir', taskPlaceholder: 'Ex. Terminer les questions du chapitre 5', addTask: 'Ajouter un devoir'
+    },
+    parascolaire: {
+      name: 'Parascolaire', subtitle: 'Sports, clubs et engagements en dehors des cours.',
+      projectsEyebrow: 'Activités', projectsHeading: 'Tes activités',
+      addProjectEyebrow: 'Ajouter une activité', addProjectHeading: 'Créer une nouvelle activité',
+      addProjectNameLabel: 'Nom de l\u2019activité', addProjectNamePlaceholder: 'Ex. Équipe de volleyball', addProjectSubmit: 'Créer l\u2019activité',
+      goalEyebrow: 'Engagement', goalHeading: 'Objectif d\u2019engagement hebdomadaire', goalTargetLabel: 'Minutes d\u2019activité / semaine',
+      tasksEyebrow: 'À faire', tasksHeading: 'À faire pour l\u2019activité', taskLabel: 'Tâche', taskPlaceholder: 'Ex. Réserver le gymnase', addTask: 'Ajouter une tâche'
+    },
+    personnel: {
+      name: 'Personnelle', subtitle: 'Projets personnels et habitudes.',
+      projectsEyebrow: 'Projets', projectsHeading: 'Tes projets personnels',
+      addProjectEyebrow: 'Ajouter un projet', addProjectHeading: 'Créer un nouveau projet personnel',
+      addProjectNameLabel: 'Nom du projet', addProjectNamePlaceholder: 'Ex. Apprendre la guitare', addProjectSubmit: 'Créer le projet',
+      goalEyebrow: 'Bien-être', goalHeading: 'Objectif personnel hebdomadaire', goalTargetLabel: 'Minutes / semaine',
+      tasksEyebrow: 'Tâches', tasksHeading: 'Tâches personnelles', taskLabel: 'Tâche', taskPlaceholder: 'Ex. Lire 20 pages', addTask: 'Ajouter une tâche'
+    }
+  }
+};
+function sphereTerms(sphere) {
+  const lang = (state && state.settings && state.settings.language) || 'en';
+  const dict = SPHERE_TERMS[lang] || SPHERE_TERMS.en;
+  return dict[sphere] || dict.ecole;
+}
+
 function t(key, vars) {
   const lang = (state && state.settings && state.settings.language) || 'en';
   const dict = I18N[lang] || I18N.en;
@@ -443,6 +520,7 @@ async function setLanguage(lang) {
   state.settings.language = lang;
   try { localStorage.setItem('ct_lang', lang); } catch (e) { /* ignore */ }
   applyStaticTranslations();
+  applySphereTerms();
   window.clearTimeout(quoteTimerId);
   quoteTimerId = null;
   startAuthQuotes();
@@ -489,6 +567,19 @@ function createDefaultProject(name, color, category) {
   return { id: crypto.randomUUID(), name, color, category: PROJECT_CATEGORIES.includes(category) ? category : 'ecole', tasks: [] };
 }
 const PROJECT_CATEGORIES = ['ecole', 'parascolaire', 'personnel'];
+const DEFAULT_GOAL_BY_SPHERE = { ecole: 300, parascolaire: 150, personnel: 150 };
+// Migrates the old single global weeklyGoalMinutes into a per-sphere goal,
+// and makes sure every sphere always has a valid numeric target.
+function sanitizeGoalBySphere(rawGoals, legacyGoalMinutes) {
+  const legacy = Number.isFinite(Number(legacyGoalMinutes)) ? clampNumber(Number(legacyGoalMinutes), 30, 5000, 300) : null;
+  const source = rawGoals && typeof rawGoals === 'object' ? rawGoals : {};
+  const next = {};
+  PROJECT_CATEGORIES.forEach((sphere) => {
+    const value = Number(source[sphere]);
+    next[sphere] = Number.isFinite(value) ? clampNumber(value, 30, 5000, DEFAULT_GOAL_BY_SPHERE[sphere]) : (legacy ?? DEFAULT_GOAL_BY_SPHERE[sphere]);
+  });
+  return next;
+}
 
 function createDefaultState() {
   return {
@@ -504,7 +595,7 @@ function createDefaultState() {
       theme: 'dark',
       soundEnabled: true,
       schemaVersion: 3,
-      weeklyGoalMinutes: 300,
+      weeklyGoalBySphere: { ecole: 300, parascolaire: 150, personnel: 150 },
       lastBackupAt: null,
       activeTab: 'timer',
       language: getInitialLanguage()
@@ -524,10 +615,19 @@ const state = createDefaultState();
 let dbPromise = null;
 let intervalId = null;
 let audioContext = null;
+// Which life sphere the user is currently viewing. null = the home/hub screen.
+let currentSphere = null;
 
 const els = {
   sidebar: document.getElementById('sidebar'), sidebarToggle: document.getElementById('sidebarToggle'), themeToggle: document.getElementById('themeToggle'), themeIcon: document.getElementById('themeIcon'),
-  projectList: document.getElementById('projectList'), projectForm: document.getElementById('projectForm'), projectName: document.getElementById('projectName'), projectColor: document.getElementById('projectColor'), projectCategory: document.getElementById('projectCategory'),
+  projectList: document.getElementById('projectList'), projectForm: document.getElementById('projectForm'), projectName: document.getElementById('projectName'), projectColor: document.getElementById('projectColor'),
+  homeView: document.getElementById('homeView'), sphereView: document.getElementById('sphereView'), sphereBackBtn: document.getElementById('sphereBackBtn'), sphereHomeBtn: document.getElementById('sphereHomeBtn'), sphereNav: document.getElementById('sphereNav'),
+  sphereEyebrow: document.getElementById('sphereEyebrow'), sphereTitle: document.getElementById('sphereTitle'), sphereSubtitle: document.getElementById('sphereSubtitle'),
+  projectsEyebrow: document.getElementById('projectsEyebrow'), projectsHeading: document.getElementById('projectsHeading'),
+  addProjectEyebrow: document.getElementById('addProjectEyebrow'), addProjectHeading: document.getElementById('addProjectHeading'), addProjectNameLabel: document.getElementById('addProjectNameLabel'), addProjectSubmit: document.getElementById('addProjectSubmit'),
+  goalEyebrow: document.getElementById('goalEyebrow'), goalHeading: document.getElementById('goalHeading'), goalTargetLabel: document.getElementById('goalTargetLabel'),
+  tasksEyebrow: document.getElementById('tasksEyebrow'), tasksHeading: document.getElementById('tasksHeading'), taskTitleLabel: document.getElementById('taskTitleLabel'), tasksAddBtn: document.getElementById('tasksAddBtn'),
+  homeStatsEcole: document.getElementById('homeStatsEcole'), homeStatsParascolaire: document.getElementById('homeStatsParascolaire'), homeStatsPersonnel: document.getElementById('homeStatsPersonnel'),
   exportBtn: document.getElementById('exportBtn'), importInput: document.getElementById('importInput'), resetDataBtn: document.getElementById('resetDataBtn'),
   activeProjectTitle: document.getElementById('activeProjectTitle'), modeChip: document.getElementById('modeChip'), timeDisplay: document.getElementById('timeDisplay'), timerMessage: document.getElementById('timerMessage'), timerRing: document.getElementById('timerRing'),
   focusModeBtn: document.getElementById('focusModeBtn'), focusExitBtn: document.getElementById('focusExitBtn'), focusOverlay: document.getElementById('focusOverlay'), focusProjectTitle: document.getElementById('focusProjectTitle'), focusTimeDisplay: document.getElementById('focusTimeDisplay'), focusMessage: document.getElementById('focusMessage'), focusStartPauseBtn: document.getElementById('focusStartPauseBtn'), focusResetBtn: document.getElementById('focusResetBtn'), focusTimerRing: document.getElementById('focusTimerRing'),
@@ -573,7 +673,8 @@ async function init() {
   await hydrateState();
 
   if (typeof state.settings.soundEnabled !== 'boolean') state.settings.soundEnabled = true;
-  if (!Number.isFinite(Number(state.settings.weeklyGoalMinutes))) state.settings.weeklyGoalMinutes = 300;
+  state.settings.weeklyGoalBySphere = sanitizeGoalBySphere(state.settings.weeklyGoalBySphere, state.settings.weeklyGoalMinutes);
+  delete state.settings.weeklyGoalMinutes;
   if (!state.timer.activeProjectId && state.projects[0]) state.timer.activeProjectId = state.projects[0].id;
   if (!['dark', 'light'].includes(state.settings.theme)) state.settings.theme = 'dark';
 
@@ -582,6 +683,8 @@ async function init() {
   applyTheme();
   applyStaticTranslations();
   initTabs();
+  currentSphere = null;
+  updateSphereView();
   renderAll();
   startClockLoop();
 
@@ -1138,6 +1241,14 @@ function initTabs() {
 
 function bindEvents() {
   els.sidebarToggle?.addEventListener('click', () => els.sidebar.classList.toggle('open'));
+  document.querySelectorAll('[data-sphere-nav]').forEach((el) => {
+    el.addEventListener('click', () => goSphere(el.dataset.sphereNav));
+    if (el.tagName !== 'BUTTON') {
+      el.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); goSphere(el.dataset.sphereNav); } });
+    }
+  });
+  els.sphereBackBtn?.addEventListener('click', () => goHome());
+  els.sphereHomeBtn?.addEventListener('click', () => goHome());
   els.langToggleBtn?.addEventListener('click', () => setLanguage(state.settings.language === 'fr' ? 'en' : 'fr'));
   els.langToggleBtnAuth?.addEventListener('click', () => setLanguage(state.settings.language === 'fr' ? 'en' : 'fr'));
   els.signInBtn?.addEventListener('click', signInWithGoogle);
@@ -1277,9 +1388,10 @@ els.emailSignUpBtn?.addEventListener(
   els.upgradeEmailForm?.addEventListener('submit', (event) => { event.preventDefault(); linkEmailAccount(els.upgradeEmailInput.value.trim(), els.upgradePasswordInput.value); });
   els.projectForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!currentSphere) return;
     const name = els.projectName.value.trim();
     if (!name) return;
-    const project = createDefaultProject(name, els.projectColor.value, els.projectCategory.value);
+    const project = createDefaultProject(name, els.projectColor.value, currentSphere);
     state.projects.unshift(project);
     state.timer.activeProjectId = project.id;
     els.projectForm.reset();
@@ -1300,7 +1412,8 @@ els.emailSignUpBtn?.addEventListener(
   });
   els.goalForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    state.settings.weeklyGoalMinutes = clampNumber(Number(els.goalMinutesInput.value), 30, 5000, 300);
+    if (!currentSphere) return;
+    state.settings.weeklyGoalBySphere[currentSphere] = clampNumber(Number(els.goalMinutesInput.value), 30, 5000, DEFAULT_GOAL_BY_SPHERE[currentSphere]);
     renderGoal();
     await persistState();
   });
@@ -1374,6 +1487,10 @@ els.emailSignUpBtn?.addEventListener(
 function replaceState(nextState) {
   state.projects = nextState.projects; state.sessions = nextState.sessions; state.settings = nextState.settings; state.timer = nextState.timer;
   if (!state.timer.activeProjectId && state.projects[0]) state.timer.activeProjectId = state.projects[0].id;
+  // A different account's data just replaced what's in memory — always land on
+  // the sphere hub rather than risk showing a sphere with mismatched data.
+  currentSphere = null;
+  updateSphereView();
 }
 
 function buildSanitizedState(parsed) {
@@ -1388,7 +1505,8 @@ function buildSanitizedState(parsed) {
   if (!next.projects.find((project) => project.id === next.timer.activeProjectId)) next.timer.activeProjectId = next.projects[0]?.id ?? null;
   next.timer.remainingSeconds = Number.isFinite(next.timer.remainingSeconds) && next.timer.remainingSeconds > 0 ? next.timer.remainingSeconds : next.settings.focusMinutes * 60;
   if (typeof next.settings.soundEnabled !== 'boolean') next.settings.soundEnabled = true;
-  if (!Number.isFinite(Number(next.settings.weeklyGoalMinutes))) next.settings.weeklyGoalMinutes = 300;
+  next.settings.weeklyGoalBySphere = sanitizeGoalBySphere(next.settings.weeklyGoalBySphere, next.settings.weeklyGoalMinutes);
+  delete next.settings.weeklyGoalMinutes;
   next.settings.schemaVersion = 3;
   return next;
 }
@@ -1412,28 +1530,106 @@ function setTimerSettings(focusMinutes, breakMinutes) {
 }
 
 function renderAll() {
-  renderProjects(); renderTimer(); renderStats(); renderHeatmapAndStreaks(); renderGoal(); renderTasks(); renderDeadlines(); renderSessions(); renderWeeklyChart();
+  renderHome(); renderProjects(); renderTimer(); renderStats(); renderHeatmapAndStreaks(); renderGoal(); renderTasks(); renderDeadlines(); renderSessions(); renderWeeklyChart();
   if (els.soundToggle) els.soundToggle.checked = state.settings.soundEnabled !== false;
-  if (els.goalMinutesInput) els.goalMinutesInput.value = state.settings.weeklyGoalMinutes;
+  if (els.goalMinutesInput && currentSphere) els.goalMinutesInput.value = state.settings.weeklyGoalBySphere[currentSphere];
 }
 
 function renderProjects() {
-  if (!state.projects.length) return els.projectList.innerHTML = `<div class="empty-state">${t('projects_empty')}</div>`;
-  const categoryOptions = (selected) => PROJECT_CATEGORIES.map((cat) => `<option value="${cat}" ${cat === selected ? 'selected' : ''}>${t(`category_${cat}`)}</option>`).join('');
-  els.projectList.innerHTML = PROJECT_CATEGORIES.map((category) => {
-    const projects = state.projects.filter((project) => (project.category || 'ecole') === category);
-    const items = projects.map((project) => {
-      const total = getProjectTotalMinutes(project.id);
-      const taskCount = project.tasks.length;
-      const openTasks = project.tasks.filter((task) => !task.completed).length;
-      return `<div class="project-item ${project.id === state.timer.activeProjectId ? 'active' : ''}"><button class="project-select" data-project-select="${project.id}" type="button" style="all:unset; cursor:pointer; flex:1; min-width:0;"><span class="project-meta"><span class="project-dot" style="background:${project.color};"></span><span class="project-text"><span class="project-name">${escapeHtml(project.name)}</span><span class="project-minutes">${t('projects_minutesLogged', { n: total, open: openTasks, total: taskCount })}</span></span></span></button><span class="project-actions"><select class="category-select" data-project-category="${project.id}">${categoryOptions(project.category || 'ecole')}</select><button class="mini-btn" data-project-edit="${project.id}" type="button">${t('projects_edit')}</button><button class="mini-btn" data-project-delete="${project.id}" type="button">${t('projects_delete')}</button></span></div>`;
-    }).join('') || `<p class="helper-text project-group-empty">${t('projects_groupEmpty')}</p>`;
-    return `<div class="project-group"><p class="eyebrow project-group-title">${t(`category_${category}`)}</p>${items}</div>`;
+  if (!els.projectList) return;
+  if (!currentSphere) { els.projectList.innerHTML = ''; return; }
+  const projects = getSphereProjects(currentSphere);
+  if (!projects.length) { els.projectList.innerHTML = `<div class="empty-state">${t('projects_groupEmpty')}</div>`; return; }
+  els.projectList.innerHTML = projects.map((project) => {
+    const total = getProjectTotalMinutes(project.id);
+    const taskCount = project.tasks.length;
+    const openTasks = project.tasks.filter((task) => !task.completed).length;
+    return `<div class="project-item ${project.id === state.timer.activeProjectId ? 'active' : ''}"><button class="project-select" data-project-select="${project.id}" type="button" style="all:unset; cursor:pointer; flex:1; min-width:0;"><span class="project-meta"><span class="project-dot" style="background:${project.color};"></span><span class="project-text"><span class="project-name">${escapeHtml(project.name)}</span><span class="project-minutes">${t('projects_minutesLogged', { n: total, open: openTasks, total: taskCount })}</span></span></span></button><span class="project-actions"><button class="mini-btn" data-project-edit="${project.id}" type="button">${t('projects_edit')}</button><button class="mini-btn" data-project-delete="${project.id}" type="button">${t('projects_delete')}</button></span></div>`;
   }).join('');
   els.projectList.querySelectorAll('[data-project-select]').forEach((button) => button.addEventListener('click', async () => { state.timer.activeProjectId = button.dataset.projectSelect; renderAll(); await persistState(); }));
   els.projectList.querySelectorAll('[data-project-edit]').forEach((button) => button.addEventListener('click', async () => { const project = state.projects.find((item) => item.id === button.dataset.projectEdit); if (!project) return; const nextName = prompt(t('projects_renamePrompt'), project.name)?.trim(); if (!nextName) return; project.name = nextName; renderAll(); await persistState(); }));
-  els.projectList.querySelectorAll('[data-project-delete]').forEach((button) => button.addEventListener('click', async () => { const projectId = button.dataset.projectDelete; const project = state.projects.find((item) => item.id === projectId); if (!project) return; if (!confirm(t('projects_deleteConfirm', { name: project.name }))) return; state.projects = state.projects.filter((item) => item.id !== projectId); state.sessions = state.sessions.filter((session) => session.projectId !== projectId); if (state.timer.activeProjectId === projectId) state.timer.activeProjectId = state.projects[0]?.id ?? null; renderAll(); await persistState(); }));
-  els.projectList.querySelectorAll('[data-project-category]').forEach((select) => select.addEventListener('change', async () => { const project = state.projects.find((item) => item.id === select.dataset.projectCategory); if (!project) return; project.category = PROJECT_CATEGORIES.includes(select.value) ? select.value : 'ecole'; renderAll(); await persistState(); }));
+  els.projectList.querySelectorAll('[data-project-delete]').forEach((button) => button.addEventListener('click', async () => {
+    const projectId = button.dataset.projectDelete;
+    const project = state.projects.find((item) => item.id === projectId);
+    if (!project) return;
+    if (!confirm(t('projects_deleteConfirm', { name: project.name }))) return;
+    state.projects = state.projects.filter((item) => item.id !== projectId);
+    state.sessions = state.sessions.filter((session) => session.projectId !== projectId);
+    if (state.timer.activeProjectId === projectId) state.timer.activeProjectId = getSphereProjects(currentSphere)[0]?.id ?? null;
+    renderAll(); await persistState();
+  }));
+}
+
+// --- Sphere helpers -------------------------------------------------
+function getSphereProjects(sphere) { return state.projects.filter((project) => (project.category || 'ecole') === sphere); }
+function getSphereProjectIds(sphere) { return new Set(getSphereProjects(sphere).map((project) => project.id)); }
+function getSphereSessions(sphere) { if (!sphere) return []; const ids = getSphereProjectIds(sphere); return state.sessions.filter((session) => ids.has(session.projectId)); }
+function getSphereMinutesThisWeek(sphere) {
+  const now = new Date();
+  const day = now.getDay();
+  const diffToMonday = (day + 6) % 7;
+  const monday = new Date(now); monday.setHours(0, 0, 0, 0); monday.setDate(now.getDate() - diffToMonday);
+  return getSphereSessions(sphere).filter((session) => new Date(session.completedAt) >= monday).reduce((sum, session) => sum + session.minutes, 0);
+}
+
+function goHome() {
+  currentSphere = null;
+  updateSphereView();
+  renderAll();
+}
+
+function goSphere(sphere) {
+  if (!PROJECT_CATEGORIES.includes(sphere)) return;
+  currentSphere = sphere;
+  const sphereProjects = getSphereProjects(sphere);
+  if (!state.timer.activeProjectId || !sphereProjects.find((project) => project.id === state.timer.activeProjectId)) {
+    state.timer.activeProjectId = sphereProjects[0]?.id ?? null;
+  }
+  updateSphereView();
+  renderAll();
+}
+
+function updateSphereView() {
+  if (els.homeView) els.homeView.hidden = Boolean(currentSphere);
+  if (els.sphereView) els.sphereView.hidden = !currentSphere;
+  document.querySelectorAll('[data-sphere-nav]').forEach((btn) => btn.classList.toggle('active', btn.dataset.sphereNav === currentSphere));
+  applySphereTerms();
+  if (els.sidebar) els.sidebar.classList.remove('open');
+}
+
+function applySphereTerms() {
+  if (!currentSphere) return;
+  const terms = sphereTerms(currentSphere);
+  if (els.sphereEyebrow) els.sphereEyebrow.textContent = t('spheres_eyebrow');
+  if (els.sphereTitle) els.sphereTitle.textContent = terms.name;
+  if (els.sphereSubtitle) els.sphereSubtitle.textContent = terms.subtitle;
+  if (els.projectsEyebrow) els.projectsEyebrow.textContent = terms.projectsEyebrow;
+  if (els.projectsHeading) els.projectsHeading.textContent = terms.projectsHeading;
+  if (els.addProjectEyebrow) els.addProjectEyebrow.textContent = terms.addProjectEyebrow;
+  if (els.addProjectHeading) els.addProjectHeading.textContent = terms.addProjectHeading;
+  if (els.addProjectNameLabel) els.addProjectNameLabel.textContent = terms.addProjectNameLabel;
+  if (els.projectName) els.projectName.setAttribute('placeholder', terms.addProjectNamePlaceholder);
+  if (els.addProjectSubmit) els.addProjectSubmit.textContent = terms.addProjectSubmit;
+  if (els.goalEyebrow) els.goalEyebrow.textContent = terms.goalEyebrow;
+  if (els.goalHeading) els.goalHeading.textContent = terms.goalHeading;
+  if (els.goalTargetLabel) els.goalTargetLabel.textContent = terms.goalTargetLabel;
+  if (els.tasksEyebrow) els.tasksEyebrow.textContent = terms.tasksEyebrow;
+  if (els.tasksHeading) els.tasksHeading.textContent = terms.tasksHeading;
+  if (els.taskTitleLabel) els.taskTitleLabel.textContent = terms.taskLabel;
+  if (els.taskTitleInput) els.taskTitleInput.setAttribute('placeholder', terms.taskPlaceholder);
+  if (els.tasksAddBtn) els.tasksAddBtn.textContent = terms.addTask;
+}
+
+function renderHome() {
+  if (!els.homeView) return;
+  const statEl = { ecole: els.homeStatsEcole, parascolaire: els.homeStatsParascolaire, personnel: els.homeStatsPersonnel };
+  PROJECT_CATEGORIES.forEach((sphere) => {
+    const el = statEl[sphere];
+    if (!el) return;
+    const projectCount = getSphereProjects(sphere).length;
+    const minutes = getSphereMinutesThisWeek(sphere);
+    el.textContent = t('home_stats', { n: projectCount, minutes });
+  });
 }
 
 function renderTimer() {
@@ -1459,7 +1655,9 @@ function renderTimer() {
 }
 
 function renderStats() {
-  const todaySessions = state.sessions.filter((session) => isToday(session.completedAt));
+  if (!currentSphere) return;
+  const sphereSessions = getSphereSessions(currentSphere);
+  const todaySessions = sphereSessions.filter((session) => isToday(session.completedAt));
   const totalMinutes = todaySessions.reduce((sum, session) => sum + session.minutes, 0);
   const activeProject = getActiveProject();
   const activeMinutes = activeProject ? todaySessions.filter((session) => session.projectId === activeProject.id).reduce((sum, session) => sum + session.minutes, 0) : 0;
@@ -1467,13 +1665,14 @@ function renderStats() {
   els.todaySessions.textContent = todaySessions.length;
   els.activeProjectMinutes.textContent = `${activeMinutes}m`;
   els.breakLength.textContent = `${state.settings.breakMinutes}m`;
-  const totals = state.projects.map((project) => ({ ...project, minutes: todaySessions.filter((session) => session.projectId === project.id).reduce((sum, session) => sum + session.minutes, 0) })).sort((a, b) => b.minutes - a.minutes);
+  const totals = getSphereProjects(currentSphere).map((project) => ({ ...project, minutes: todaySessions.filter((session) => session.projectId === project.id).reduce((sum, session) => sum + session.minutes, 0) })).sort((a, b) => b.minutes - a.minutes);
   if (!totals.length) return els.breakdownList.innerHTML = `<div class="empty-state">${t('breakdown_empty')}</div>`;
   const max = Math.max(...totals.map((project) => project.minutes), 1);
   els.breakdownList.innerHTML = totals.map((project) => `<div class="breakdown-row"><div class="breakdown-header" style="display:flex; justify-content:space-between; gap:1rem; align-items:center;"><span style="display:flex; align-items:center; gap:0.6rem; min-width:0;"><span class="project-dot" style="background:${project.color};"></span><span class="breakdown-name">${escapeHtml(project.name)}</span></span><span class="breakdown-minutes">${project.minutes} min</span></div><div class="breakdown-bar"><div class="breakdown-fill" style="width:${(project.minutes / max) * 100}%; background:${project.color};"></div></div></div>`).join('');
 }
 
 function renderHeatmapAndStreaks() {
+  if (!currentSphere) return;
   const daily = getDailyTotals(30);
   const values = daily.map((day) => day.total);
   const max = Math.max(...values, 1);
@@ -1489,7 +1688,8 @@ function renderHeatmapAndStreaks() {
 }
 
 function renderGoal() {
-  const goal = clampNumber(Number(state.settings.weeklyGoalMinutes), 30, 5000, 300);
+  if (!currentSphere) return;
+  const goal = clampNumber(Number(state.settings.weeklyGoalBySphere[currentSphere]), 30, 5000, DEFAULT_GOAL_BY_SPHERE[currentSphere]);
   const progressMinutes = getThisWeekMinutes();
   const percent = Math.min(100, Math.round((progressMinutes / goal) * 100));
   const remaining = Math.max(0, goal - progressMinutes);
@@ -1514,19 +1714,24 @@ function renderTasks() {
 }
 
 function renderDeadlines() {
+  if (!currentSphere) return;
   const upcoming = getAllUpcomingTasks();
   if (!upcoming.length) return els.deadlineList.innerHTML = `<div class="empty-state">${t('deadlines_empty')}</div>`;
   els.deadlineList.innerHTML = upcoming.slice(0, 8).map(({ project, task }) => { const deadline = getDeadlineDescriptor(task.dueDate); return `<article class="deadline-card"><span class="deadline-dot" style="background:${project.color};"></span><div class="deadline-main"><div class="deadline-topline"><span class="deadline-project">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${translatePriority(task.priority)}</span></div><div class="deadline-meta">${t('deadline_meta', { name: escapeHtml(project.name), date: formatDate(task.dueDate) })}</div></div><div class="deadline-days ${deadline.className}">${deadline.label}</div></article>`; }).join('');
 }
 
 function renderSessions() {
-  if (!state.sessions.length) return els.sessionList.innerHTML = `<div class="empty-state">${t('history_empty')}</div>`;
-  els.sessionList.innerHTML = state.sessions.slice().sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt)).slice(0, 18).map((session) => `<article class="session-item"><span class="session-dot" style="background:${session.color};"></span><div><div class="session-title">${escapeHtml(session.projectName)}</div><div class="session-date">${formatDateTime(session.completedAt)}</div></div><div style="text-align:right;"><div class="session-title">${session.minutes}m</div><div class="session-time">${t('history_focusLabel')}</div></div></article>`).join('');
+  if (!currentSphere) return;
+  const sessions = getSphereSessions(currentSphere);
+  if (!sessions.length) return els.sessionList.innerHTML = `<div class="empty-state">${t('history_empty')}</div>`;
+  els.sessionList.innerHTML = sessions.slice().sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt)).slice(0, 18).map((session) => `<article class="session-item"><span class="session-dot" style="background:${session.color};"></span><div><div class="session-title">${escapeHtml(session.projectName)}</div><div class="session-date">${formatDateTime(session.completedAt)}</div></div><div style="text-align:right;"><div class="session-title">${session.minutes}m</div><div class="session-time">${t('history_focusLabel')}</div></div></article>`).join('');
 }
 
 function renderWeeklyChart() {
+  if (!currentSphere) return;
+  const sessions = getSphereSessions(currentSphere);
   const days = Array.from({ length: 7 }, (_, offset) => { const date = new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate() - (6 - offset)); return date; });
-  const totals = days.map((date) => ({ date, total: state.sessions.filter((session) => sameDay(new Date(session.completedAt), date)).reduce((sum, session) => sum + session.minutes, 0) }));
+  const totals = days.map((date) => ({ date, total: sessions.filter((session) => sameDay(new Date(session.completedAt), date)).reduce((sum, session) => sum + session.minutes, 0) }));
   const max = Math.max(...totals.map((item) => item.total), 1);
   els.weeklyChart.innerHTML = totals.map(({ date, total }) => `<div class="day-column"><div class="day-minutes">${total}m</div><div class="day-bar-wrap"><div class="day-bar" style="height:${Math.max(8, (total / max) * 180)}px;"></div></div><div class="day-label">${date.toLocaleDateString(currentLocale(), { weekday: 'short' })}</div></div>`).join('');
 }
@@ -1574,14 +1779,15 @@ function recoverRunningTimer() {
 }
 function getActiveProject() { return state.projects.find((project) => project.id === state.timer.activeProjectId) ?? null; }
 function getProjectTotalMinutes(projectId) { return state.sessions.filter((session) => session.projectId === projectId).reduce((sum, session) => sum + session.minutes, 0); }
-function getAllUpcomingTasks() { return state.projects.flatMap((project) => project.tasks.filter((task) => task.dueDate && !task.completed).map((task) => ({ project, task }))).sort((a, b) => compareDueDates(a.task.dueDate, b.task.dueDate)); }
+function getAllUpcomingTasks() { return getSphereProjects(currentSphere || 'ecole').flatMap((project) => project.tasks.filter((task) => task.dueDate && !task.completed).map((task) => ({ project, task }))).sort((a, b) => compareDueDates(a.task.dueDate, b.task.dueDate)); }
 function compareDueDates(a, b) { if (!a && !b) return 0; if (!a) return 1; if (!b) return -1; return new Date(`${a}T00:00:00`).getTime() - new Date(`${b}T00:00:00`).getTime(); }
 function formatTaskMeta(task) { const parts = [task.completed ? t('tasks_completed') : t('tasks_open')]; if (task.dueDate) { const descriptor = getDeadlineDescriptor(task.dueDate); parts.push(t('tasks_due', { date: formatDate(task.dueDate) })); parts.push(descriptor.label); } else parts.push(t('tasks_noDeadline')); return parts.join(' · '); }
 function getDeadlineDescriptor(dateString) { const today = new Date(); today.setHours(0,0,0,0); const due = new Date(`${dateString}T00:00:00`); due.setHours(0,0,0,0); const diffDays = Math.round((due.getTime() - today.getTime()) / 86400000); if (diffDays < 0) return { label: tPlural('deadline_late', Math.abs(diffDays)), className: 'overdue' }; if (diffDays === 0) return { label: t('deadline_today'), className: 'today' }; if (diffDays === 1) return { label: t('deadline_oneDayLeft'), className: 'soon' }; return { label: t('deadline_daysLeft', { n: diffDays }), className: diffDays <= 3 ? 'soon' : '' }; }
 function getDailyTotals(daysBack) {
+  const sessions = getSphereSessions(currentSphere);
   return Array.from({ length: daysBack }, (_, index) => {
     const date = new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate() - (daysBack - 1 - index));
-    const total = state.sessions.filter((session) => sameDay(new Date(session.completedAt), date)).reduce((sum, session) => sum + session.minutes, 0);
+    const total = sessions.filter((session) => sameDay(new Date(session.completedAt), date)).reduce((sum, session) => sum + session.minutes, 0);
     return { date, total };
   });
 }
@@ -1597,7 +1803,7 @@ function getThisWeekMinutes() {
   const day = now.getDay();
   const diffToMonday = (day + 6) % 7;
   const monday = new Date(now); monday.setHours(0,0,0,0); monday.setDate(now.getDate() - diffToMonday);
-  return state.sessions.filter((session) => new Date(session.completedAt) >= monday).reduce((sum, session) => sum + session.minutes, 0);
+  return getSphereSessions(currentSphere).filter((session) => new Date(session.completedAt) >= monday).reduce((sum, session) => sum + session.minutes, 0);
 }
 function ensureAudioContext() { if (!audioContext) { const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; audioContext = new Ctx(); } if (audioContext && audioContext.state === 'suspended') audioContext.resume(); }
 function playAlarm() { if (!state.settings.soundEnabled) return; try { ensureAudioContext(); if (!audioContext) return; const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain(); oscillator.type = 'square'; oscillator.frequency.value = 880; gain.gain.value = 0.3; oscillator.connect(gain); gain.connect(audioContext.destination); const now = audioContext.currentTime; oscillator.start(now); oscillator.stop(now + 0.4); } catch (e) { console.warn('Could not play alarm sound', e); } }
