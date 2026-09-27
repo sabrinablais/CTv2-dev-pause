@@ -1764,7 +1764,7 @@ function renderGoal() {
 
 function renderSubtaskList(task) {
   if (!task.subtasks.length) return `<p class="subtask-empty">${t('subtasks_empty')}</p>`;
-  return task.subtasks.map((subtask) => `<div class="subtask-item ${subtask.completed ? 'completed' : ''}" data-subtask-id="${subtask.id}"><span class="subtask-drag-handle" draggable="true" aria-label="${t('subtasks_dragAria')}" title="${t('subtasks_dragAria')}">⠿</span><button class="subtask-check ${subtask.completed ? 'is-complete' : ''}" data-subtask-toggle="${task.id}|${subtask.id}" type="button" aria-label="${subtask.completed ? t('subtasks_markIncomplete') : t('subtasks_markComplete')}"></button><span class="subtask-title">${escapeHtml(subtask.title)}</span><span class="subtask-item-actions"><button class="mini-btn" data-subtask-edit="${task.id}|${subtask.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-subtask-delete="${task.id}|${subtask.id}" type="button" aria-label="${t('subtasks_deleteAria')}">${t('projects_delete')}</button></span></div>`).join('');
+  return task.subtasks.map((subtask) => `<div class="subtask-item ${subtask.completed ? 'completed' : ''}" data-subtask-id="${subtask.id}"><span class="subtask-drag-handle" aria-label="${t('subtasks_dragAria')}" title="${t('subtasks_dragAria')}">⠿</span><button class="subtask-check ${subtask.completed ? 'is-complete' : ''}" data-subtask-toggle="${task.id}|${subtask.id}" type="button" aria-label="${subtask.completed ? t('subtasks_markIncomplete') : t('subtasks_markComplete')}"></button><span class="subtask-title">${escapeHtml(subtask.title)}</span><span class="subtask-item-actions"><button class="mini-btn" data-subtask-edit="${task.id}|${subtask.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-subtask-delete="${task.id}|${subtask.id}" type="button" aria-label="${t('subtasks_deleteAria')}">${t('projects_delete')}</button></span></div>`).join('');
 }
 
 function getSubtaskDragAfterElement(container, y) {
@@ -1836,33 +1836,49 @@ function renderTasks() {
   els.taskList.querySelectorAll('[data-subtask-add]').forEach((button) => button.addEventListener('click', () => addSubtask(button.dataset.subtaskAdd)));
   els.taskList.querySelectorAll('[data-subtask-input]').forEach((input) => input.addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); addSubtask(input.dataset.subtaskInput); } }));
   els.taskList.querySelectorAll('.subtask-drag-handle').forEach((handle) => {
-    handle.addEventListener('dragstart', (event) => {
+    handle.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
       const item = handle.closest('.subtask-item');
-      if (!item) return;
+      const listEl = item?.closest('.subtask-list');
+      if (!item || !listEl) return;
+      event.preventDefault();
+      handle.setPointerCapture(event.pointerId);
+      const state = { pointerId: event.pointerId, startY: event.clientY };
       item.classList.add('dragging');
-      event.dataTransfer.effectAllowed = 'move';
-      event.dataTransfer.setData('text/plain', item.dataset.subtaskId);
-      try { event.dataTransfer.setDragImage(item, 16, 16); } catch (e) { /* ignore */ }
-    });
-    handle.addEventListener('dragend', () => {
-      handle.closest('.subtask-item')?.classList.remove('dragging');
-    });
-  });
-  els.taskList.querySelectorAll('.subtask-list').forEach((list) => {
-    list.addEventListener('dragover', (event) => {
-      const dragging = list.querySelector('.subtask-item.dragging');
-      if (!dragging) return;
-      event.preventDefault();
-      const afterElement = getSubtaskDragAfterElement(list, event.clientY);
-      if (afterElement == null) list.appendChild(dragging); else list.insertBefore(dragging, afterElement);
-    });
-    list.addEventListener('drop', async (event) => {
-      event.preventDefault();
-      const task = activeProject.tasks.find((item) => item.id === list.dataset.taskId);
-      if (!task) return;
-      const orderedIds = Array.from(list.querySelectorAll('.subtask-item')).map((el) => el.dataset.subtaskId);
-      task.subtasks.sort((a, b) => orderedIds.indexOf(a.id) - orderedIds.indexOf(b.id));
-      await persistState();
+      item.style.position = 'relative';
+      item.style.zIndex = '5';
+      const rebase = (moveEvent) => { item.style.transform = 'none'; state.startY = moveEvent.clientY; handle.setPointerCapture(moveEvent.pointerId); };
+      const onMove = (moveEvent) => {
+        if (moveEvent.pointerId !== state.pointerId) return;
+        moveEvent.preventDefault();
+        item.style.transform = `translateY(${moveEvent.clientY - state.startY}px)`;
+        const afterElement = getSubtaskDragAfterElement(listEl, moveEvent.clientY);
+        if (afterElement == null) {
+          if (listEl.lastElementChild !== item) { listEl.appendChild(item); rebase(moveEvent); }
+        } else if (afterElement !== item) {
+          listEl.insertBefore(item, afterElement);
+          rebase(moveEvent);
+        }
+      };
+      const onUp = async (upEvent) => {
+        if (upEvent.pointerId !== state.pointerId) return;
+        handle.removeEventListener('pointermove', onMove);
+        handle.removeEventListener('pointerup', onUp);
+        handle.removeEventListener('pointercancel', onUp);
+        item.style.transform = '';
+        item.style.position = '';
+        item.style.zIndex = '';
+        item.classList.remove('dragging');
+        const task = activeProject.tasks.find((t) => t.id === listEl.dataset.taskId);
+        if (task) {
+          const orderedIds = Array.from(listEl.querySelectorAll('.subtask-item')).map((el) => el.dataset.subtaskId);
+          task.subtasks.sort((a, b) => orderedIds.indexOf(a.id) - orderedIds.indexOf(b.id));
+          await persistState();
+        }
+      };
+      handle.addEventListener('pointermove', onMove);
+      handle.addEventListener('pointerup', onUp);
+      handle.addEventListener('pointercancel', onUp);
     });
   });
 }
