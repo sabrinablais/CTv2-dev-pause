@@ -539,6 +539,7 @@ function applyStaticTranslations() {
     els.langToggleBtnAuth.textContent = t('langToggleLabel');
     els.langToggleBtnAuth.setAttribute('aria-label', t('langToggleAria'));
   }
+  if (els.projectColor) setProjectColorValue(els.projectColor.value);
 }
 
 async function setLanguage(lang) {
@@ -588,9 +589,28 @@ let quoteTimerId = null;
 // the new one's, which is exactly the "guest inherits my data" bug.
 let authGeneration = 0;
 
-function syncProjectColorSwatch() {
-  if (!els.projectColor || !els.projectColorSwatch) return;
-  els.projectColorSwatch.style.background = els.projectColor.value;
+const COLOR_OPTIONS = ['#01696f', '#437a22', '#a12c7b', '#da7101', '#006494', '#7a39bb', '#d7263d', '#eab308', '#d6336c', '#3f37c9', '#8a5a2b', '#52606d'];
+function setProjectColorValue(hex) {
+  if (!els.projectColor) return;
+  els.projectColor.value = COLOR_OPTIONS.includes(hex) ? hex : COLOR_OPTIONS[0];
+  if (els.projectColorTriggerDot) els.projectColorTriggerDot.style.background = els.projectColor.value;
+  if (els.projectColorTriggerLabel) {
+    const option = els.projectColorMenu?.querySelector(`[data-color="${els.projectColor.value}"]`);
+    els.projectColorTriggerLabel.textContent = option?.querySelector('span')?.textContent ?? '';
+  }
+  els.projectColorMenu?.querySelectorAll('.color-option').forEach((option) => {
+    option.setAttribute('aria-selected', option.dataset.color === els.projectColor.value ? 'true' : 'false');
+  });
+}
+function openColorMenu() {
+  if (!els.projectColorMenu) return;
+  els.projectColorMenu.hidden = false;
+  els.projectColorTrigger?.setAttribute('aria-expanded', 'true');
+}
+function closeColorMenu() {
+  if (!els.projectColorMenu) return;
+  els.projectColorMenu.hidden = true;
+  els.projectColorTrigger?.setAttribute('aria-expanded', 'false');
 }
 function createDefaultProject(name, color, category) {
   return { id: crypto.randomUUID(), name, color, category: PROJECT_CATEGORIES.includes(category) ? category : 'ecole', tasks: [] };
@@ -704,7 +724,7 @@ let audioContext = null;
 const els = {
   sphereNav: document.getElementById('sphereNav'),
   sidebar: document.getElementById('sidebar'), sidebarToggle: document.getElementById('sidebarToggle'), themeToggle: document.getElementById('themeToggle'), themeIcon: document.getElementById('themeIcon'),
-  projectList: document.getElementById('projectList'), projectForm: document.getElementById('projectForm'), projectName: document.getElementById('projectName'), projectColor: document.getElementById('projectColor'), projectColorSwatch: document.getElementById('projectColorSwatch'), projectCategory: document.getElementById('projectCategory'),
+  projectList: document.getElementById('projectList'), projectForm: document.getElementById('projectForm'), projectName: document.getElementById('projectName'), projectColor: document.getElementById('projectColor'), projectColorSelect: document.getElementById('projectColorSelect'), projectColorTrigger: document.getElementById('projectColorTrigger'), projectColorTriggerDot: document.getElementById('projectColorTriggerDot'), projectColorTriggerLabel: document.getElementById('projectColorTriggerLabel'), projectColorMenu: document.getElementById('projectColorMenu'), projectCategory: document.getElementById('projectCategory'),
   exportBtn: document.getElementById('exportBtn'), importInput: document.getElementById('importInput'), resetDataBtn: document.getElementById('resetDataBtn'),
   activeProjectTitle: document.getElementById('activeProjectTitle'), modeChip: document.getElementById('modeChip'), timeDisplay: document.getElementById('timeDisplay'), timerMessage: document.getElementById('timerMessage'), timerRing: document.getElementById('timerRing'),
   focusModeBtn: document.getElementById('focusModeBtn'), focusExitBtn: document.getElementById('focusExitBtn'), focusOverlay: document.getElementById('focusOverlay'), focusProjectTitle: document.getElementById('focusProjectTitle'), focusTimeDisplay: document.getElementById('focusTimeDisplay'), focusMessage: document.getElementById('focusMessage'), focusStartPauseBtn: document.getElementById('focusStartPauseBtn'), focusResetBtn: document.getElementById('focusResetBtn'), focusTimerRing: document.getElementById('focusTimerRing'),
@@ -1461,12 +1481,15 @@ els.emailSignUpBtn?.addEventListener(
     state.projects.unshift(project);
     state.timer.activeProjectId = project.id;
     els.projectForm.reset();
-    syncProjectColorSwatch();
+    setProjectColorValue(COLOR_OPTIONS[0]);
     renderAll();
     await persistState();
   });
-  els.projectColor?.addEventListener('change', syncProjectColorSwatch);
-  syncProjectColorSwatch();
+  els.projectColorTrigger?.addEventListener('click', () => { if (els.projectColorMenu.hidden) openColorMenu(); else closeColorMenu(); });
+  els.projectColorMenu?.querySelectorAll('.color-option').forEach((option) => option.addEventListener('click', () => { setProjectColorValue(option.dataset.color); closeColorMenu(); }));
+  document.addEventListener('click', (event) => { if (els.projectColorSelect && !els.projectColorSelect.contains(event.target)) closeColorMenu(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeColorMenu(); });
+  setProjectColorValue(COLOR_OPTIONS[0]);
   els.taskForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const activeProject = getActiveProject();
