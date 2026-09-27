@@ -187,14 +187,23 @@
           </label>
           <label>
             <span data-i18n="addProject_colorLabel">Color</span>
-            <select id="projectColor">
-              <option value="#01696f" data-i18n="color_teal">Teal</option>
-              <option value="#437a22" data-i18n="color_green">Green</option>
-              <option value="#a12c7b" data-i18n="color_berry">Berry</option>
-              <option value="#da7101" data-i18n="color_orange">Orange</option>
-              <option value="#006494" data-i18n="color_blue">Blue</option>
-              <option value="#7a39bb" data-i18n="color_purple">Purple</option>
-            </select>
+            <span class="color-field">
+              <select id="projectColor">
+                <option value="#01696f" data-i18n="color_teal" style="background:#01696f; color:#fff;">Teal</option>
+                <option value="#437a22" data-i18n="color_green" style="background:#437a22; color:#fff;">Green</option>
+                <option value="#a12c7b" data-i18n="color_berry" style="background:#a12c7b; color:#fff;">Berry</option>
+                <option value="#da7101" data-i18n="color_orange" style="background:#da7101; color:#fff;">Orange</option>
+                <option value="#006494" data-i18n="color_blue" style="background:#006494; color:#fff;">Blue</option>
+                <option value="#7a39bb" data-i18n="color_purple" style="background:#7a39bb; color:#fff;">Purple</option>
+                <option value="#d7263d" data-i18n="color_red" style="background:#d7263d; color:#fff;">Red</option>
+                <option value="#eab308" data-i18n="color_yellow" style="background:#eab308; color:#1a1a1a;">Yellow</option>
+                <option value="#d6336c" data-i18n="color_pink" style="background:#d6336c; color:#fff;">Pink</option>
+                <option value="#3f37c9" data-i18n="color_indigo" style="background:#3f37c9; color:#fff;">Indigo</option>
+                <option value="#8a5a2b" data-i18n="color_brown" style="background:#8a5a2b; color:#fff;">Brown</option>
+                <option value="#52606d" data-i18n="color_gray" style="background:#52606d; color:#fff;">Gray</option>
+              </select>
+              <span class="color-swatch" id="projectColorSwatch" aria-hidden="true"></span>
+            </span>
           </label>
           <label id="projectCategoryField">
             <span data-i18n="addProject_categoryLabel">Life area</span>
