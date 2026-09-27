@@ -181,6 +181,7 @@ const I18N = {
     subtasks_markIncomplete: 'Mark sub-task incomplete',
     subtasks_deleteAria: 'Delete sub-task',
     subtasks_renamePrompt: 'Edit sub-task name',
+    subtasks_dragAria: 'Drag to reorder sub-task',
     tasks_due: 'Due {date}',
     tasks_noDeadline: 'No deadline',
     tasks_markComplete: 'Mark task complete',
@@ -374,6 +375,7 @@ const I18N = {
     subtasks_markIncomplete: 'Marquer la sous-tâche comme non terminée',
     subtasks_deleteAria: 'Supprimer la sous-tâche',
     subtasks_renamePrompt: 'Modifier le nom de la sous-tâche',
+    subtasks_dragAria: 'Glisser pour réordonner la sous-tâche',
     tasks_due: 'Échéance {date}',
     tasks_noDeadline: 'Aucune échéance',
     tasks_markComplete: 'Marquer la tâche comme terminée',
@@ -1762,7 +1764,17 @@ function renderGoal() {
 
 function renderSubtaskList(task) {
   if (!task.subtasks.length) return `<p class="subtask-empty">${t('subtasks_empty')}</p>`;
-  return task.subtasks.map((subtask) => `<div class="subtask-item ${subtask.completed ? 'completed' : ''}"><button class="subtask-check ${subtask.completed ? 'is-complete' : ''}" data-subtask-toggle="${task.id}|${subtask.id}" type="button" aria-label="${subtask.completed ? t('subtasks_markIncomplete') : t('subtasks_markComplete')}"></button><span class="subtask-title">${escapeHtml(subtask.title)}</span><span class="subtask-item-actions"><button class="mini-btn" data-subtask-edit="${task.id}|${subtask.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-subtask-delete="${task.id}|${subtask.id}" type="button" aria-label="${t('subtasks_deleteAria')}">${t('projects_delete')}</button></span></div>`).join('');
+  return task.subtasks.map((subtask) => `<div class="subtask-item ${subtask.completed ? 'completed' : ''}" data-subtask-id="${subtask.id}"><span class="subtask-drag-handle" draggable="true" aria-label="${t('subtasks_dragAria')}" title="${t('subtasks_dragAria')}">⠿</span><button class="subtask-check ${subtask.completed ? 'is-complete' : ''}" data-subtask-toggle="${task.id}|${subtask.id}" type="button" aria-label="${subtask.completed ? t('subtasks_markIncomplete') : t('subtasks_markComplete')}"></button><span class="subtask-title">${escapeHtml(subtask.title)}</span><span class="subtask-item-actions"><button class="mini-btn" data-subtask-edit="${task.id}|${subtask.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-subtask-delete="${task.id}|${subtask.id}" type="button" aria-label="${t('subtasks_deleteAria')}">${t('projects_delete')}</button></span></div>`).join('');
+}
+
+function getSubtaskDragAfterElement(container, y) {
+  const items = [...container.querySelectorAll('.subtask-item:not(.dragging)')];
+  return items.reduce((closest, child) => {
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height / 2;
+    if (offset < 0 && offset > closest.offset) return { offset, element: child };
+    return closest;
+  }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
 }
 
 function renderTasks() {
@@ -1776,7 +1788,7 @@ function renderTasks() {
     const subtaskDone = task.subtasks.filter((subtask) => subtask.completed).length;
     const subtaskChip = task.subtasks.length ? `<span class="subtask-progress-chip">${t('subtasks_progress', { done: subtaskDone, total: task.subtasks.length })}</span>` : '';
     const expanded = expandedTaskIds.has(task.id);
-    return `<article class="task-card ${task.completed ? 'completed' : ''}"><button class="task-check ${task.completed ? 'is-complete' : ''}" data-task-toggle="${task.id}" type="button" aria-label="${task.completed ? t('tasks_markIncomplete') : t('tasks_markComplete')}"></button><div class="task-main"><div class="task-topline"><span class="task-title">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${translatePriority(task.priority)}</span>${subtaskChip}</div><div class="task-meta">${formatTaskMeta(task)}</div><div class="subtask-section ${expanded ? 'open' : ''}"><div class="subtask-list">${renderSubtaskList(task)}</div><div class="subtask-add-row"><input type="text" class="subtask-add-input" data-subtask-input="${task.id}" maxlength="80" placeholder="${t('subtasks_addPlaceholder')}" /><button class="mini-btn" data-subtask-add="${task.id}" type="button">${t('subtasks_add')}</button></div></div></div><div class="task-actions"><button class="mini-btn subtask-toggle-btn" data-task-expand="${task.id}" type="button" aria-expanded="${expanded}">${t('subtasks_toggle')} ${expanded ? '▴' : '▾'}</button><button class="mini-btn" data-task-edit="${task.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-task-delete="${task.id}" type="button">${t('projects_delete')}</button></div></article>`;
+    return `<article class="task-card ${task.completed ? 'completed' : ''}"><button class="task-check ${task.completed ? 'is-complete' : ''}" data-task-toggle="${task.id}" type="button" aria-label="${task.completed ? t('tasks_markIncomplete') : t('tasks_markComplete')}"></button><div class="task-main"><div class="task-topline"><span class="task-title">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${translatePriority(task.priority)}</span>${subtaskChip}</div><div class="task-meta">${formatTaskMeta(task)}</div><div class="subtask-section ${expanded ? 'open' : ''}"><div class="subtask-list" data-task-id="${task.id}">${renderSubtaskList(task)}</div><div class="subtask-add-row"><input type="text" class="subtask-add-input" data-subtask-input="${task.id}" maxlength="80" placeholder="${t('subtasks_addPlaceholder')}" /><button class="mini-btn" data-subtask-add="${task.id}" type="button">${t('subtasks_add')}</button></div></div></div><div class="task-actions"><button class="mini-btn subtask-toggle-btn" data-task-expand="${task.id}" type="button" aria-expanded="${expanded}">${t('subtasks_toggle')} ${expanded ? '▴' : '▾'}</button><button class="mini-btn" data-task-edit="${task.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-task-delete="${task.id}" type="button">${t('projects_delete')}</button></div></article>`;
   }).join('');
   els.taskList.querySelectorAll('[data-task-toggle]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskToggle); if (!task) return; task.completed = !task.completed; renderAll(); await persistState(); }));
   els.taskList.querySelectorAll('[data-task-delete]').forEach((button) => button.addEventListener('click', async () => { activeProject.tasks = activeProject.tasks.filter((task) => task.id !== button.dataset.taskDelete); renderAll(); await persistState(); }));
@@ -1823,6 +1835,36 @@ function renderTasks() {
   };
   els.taskList.querySelectorAll('[data-subtask-add]').forEach((button) => button.addEventListener('click', () => addSubtask(button.dataset.subtaskAdd)));
   els.taskList.querySelectorAll('[data-subtask-input]').forEach((input) => input.addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); addSubtask(input.dataset.subtaskInput); } }));
+  els.taskList.querySelectorAll('.subtask-drag-handle').forEach((handle) => {
+    handle.addEventListener('dragstart', (event) => {
+      const item = handle.closest('.subtask-item');
+      if (!item) return;
+      item.classList.add('dragging');
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', item.dataset.subtaskId);
+      try { event.dataTransfer.setDragImage(item, 16, 16); } catch (e) { /* ignore */ }
+    });
+    handle.addEventListener('dragend', () => {
+      handle.closest('.subtask-item')?.classList.remove('dragging');
+    });
+  });
+  els.taskList.querySelectorAll('.subtask-list').forEach((list) => {
+    list.addEventListener('dragover', (event) => {
+      const dragging = list.querySelector('.subtask-item.dragging');
+      if (!dragging) return;
+      event.preventDefault();
+      const afterElement = getSubtaskDragAfterElement(list, event.clientY);
+      if (afterElement == null) list.appendChild(dragging); else list.insertBefore(dragging, afterElement);
+    });
+    list.addEventListener('drop', async (event) => {
+      event.preventDefault();
+      const task = activeProject.tasks.find((item) => item.id === list.dataset.taskId);
+      if (!task) return;
+      const orderedIds = Array.from(list.querySelectorAll('.subtask-item')).map((el) => el.dataset.subtaskId);
+      task.subtasks.sort((a, b) => orderedIds.indexOf(a.id) - orderedIds.indexOf(b.id));
+      await persistState();
+    });
+  });
 }
 
 function renderDeadlines() {
