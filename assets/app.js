@@ -596,7 +596,7 @@ function setProjectColorValue(hex) {
   if (els.projectColorTriggerDot) els.projectColorTriggerDot.style.background = els.projectColor.value;
   if (els.projectColorTriggerLabel) {
     const option = els.projectColorMenu?.querySelector(`[data-color="${els.projectColor.value}"]`);
-    els.projectColorTriggerLabel.textContent = option?.querySelector('span')?.textContent ?? '';
+    els.projectColorTriggerLabel.textContent = option?.querySelector('.color-option-label')?.textContent ?? '';
   }
   els.projectColorMenu?.querySelectorAll('.color-option').forEach((option) => {
     option.setAttribute('aria-selected', option.dataset.color === els.projectColor.value ? 'true' : 'false');
