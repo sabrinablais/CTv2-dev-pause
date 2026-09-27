@@ -120,9 +120,9 @@ body[data-sphere]:not([data-sphere="dashboard"]) #projectCategoryField { display
 .breakdown-bar { width: 100%; height: 0.8rem; border-radius: var(--radius-full); background: color-mix(in srgb, var(--color-text) 10%, transparent); overflow: hidden; }
 .breakdown-fill { height: 100%; border-radius: inherit; }
 .session-item, .task-card, .deadline-card { display: grid; gap: var(--space-3); align-items: center; background: var(--color-surface-2); border: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent); }
-.session-item { grid-template-columns: auto 1fr auto; padding: 1rem; }
-.task-card { grid-template-columns: auto 1fr auto; padding: 1rem; }
-.deadline-card { grid-template-columns: auto 1fr auto; padding: 1rem; }
+.session-item { grid-template-columns: auto minmax(0, 1fr) auto; padding: 1rem; }
+.task-card { grid-template-columns: auto minmax(0, 1fr) auto; padding: 1rem; }
+.deadline-card { grid-template-columns: auto minmax(0, 1fr) auto; padding: 1rem; }
 .session-title { font-weight: 800; }
 .task-card.completed { opacity: 0.72; }
 .task-card.completed .task-title { text-decoration: line-through; }
@@ -139,7 +139,7 @@ body[data-sphere]:not([data-sphere="dashboard"]) #projectCategoryField { display
 .subtask-section.open { display: block; }
 .subtask-list { display: grid; gap: 0.5rem; margin-bottom: var(--space-3); }
 .subtask-empty { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
-.subtask-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent); }
+.subtask-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent); }
 .subtask-item.completed .subtask-title { text-decoration: line-through; color: var(--color-text-muted); }
 .subtask-check { width: 0.95rem; height: 0.95rem; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--color-text) 22%, transparent); background: transparent; padding: 0; }
 .subtask-check.is-complete { background: var(--color-success); border-color: var(--color-success); box-shadow: inset 0 0 0 2px var(--color-surface); }
