@@ -185,31 +185,31 @@
             <span data-i18n="addProject_nameLabel">Project name</span>
             <input id="projectName" type="text" maxlength="40" placeholder="Ex. Organic chemistry" data-i18n-placeholder="addProject_namePlaceholder" required />
           </label>
-          <label>
+          <div class="field">
             <span data-i18n="addProject_colorLabel">Color</span>
             <div class="color-select" id="projectColorSelect">
               <input type="hidden" id="projectColor" value="#01696f" />
               <button type="button" class="color-select-trigger" id="projectColorTrigger" aria-haspopup="listbox" aria-expanded="false">
                 <span class="color-option-dot" id="projectColorTriggerDot" style="background:#01696f;"></span>
-                <span id="projectColorTriggerLabel">Teal</span>
+                <span class="color-option-label" id="projectColorTriggerLabel">Teal</span>
                 <svg class="color-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
               <div class="color-select-menu" id="projectColorMenu" role="listbox" hidden>
-                <button type="button" class="color-option" role="option" data-color="#01696f"><span class="color-option-dot" style="background:#01696f;"></span><span data-i18n="color_teal">Teal</span></button>
-                <button type="button" class="color-option" role="option" data-color="#437a22"><span class="color-option-dot" style="background:#437a22;"></span><span data-i18n="color_green">Green</span></button>
-                <button type="button" class="color-option" role="option" data-color="#a12c7b"><span class="color-option-dot" style="background:#a12c7b;"></span><span data-i18n="color_berry">Berry</span></button>
-                <button type="button" class="color-option" role="option" data-color="#da7101"><span class="color-option-dot" style="background:#da7101;"></span><span data-i18n="color_orange">Orange</span></button>
-                <button type="button" class="color-option" role="option" data-color="#006494"><span class="color-option-dot" style="background:#006494;"></span><span data-i18n="color_blue">Blue</span></button>
-                <button type="button" class="color-option" role="option" data-color="#7a39bb"><span class="color-option-dot" style="background:#7a39bb;"></span><span data-i18n="color_purple">Purple</span></button>
-                <button type="button" class="color-option" role="option" data-color="#d7263d"><span class="color-option-dot" style="background:#d7263d;"></span><span data-i18n="color_red">Red</span></button>
-                <button type="button" class="color-option" role="option" data-color="#eab308"><span class="color-option-dot" style="background:#eab308;"></span><span data-i18n="color_yellow">Yellow</span></button>
-                <button type="button" class="color-option" role="option" data-color="#d6336c"><span class="color-option-dot" style="background:#d6336c;"></span><span data-i18n="color_pink">Pink</span></button>
-                <button type="button" class="color-option" role="option" data-color="#3f37c9"><span class="color-option-dot" style="background:#3f37c9;"></span><span data-i18n="color_indigo">Indigo</span></button>
-                <button type="button" class="color-option" role="option" data-color="#8a5a2b"><span class="color-option-dot" style="background:#8a5a2b;"></span><span data-i18n="color_brown">Brown</span></button>
-                <button type="button" class="color-option" role="option" data-color="#52606d"><span class="color-option-dot" style="background:#52606d;"></span><span data-i18n="color_gray">Gray</span></button>
+                <button type="button" class="color-option" role="option" data-color="#01696f"><span class="color-option-dot" style="background:#01696f;"></span><span class="color-option-label" data-i18n="color_teal">Teal</span></button>
+                <button type="button" class="color-option" role="option" data-color="#437a22"><span class="color-option-dot" style="background:#437a22;"></span><span class="color-option-label" data-i18n="color_green">Green</span></button>
+                <button type="button" class="color-option" role="option" data-color="#a12c7b"><span class="color-option-dot" style="background:#a12c7b;"></span><span class="color-option-label" data-i18n="color_berry">Berry</span></button>
+                <button type="button" class="color-option" role="option" data-color="#da7101"><span class="color-option-dot" style="background:#da7101;"></span><span class="color-option-label" data-i18n="color_orange">Orange</span></button>
+                <button type="button" class="color-option" role="option" data-color="#006494"><span class="color-option-dot" style="background:#006494;"></span><span class="color-option-label" data-i18n="color_blue">Blue</span></button>
+                <button type="button" class="color-option" role="option" data-color="#7a39bb"><span class="color-option-dot" style="background:#7a39bb;"></span><span class="color-option-label" data-i18n="color_purple">Purple</span></button>
+                <button type="button" class="color-option" role="option" data-color="#d7263d"><span class="color-option-dot" style="background:#d7263d;"></span><span class="color-option-label" data-i18n="color_red">Red</span></button>
+                <button type="button" class="color-option" role="option" data-color="#eab308"><span class="color-option-dot" style="background:#eab308;"></span><span class="color-option-label" data-i18n="color_yellow">Yellow</span></button>
+                <button type="button" class="color-option" role="option" data-color="#d6336c"><span class="color-option-dot" style="background:#d6336c;"></span><span class="color-option-label" data-i18n="color_pink">Pink</span></button>
+                <button type="button" class="color-option" role="option" data-color="#3f37c9"><span class="color-option-dot" style="background:#3f37c9;"></span><span class="color-option-label" data-i18n="color_indigo">Indigo</span></button>
+                <button type="button" class="color-option" role="option" data-color="#8a5a2b"><span class="color-option-dot" style="background:#8a5a2b;"></span><span class="color-option-label" data-i18n="color_brown">Brown</span></button>
+                <button type="button" class="color-option" role="option" data-color="#52606d"><span class="color-option-dot" style="background:#52606d;"></span><span class="color-option-label" data-i18n="color_gray">Gray</span></button>
               </div>
             </div>
-          </label>
+          </div>
           <label id="projectCategoryField">
             <span data-i18n="addProject_categoryLabel">Life area</span>
             <select id="projectCategory">
