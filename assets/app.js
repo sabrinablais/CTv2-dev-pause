@@ -172,6 +172,15 @@ const I18N = {
     tasks_editPriorityPrompt: 'Priority: low, medium, or high',
     tasks_completed: 'Completed',
     tasks_open: 'Open',
+    subtasks_toggle: 'Sub-tasks',
+    subtasks_progress: '{done}/{total} sub-tasks',
+    subtasks_addPlaceholder: 'Add a sub-task…',
+    subtasks_add: 'Add',
+    subtasks_empty: 'No sub-tasks yet. Break this task into smaller pieces below.',
+    subtasks_markComplete: 'Mark sub-task complete',
+    subtasks_markIncomplete: 'Mark sub-task incomplete',
+    subtasks_deleteAria: 'Delete sub-task',
+    subtasks_renamePrompt: 'Edit sub-task name',
     tasks_due: 'Due {date}',
     tasks_noDeadline: 'No deadline',
     tasks_markComplete: 'Mark task complete',
@@ -356,6 +365,15 @@ const I18N = {
     tasks_editPriorityPrompt: 'Priorité : faible, moyenne ou élevée',
     tasks_completed: 'Terminée',
     tasks_open: 'Ouverte',
+    subtasks_toggle: 'Sous-tâches',
+    subtasks_progress: '{done}/{total} sous-tâches',
+    subtasks_addPlaceholder: 'Ajouter une sous-tâche…',
+    subtasks_add: 'Ajouter',
+    subtasks_empty: 'Aucune sous-tâche pour l\u2019instant. Décompose cette tâche en morceaux plus petits ci-dessous.',
+    subtasks_markComplete: 'Marquer la sous-tâche comme terminée',
+    subtasks_markIncomplete: 'Marquer la sous-tâche comme non terminée',
+    subtasks_deleteAria: 'Supprimer la sous-tâche',
+    subtasks_renamePrompt: 'Modifier le nom de la sous-tâche',
     tasks_due: 'Échéance {date}',
     tasks_noDeadline: 'Aucune échéance',
     tasks_markComplete: 'Marquer la tâche comme terminée',
@@ -721,6 +739,8 @@ const state = createDefaultState();
 let dbPromise = null;
 let intervalId = null;
 let audioContext = null;
+// Which tasks currently have their sub-task list expanded (UI-only, not persisted).
+const expandedTaskIds = new Set();
 
 const els = {
   sphereNav: document.getElementById('sphereNav'),
@@ -1497,7 +1517,7 @@ els.emailSignUpBtn?.addEventListener(
     if (!activeProject) return alert(t('alert_selectOrCreateProject'));
     const title = els.taskTitleInput.value.trim();
     if (!title) return;
-    activeProject.tasks.unshift({ id: crypto.randomUUID(), title, completed: false, createdAt: new Date().toISOString(), dueDate: els.taskDueDateInput.value || null, priority: els.taskPriorityInput.value || 'medium' });
+    activeProject.tasks.unshift({ id: crypto.randomUUID(), title, completed: false, createdAt: new Date().toISOString(), dueDate: els.taskDueDateInput.value || null, priority: els.taskPriorityInput.value || 'medium', subtasks: [] });
     els.taskForm.reset();
     els.taskPriorityInput.value = 'medium';
     renderAll();
@@ -1600,11 +1620,18 @@ function buildSanitizedState(parsed) {
   return next;
 }
 
+function sanitizeSubtask(subtask) {
+  if (!subtask || typeof subtask !== 'object') return null;
+  const title = typeof subtask.title === 'string' ? subtask.title.trim() : '';
+  if (!title) return null;
+  return { id: typeof subtask.id === 'string' ? subtask.id : crypto.randomUUID(), title, completed: Boolean(subtask.completed) };
+}
+
 function sanitizeTask(task) {
   if (!task || typeof task !== 'object') return null;
   const title = typeof task.title === 'string' ? task.title.trim() : '';
   if (!title) return null;
-  return { id: typeof task.id === 'string' ? task.id : crypto.randomUUID(), title, completed: Boolean(task.completed), createdAt: typeof task.createdAt === 'string' ? task.createdAt : new Date().toISOString(), dueDate: typeof task.dueDate === 'string' && task.dueDate ? task.dueDate : null, priority: ['low', 'medium', 'high'].includes(task.priority) ? task.priority : 'medium' };
+  return { id: typeof task.id === 'string' ? task.id : crypto.randomUUID(), title, completed: Boolean(task.completed), createdAt: typeof task.createdAt === 'string' ? task.createdAt : new Date().toISOString(), dueDate: typeof task.dueDate === 'string' && task.dueDate ? task.dueDate : null, priority: ['low', 'medium', 'high'].includes(task.priority) ? task.priority : 'medium', subtasks: Array.isArray(task.subtasks) ? task.subtasks.map(sanitizeSubtask).filter(Boolean) : [] };
 }
 
 function sanitizeSession(session) {
@@ -1733,6 +1760,11 @@ function renderGoal() {
   if (els.goalMinutesInput) els.goalMinutesInput.value = goal;
 }
 
+function renderSubtaskList(task) {
+  if (!task.subtasks.length) return `<p class="subtask-empty">${t('subtasks_empty')}</p>`;
+  return task.subtasks.map((subtask) => `<div class="subtask-item ${subtask.completed ? 'completed' : ''}"><button class="subtask-check ${subtask.completed ? 'is-complete' : ''}" data-subtask-toggle="${task.id}|${subtask.id}" type="button" aria-label="${subtask.completed ? t('subtasks_markIncomplete') : t('subtasks_markComplete')}"></button><span class="subtask-title">${escapeHtml(subtask.title)}</span><span class="subtask-item-actions"><button class="mini-btn" data-subtask-edit="${task.id}|${subtask.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-subtask-delete="${task.id}|${subtask.id}" type="button" aria-label="${t('subtasks_deleteAria')}">${t('projects_delete')}</button></span></div>`).join('');
+}
+
 function renderTasks() {
   const activeProject = getActiveProject();
   if (!activeProject) { els.taskProjectMeta.innerHTML = `<div class="empty-state">${t('tasks_selectProject')}</div>`; els.taskList.innerHTML = ''; return; }
@@ -1740,10 +1772,57 @@ function renderTasks() {
   els.taskProjectMeta.innerHTML = `<div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;"><span class="project-dot" style="background:${activeProject.color};"></span><strong>${escapeHtml(activeProject.name)}</strong><span class="task-project-chip">${t('tasks_openTotal', { open: openTasks, total: activeProject.tasks.length })}</span></div>`;
   if (!activeProject.tasks.length) return els.taskList.innerHTML = `<div class="empty-state">${t('tasks_noTasks')}</div>`;
   const tasks = activeProject.tasks.slice().sort((a, b) => Number(a.completed) - Number(b.completed) || compareDueDates(a.dueDate, b.dueDate));
-  els.taskList.innerHTML = tasks.map((task) => `<article class="task-card ${task.completed ? 'completed' : ''}"><button class="task-check ${task.completed ? 'is-complete' : ''}" data-task-toggle="${task.id}" type="button" aria-label="${task.completed ? t('tasks_markIncomplete') : t('tasks_markComplete')}"></button><div class="task-main"><div class="task-topline"><span class="task-title">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${translatePriority(task.priority)}</span></div><div class="task-meta">${formatTaskMeta(task)}</div></div><div class="task-actions"><button class="mini-btn" data-task-edit="${task.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-task-delete="${task.id}" type="button">${t('projects_delete')}</button></div></article>`).join('');
+  els.taskList.innerHTML = tasks.map((task) => {
+    const subtaskDone = task.subtasks.filter((subtask) => subtask.completed).length;
+    const subtaskChip = task.subtasks.length ? `<span class="subtask-progress-chip">${t('subtasks_progress', { done: subtaskDone, total: task.subtasks.length })}</span>` : '';
+    const expanded = expandedTaskIds.has(task.id);
+    return `<article class="task-card ${task.completed ? 'completed' : ''}"><button class="task-check ${task.completed ? 'is-complete' : ''}" data-task-toggle="${task.id}" type="button" aria-label="${task.completed ? t('tasks_markIncomplete') : t('tasks_markComplete')}"></button><div class="task-main"><div class="task-topline"><span class="task-title">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${translatePriority(task.priority)}</span>${subtaskChip}</div><div class="task-meta">${formatTaskMeta(task)}</div><div class="subtask-section ${expanded ? 'open' : ''}"><div class="subtask-list">${renderSubtaskList(task)}</div><div class="subtask-add-row"><input type="text" class="subtask-add-input" data-subtask-input="${task.id}" maxlength="80" placeholder="${t('subtasks_addPlaceholder')}" /><button class="mini-btn" data-subtask-add="${task.id}" type="button">${t('subtasks_add')}</button></div></div></div><div class="task-actions"><button class="mini-btn subtask-toggle-btn" data-task-expand="${task.id}" type="button" aria-expanded="${expanded}">${t('subtasks_toggle')} ${expanded ? '▴' : '▾'}</button><button class="mini-btn" data-task-edit="${task.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-task-delete="${task.id}" type="button">${t('projects_delete')}</button></div></article>`;
+  }).join('');
   els.taskList.querySelectorAll('[data-task-toggle]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskToggle); if (!task) return; task.completed = !task.completed; renderAll(); await persistState(); }));
   els.taskList.querySelectorAll('[data-task-delete]').forEach((button) => button.addEventListener('click', async () => { activeProject.tasks = activeProject.tasks.filter((task) => task.id !== button.dataset.taskDelete); renderAll(); await persistState(); }));
   els.taskList.querySelectorAll('[data-task-edit]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskEdit); if (!task) return; const nextTitle = prompt(t('tasks_renamePrompt'), task.title)?.trim(); if (!nextTitle) return; task.title = nextTitle; const nextDueDate = prompt(t('tasks_editDeadlinePrompt'), task.dueDate || '')?.trim(); task.dueDate = nextDueDate || null; const nextPriority = prompt(t('tasks_editPriorityPrompt'), task.priority)?.trim().toLowerCase(); if (['low', 'medium', 'high'].includes(nextPriority)) task.priority = nextPriority; renderAll(); await persistState(); }));
+  els.taskList.querySelectorAll('[data-task-expand]').forEach((button) => button.addEventListener('click', () => {
+    const taskId = button.dataset.taskExpand;
+    if (expandedTaskIds.has(taskId)) expandedTaskIds.delete(taskId); else expandedTaskIds.add(taskId);
+    renderTasks();
+  }));
+  els.taskList.querySelectorAll('[data-subtask-toggle]').forEach((button) => button.addEventListener('click', async () => {
+    const [taskId, subtaskId] = button.dataset.subtaskToggle.split('|');
+    const task = activeProject.tasks.find((item) => item.id === taskId);
+    const subtask = task?.subtasks.find((item) => item.id === subtaskId);
+    if (!subtask) return;
+    subtask.completed = !subtask.completed;
+    renderAll(); await persistState();
+  }));
+  els.taskList.querySelectorAll('[data-subtask-edit]').forEach((button) => button.addEventListener('click', async () => {
+    const [taskId, subtaskId] = button.dataset.subtaskEdit.split('|');
+    const task = activeProject.tasks.find((item) => item.id === taskId);
+    const subtask = task?.subtasks.find((item) => item.id === subtaskId);
+    if (!subtask) return;
+    const nextTitle = prompt(t('subtasks_renamePrompt'), subtask.title)?.trim();
+    if (!nextTitle) return;
+    subtask.title = nextTitle;
+    renderAll(); await persistState();
+  }));
+  els.taskList.querySelectorAll('[data-subtask-delete]').forEach((button) => button.addEventListener('click', async () => {
+    const [taskId, subtaskId] = button.dataset.subtaskDelete.split('|');
+    const task = activeProject.tasks.find((item) => item.id === taskId);
+    if (!task) return;
+    task.subtasks = task.subtasks.filter((item) => item.id !== subtaskId);
+    renderAll(); await persistState();
+  }));
+  const addSubtask = async (taskId) => {
+    const input = els.taskList.querySelector(`[data-subtask-input="${taskId}"]`);
+    const title = input?.value.trim();
+    if (!title) return;
+    const task = activeProject.tasks.find((item) => item.id === taskId);
+    if (!task) return;
+    task.subtasks.push({ id: crypto.randomUUID(), title, completed: false });
+    expandedTaskIds.add(taskId);
+    renderAll(); await persistState();
+  };
+  els.taskList.querySelectorAll('[data-subtask-add]').forEach((button) => button.addEventListener('click', () => addSubtask(button.dataset.subtaskAdd)));
+  els.taskList.querySelectorAll('[data-subtask-input]').forEach((input) => input.addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); addSubtask(input.dataset.subtaskInput); } }));
 }
 
 function renderDeadlines() {
