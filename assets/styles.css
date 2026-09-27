@@ -22,8 +22,6 @@ button, input, select { font: inherit; color: inherit; }
 a { color: inherit; } button { cursor: pointer; }
 input, select { width: 100%; padding: 0.92rem 1rem; border-radius: var(--radius-md); border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); background: var(--color-surface-2); }
 input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(in srgb, var(--color-primary) 70%, white 10%); outline-offset: 2px; }
-.skip-link { position: absolute; left: 1rem; top: -3rem; background: var(--color-primary); color: white; padding: 0.75rem 1rem; border-radius: var(--radius-md); z-index: 20; }
-.skip-link:focus { top: 1rem; }
 .app-shell { display: grid; grid-template-columns: 320px 1fr; min-height: 100dvh; zoom: 0.8; }
 .sidebar { padding: var(--space-6); border-right: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); background: var(--color-surface); display: flex; flex-direction: column; gap: var(--space-5); }
 .brand { display: flex; align-items: center; gap: var(--space-3); }
