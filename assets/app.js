@@ -547,6 +547,7 @@ async function setLanguage(lang) {
   state.settings.language = lang;
   try { localStorage.setItem('ct_lang', lang); } catch (e) { /* ignore */ }
   applyStaticTranslations();
+  renderSphereNav();
   window.clearTimeout(quoteTimerId);
   quoteTimerId = null;
   startAuthQuotes();
