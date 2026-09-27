@@ -138,14 +138,14 @@ body[data-sphere]:not([data-sphere="dashboard"]) #projectCategoryField { display
 .subtask-toggle-btn { color: var(--color-text-muted); }
 .subtask-section { display: none; margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed color-mix(in srgb, var(--color-text) 12%, transparent); }
 .subtask-section.open { display: block; }
-.subtask-list { display: grid; grid-template-columns: max-content; max-width: 100%; gap: 0.5rem; margin-bottom: var(--space-3); }
+.subtask-list { display: grid; gap: 0.5rem; margin-bottom: var(--space-3); }
 .subtask-empty { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
-.subtask-item { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.5rem; max-width: 100%; padding: 0.4rem 0.6rem; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent); }
+.subtask-item { display: flex; align-items: center; flex-wrap: nowrap; gap: 0.4rem 0.6rem; width: 100%; padding: 0.4rem 0.6rem; border-radius: var(--radius-md); background: var(--color-surface); border: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent); }
 .subtask-item.completed .subtask-title { text-decoration: line-through; color: var(--color-text-muted); }
 .subtask-check { flex-shrink: 0; width: 0.95rem; height: 0.95rem; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--color-text) 22%, transparent); background: transparent; padding: 0; }
 .subtask-check.is-complete { background: var(--color-success); border-color: var(--color-success); box-shadow: inset 0 0 0 2px var(--color-surface); }
-.subtask-title { flex: 0 1 auto; min-width: 0; font-size: var(--text-sm); font-weight: 600; overflow-wrap: break-word; }
-.subtask-item-actions { flex-shrink: 0; display: flex; gap: 0.3rem; }
+.subtask-title { flex: 1 1 auto; min-width: 0; font-size: var(--text-sm); font-weight: 600; overflow-wrap: break-word; }
+.subtask-item-actions { flex-shrink: 0; margin-left: auto; display: flex; gap: 0.3rem; }
 .subtask-add-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
 .subtask-add-row input { padding: 0.6rem 0.75rem; font-size: var(--text-sm); }
 .project-task-header { margin-bottom: var(--space-4); padding: 0.95rem 1rem; border-radius: var(--radius-lg); background: var(--color-surface-2); border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent); }
