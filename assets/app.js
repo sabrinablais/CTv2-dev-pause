@@ -83,6 +83,7 @@ const I18N = {
     addProject_namePlaceholder: 'Ex. Organic chemistry',
     addProject_colorLabel: 'Color',
     color_teal: 'Teal', color_green: 'Green', color_berry: 'Berry', color_orange: 'Orange', color_blue: 'Blue', color_purple: 'Purple',
+    color_red: 'Red', color_yellow: 'Yellow', color_pink: 'Pink', color_indigo: 'Indigo', color_brown: 'Brown', color_gray: 'Gray',
     addProject_categoryLabel: 'Life area',
     category_ecole: 'School', category_parascolaire: 'Extracurricular', category_personnel: 'Personal',
     projects_groupEmpty: 'No projects here yet.',
@@ -266,6 +267,7 @@ const I18N = {
     addProject_namePlaceholder: 'Ex. Chimie organique',
     addProject_colorLabel: 'Couleur',
     color_teal: 'Sarcelle', color_green: 'Vert', color_berry: 'Baie', color_orange: 'Orange', color_blue: 'Bleu', color_purple: 'Violet',
+    color_red: 'Rouge', color_yellow: 'Jaune', color_pink: 'Rose', color_indigo: 'Indigo', color_brown: 'Brun', color_gray: 'Gris',
     addProject_categoryLabel: 'Sphère de vie',
     category_ecole: 'École', category_parascolaire: 'Parascolaire', category_personnel: 'Personnel',
     projects_groupEmpty: 'Aucun projet ici pour l\u2019instant.',
@@ -586,6 +588,10 @@ let quoteTimerId = null;
 // the new one's, which is exactly the "guest inherits my data" bug.
 let authGeneration = 0;
 
+function syncProjectColorSwatch() {
+  if (!els.projectColor || !els.projectColorSwatch) return;
+  els.projectColorSwatch.style.background = els.projectColor.value;
+}
 function createDefaultProject(name, color, category) {
   return { id: crypto.randomUUID(), name, color, category: PROJECT_CATEGORIES.includes(category) ? category : 'ecole', tasks: [] };
 }
@@ -698,7 +704,7 @@ let audioContext = null;
 const els = {
   sphereNav: document.getElementById('sphereNav'),
   sidebar: document.getElementById('sidebar'), sidebarToggle: document.getElementById('sidebarToggle'), themeToggle: document.getElementById('themeToggle'), themeIcon: document.getElementById('themeIcon'),
-  projectList: document.getElementById('projectList'), projectForm: document.getElementById('projectForm'), projectName: document.getElementById('projectName'), projectColor: document.getElementById('projectColor'), projectCategory: document.getElementById('projectCategory'),
+  projectList: document.getElementById('projectList'), projectForm: document.getElementById('projectForm'), projectName: document.getElementById('projectName'), projectColor: document.getElementById('projectColor'), projectColorSwatch: document.getElementById('projectColorSwatch'), projectCategory: document.getElementById('projectCategory'),
   exportBtn: document.getElementById('exportBtn'), importInput: document.getElementById('importInput'), resetDataBtn: document.getElementById('resetDataBtn'),
   activeProjectTitle: document.getElementById('activeProjectTitle'), modeChip: document.getElementById('modeChip'), timeDisplay: document.getElementById('timeDisplay'), timerMessage: document.getElementById('timerMessage'), timerRing: document.getElementById('timerRing'),
   focusModeBtn: document.getElementById('focusModeBtn'), focusExitBtn: document.getElementById('focusExitBtn'), focusOverlay: document.getElementById('focusOverlay'), focusProjectTitle: document.getElementById('focusProjectTitle'), focusTimeDisplay: document.getElementById('focusTimeDisplay'), focusMessage: document.getElementById('focusMessage'), focusStartPauseBtn: document.getElementById('focusStartPauseBtn'), focusResetBtn: document.getElementById('focusResetBtn'), focusTimerRing: document.getElementById('focusTimerRing'),
@@ -1455,9 +1461,12 @@ els.emailSignUpBtn?.addEventListener(
     state.projects.unshift(project);
     state.timer.activeProjectId = project.id;
     els.projectForm.reset();
+    syncProjectColorSwatch();
     renderAll();
     await persistState();
   });
+  els.projectColor?.addEventListener('change', syncProjectColorSwatch);
+  syncProjectColorSwatch();
   els.taskForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const activeProject = getActiveProject();
