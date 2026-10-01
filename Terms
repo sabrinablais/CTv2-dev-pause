@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Conditions d’utilisation – Cégep Tracker</title>
+<meta name="description" content="Conditions d’utilisation / Terms of Use – Cégep Tracker" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="./assets/legal.css" />
+</head>
+<body data-title-fr="Conditions d’utilisation – Cégep Tracker" data-title-en="Terms of Use – Cégep Tracker">
+
+<header class="legal-bar">
+  <a href="index.html" data-keep-lang="index.html">
+    <span data-lang="fr">← Retour à l’app</span><span data-lang="en">← Back to the app</span>
+  </a>
+  <button id="langToggle" type="button">EN</button>
+</header>
+
+<main class="legal-page">
+
+  <nav class="legal-switch" aria-label="Documents">
+    <a href="terms.html" data-keep-lang="terms.html" aria-current="page">
+      <span data-lang="fr">Conditions d’utilisation</span><span data-lang="en">Terms of Use</span>
+    </a>
+    <a href="privacy.html" data-keep-lang="privacy.html">
+      <span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy Policy</span>
+    </a>
+  </nav>
+
+  <!-- ===================== FRANÇAIS ===================== -->
+  <article data-lang="fr" lang="fr">
+    <h1>Conditions d’utilisation</h1>
+    <p class="meta">Cégep Tracker · En vigueur le <span data-fill="date"></span> · Version <span data-fill="version"></span></p>
+
+    <p class="todo-note" hidden>À compléter : remplace ton nom et ton courriel dans <code>assets/legal.js</code> (ce message disparaît ensuite).</p>
+
+    <div class="summary">
+      <p><strong>En bref :</strong> Cégep Tracker est un outil gratuit pour t’organiser et étudier. Les données que tu y entres t’appartiennent, nous ne les vendons pas, et tu peux arrêter de l’utiliser quand tu veux.</p>
+      <p>Ce résumé t’aide à comprendre, mais ce sont les conditions complètes ci-dessous qui s’appliquent.</p>
+    </div>
+
+    <h2>1. Qui sommes-nous et à quoi servent ces conditions</h2>
+    <p>Cégep Tracker (« l’app » ou « le service ») est offert par <span data-fill="name"></span> (« nous »). En créant un compte, en te connectant, en continuant sans compte ou en utilisant l’app, tu acceptes ces conditions ainsi que notre <a href="privacy.html" data-keep-lang="privacy.html">Politique de confidentialité</a>. Si tu n’es pas d’accord, n’utilise pas l’app.</p>
+
+    <h2>2. Qui peut utiliser l’app</h2>
+    <p>Si tu as 14 ans ou plus, tu peux accepter ces conditions toi-même.</p>
+    <p>Si tu as moins de 14 ans, la loi québécoise sur la protection des renseignements personnels prévoit que le consentement doit être donné par le titulaire de l’autorité parentale ou par le tuteur. Dans ce cas, ton parent ou ton tuteur doit accepter ces conditions et la Politique de confidentialité à ta place. Il peut nous écrire à <a href="#" data-fill="email"></a>.</p>
+
+    <h2>3. Ce que fait l’app</h2>
+    <p>Cégep Tracker est un outil d’organisation et d’étude : projets, tâches et sous-tâches, échéances, minuterie de concentration, statistiques, séries et objectifs hebdomadaires.</p>
+    <p>Le service est offert gratuitement et « tel quel ». Il ne remplace pas l’aide d’une personne qualifiée (enseignant, conseiller, etc.) et nous ne garantissons aucun résultat scolaire. Nous pouvons modifier, suspendre ou arrêter des fonctions du service.</p>
+
+    <h2>4. Ton compte et le mode invité</h2>
+    <ul>
+      <li><strong>Compte :</strong> tu peux t’inscrire avec un courriel et un mot de passe ou avec Google. Garde ton mot de passe confidentiel, donne des renseignements exacts et un seul compte par personne. Préviens-nous si tu penses que quelqu’un d’autre a accès à ton compte.</li>
+      <li><strong>Mode invité :</strong> tes données restent seulement dans le navigateur de cet appareil. Si tu effaces les données du navigateur ou changes d’appareil, elles peuvent être perdues. Pour les protéger, lie un compte ou utilise « Exporter une sauvegarde ».</li>
+    </ul>
+
+    <h2>5. Ton contenu</h2>
+    <p>Tout ce que tu entres dans l’app (projets, tâches, notes de session, objectifs) t’appartient. Tu nous donnes seulement la permission nécessaire pour l’enregistrer, le synchroniser et te l’afficher dans l’app. Nous ne l’utilisons pas à d’autres fins (voir la Politique de confidentialité).</p>
+    <p>Par prudence, évite d’y écrire des renseignements sensibles dont tu n’as pas besoin (mots de passe, renseignements de santé, etc.).</p>
+
+    <h2>6. Utilisation acceptable</h2>
+    <p>Tu t’engages à ne pas :</p>
+    <ul>
+      <li>essayer d’accéder aux comptes ou aux données d’autres personnes ;</li>
+      <li>perturber, surcharger ou contourner la sécurité du service ;</li>
+      <li>créer des comptes en masse ou utiliser des robots ou des scripts abusifs ;</li>
+      <li>utiliser l’app pour du contenu illégal, haineux ou harcelant ;</li>
+      <li>copier, revendre ou présenter l’app comme étant la tienne.</li>
+    </ul>
+
+    <h2>7. Propriété intellectuelle</h2>
+    <p>L’app (code, design, logo, textes) appartient à <span data-fill="name"></span>. Nous t’accordons un droit personnel, non exclusif et non transférable de l’utiliser selon ces conditions.</p>
+
+    <h2>8. Fin de l’utilisation</h2>
+    <p>Tu peux arrêter d’utiliser l’app à tout moment et demander la suppression de ton compte (voir la Politique de confidentialité). Nous pouvons suspendre ou fermer un compte qui ne respecte pas ces conditions ou qui met le service ou d’autres personnes en danger.</p>
+
+    <h2>9. Limite de responsabilité</h2>
+    <p>Nous faisons de notre mieux, mais nous ne pouvons pas garantir que l’app sera toujours disponible ou sans erreur. Fais des sauvegardes régulières de ce qui est important pour toi.</p>
+    <p>Dans la mesure permise par la loi, nous ne sommes pas responsables des dommages indirects liés à l’utilisation de l’app (par exemple une perte de données, une échéance manquée ou un résultat scolaire).</p>
+    <p>Rien dans ces conditions n’exclut une responsabilité qui ne peut pas l’être selon la loi du Québec (par exemple en cas de faute intentionnelle ou lourde, ou de préjudice corporel), ni les droits auxquels tu ne peux pas renoncer comme consommateur.</p>
+
+    <h2>10. Modifications de ces conditions</h2>
+    <p>Nous pouvons modifier ces conditions, par exemple pour ajouter une fonction ou respecter une nouvelle loi. La date et la version sont indiquées en haut de la page. Si le changement est important, l’app te demandera d’accepter la nouvelle version à ta prochaine connexion.</p>
+
+    <h2>11. Droit applicable</h2>
+    <p>Ces conditions sont régies par les lois du Québec et les lois fédérales du Canada qui s’y appliquent. Les tribunaux du Québec, dans le district judiciaire de Montréal, sont compétents, sous réserve des règles qui te permettent, comme consommateur, d’agir devant le tribunal de l’endroit où tu habites.</p>
+
+    <h2>12. Langue</h2>
+    <p>Ces conditions sont offertes en français et en anglais. En cas de divergence, la version française prévaut.</p>
+
+    <h2>13. Nous joindre</h2>
+    <p><span data-fill="name"></span><br /><a href="#" data-fill="email"></a></p>
+
+    <p class="legal-footer">Consulte aussi la <a href="privacy.html" data-keep-lang="privacy.html">Politique de confidentialité</a>.</p>
+  </article>
+
+  <!-- ===================== ENGLISH ===================== -->
+  <article data-lang="en" lang="en">
+    <h1>Terms of Use</h1>
+    <p class="meta">Cégep Tracker · Effective <span data-fill="date"></span> · Version <span data-fill="version"></span></p>
+
+    <p class="todo-note" hidden>To do: replace your name and email in <code>assets/legal.js</code> (this message disappears afterwards).</p>
+
+    <div class="summary">
+      <p><strong>In short:</strong> Cégep Tracker is a free tool to help you get organised and study. The data you enter belongs to you, we don’t sell it, and you can stop using the app whenever you want.</p>
+      <p>This summary is only a guide. The full terms below are what applies.</p>
+    </div>
+
+    <h2>1. Who we are and what these terms are for</h2>
+    <p>Cégep Tracker (the “app” or the “service”) is provided by <span data-fill="name"></span> (“we”, “us”). By creating an account, signing in, continuing without an account, or using the app, you accept these terms and our <a href="privacy.html" data-keep-lang="privacy.html">Privacy Policy</a>. If you don’t agree, please don’t use the app.</p>
+
+    <h2>2. Who can use the app</h2>
+    <p>If you are 14 or older, you can accept these terms yourself.</p>
+    <p>If you are under 14, Québec privacy law requires that consent be given by the person with parental authority or by the tutor. In that case, your parent or guardian must accept these terms and the Privacy Policy on your behalf. They can write to us at <a href="#" data-fill="email"></a>.</p>
+
+    <h2>3. What the app does</h2>
+    <p>Cégep Tracker is an organisation and study tool: projects, tasks and sub-tasks, deadlines, a focus timer, statistics, streaks and weekly goals.</p>
+    <p>The service is free and provided “as is”. It does not replace help from a qualified person (teacher, counsellor, etc.) and we do not guarantee any academic result. We may change, suspend or stop features of the service.</p>
+
+    <h2>4. Your account and guest mode</h2>
+    <ul>
+      <li><strong>Account:</strong> you can sign up with an email and password or with Google. Keep your password confidential, give accurate information, and use one account per person. Tell us if you think someone else has access to your account.</li>
+      <li><strong>Guest mode:</strong> your data stays only in the browser of this device. If you clear your browser data or switch devices, it may be lost. To protect it, link an account or use “Export backup”.</li>
+    </ul>
+
+    <h2>5. Your content</h2>
+    <p>Everything you enter in the app (projects, tasks, session history, goals) belongs to you. You give us only the permission needed to store it, sync it and display it to you in the app. We do not use it for other purposes (see the Privacy Policy).</p>
+    <p>As a precaution, avoid entering sensitive information you don’t need to (passwords, health information, etc.).</p>
+
+    <h2>6. Acceptable use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>try to access other people’s accounts or data;</li>
+      <li>disrupt, overload or bypass the security of the service;</li>
+      <li>create accounts in bulk or use abusive bots or scripts;</li>
+      <li>use the app for illegal, hateful or harassing content;</li>
+      <li>copy, resell or present the app as your own.</li>
+    </ul>
+
+    <h2>7. Intellectual property</h2>
+    <p>The app (code, design, logo, text) belongs to <span data-fill="name"></span>. We grant you a personal, non-exclusive, non-transferable right to use it in accordance with these terms.</p>
+
+    <h2>8. Ending your use</h2>
+    <p>You can stop using the app at any time and ask for your account to be deleted (see the Privacy Policy). We may suspend or close an account that does not follow these terms or that puts the service or other people at risk.</p>
+
+    <h2>9. Limitation of liability</h2>
+    <p>We do our best, but we cannot guarantee that the app will always be available or error-free. Make regular backups of what matters to you.</p>
+    <p>To the extent permitted by law, we are not liable for indirect damages related to your use of the app (for example lost data, a missed deadline or an academic result).</p>
+    <p>Nothing in these terms excludes liability that cannot be excluded under Québec law (for example intentional or gross fault, or bodily injury), nor any consumer rights that you cannot waive.</p>
+
+    <h2>10. Changes to these terms</h2>
+    <p>We may update these terms, for example to add a feature or to comply with a new law. The date and version are shown at the top of this page. If a change is important, the app will ask you to accept the new version the next time you sign in.</p>
+
+    <h2>11. Governing law</h2>
+    <p>These terms are governed by the laws of Québec and the federal laws of Canada that apply there. The courts of Québec, in the judicial district of Montréal, have jurisdiction, subject to any rules that allow you, as a consumer, to bring a case before the court where you live.</p>
+
+    <h2>12. Language</h2>
+    <p>These terms are provided in French and in English. If there is a difference between them, the French version prevails.</p>
+
+    <h2>13. Contact us</h2>
+    <p><span data-fill="name"></span><br /><a href="#" data-fill="email"></a></p>
+
+    <p class="legal-footer">See also the <a href="privacy.html" data-keep-lang="privacy.html">Privacy Policy</a>.</p>
+  </article>
+
+</main>
+
+<script src="./assets/legal.js"></script>
+</body>
+</html>
