@@ -35,6 +35,22 @@ const I18N = {
     auth_continueGuest: 'Continue without an account',
     auth_showPassword: 'Show password',
     auth_hidePassword: 'Hide password',
+    consent_accept: 'I accept the',
+    consent_terms: 'Terms of Use',
+    consent_and: 'and the',
+    consent_privacy: 'Privacy Policy',
+    consent_analytics: 'Optional: allow usage statistics (Google Analytics).',
+    consent_required: 'Please accept the Terms of Use and Privacy Policy to create an account.',
+    consent_declined: 'You need to accept the Terms of Use and Privacy Policy to use Cégep Tracker.',
+    gate_eyebrow: 'Before you continue',
+    gate_title: 'Terms of Use and Privacy Policy',
+    gate_body: 'To use Cégep Tracker, please read and accept our Terms of Use and Privacy Policy.',
+    gate_minor: 'If you are under 14, a parent or guardian must accept on your behalf.',
+    gate_accept: 'Accept and continue',
+    gate_decline: 'Decline and sign out',
+    privacy_eyebrow: 'Privacy',
+    privacy_heading: 'Privacy & legal',
+    privacy_analyticsLabel: 'Allow usage statistics (Google Analytics)',
     status_openingGoogle: 'Opening Google…',
     status_creatingAccount: 'Creating account…',
     status_signingIn: 'Signing in…',
@@ -229,6 +245,22 @@ const I18N = {
     auth_continueGuest: 'Continuer sans compte',
     auth_showPassword: 'Afficher le mot de passe',
     auth_hidePassword: 'Masquer le mot de passe',
+    consent_accept: 'J\u2019accepte les',
+    consent_terms: 'Conditions d\u2019utilisation',
+    consent_and: 'et la',
+    consent_privacy: 'Politique de confidentialité',
+    consent_analytics: 'Facultatif\u00a0: autoriser les statistiques d\u2019utilisation (Google Analytics).',
+    consent_required: 'Accepte les Conditions d\u2019utilisation et la Politique de confidentialité pour créer un compte.',
+    consent_declined: 'Tu dois accepter les Conditions d\u2019utilisation et la Politique de confidentialité pour utiliser Cégep Tracker.',
+    gate_eyebrow: 'Avant de continuer',
+    gate_title: 'Conditions d\u2019utilisation et confidentialité',
+    gate_body: 'Pour utiliser Cégep Tracker, lis et accepte nos Conditions d\u2019utilisation et notre Politique de confidentialité.',
+    gate_minor: 'Si tu as moins de 14\u00a0ans, un parent ou un tuteur doit accepter à ta place.',
+    gate_accept: 'Accepter et continuer',
+    gate_decline: 'Refuser et se déconnecter',
+    privacy_eyebrow: 'Confidentialité',
+    privacy_heading: 'Confidentialité et légal',
+    privacy_analyticsLabel: 'Autoriser les statistiques d\u2019utilisation (Google Analytics)',
     status_openingGoogle: 'Ouverture de Google…',
     status_creatingAccount: 'Création du compte…',
     status_signingIn: 'Connexion en cours…',
@@ -559,6 +591,13 @@ function applyStaticTranslations() {
     els.langToggleBtnAuth.textContent = t('langToggleLabel');
     els.langToggleBtnAuth.setAttribute('aria-label', t('langToggleAria'));
   }
+  if (els.langToggleBtnGate) {
+    els.langToggleBtnGate.textContent = t('langToggleLabel');
+    els.langToggleBtnGate.setAttribute('aria-label', t('langToggleAria'));
+  }
+  document.querySelectorAll('a[data-legal]').forEach((link) => {
+    link.href = `${link.dataset.legal === 'privacy' ? 'privacy' : 'terms'}.html?lang=${state.settings.language}`;
+  });
   if (els.projectColor) setProjectColorValue(els.projectColor.value);
 }
 
@@ -773,7 +812,12 @@ const els = {
   resetEmailInput: document.getElementById('resetEmailInput'),
   sendResetBtn: document.getElementById('sendResetBtn'),
   backToSignInBtn: document.getElementById('backToSignInBtn'),  guestUpgrade: document.getElementById('guestUpgrade'), upgradeGoogleBtn: document.getElementById('upgradeGoogleBtn'), upgradeEmailForm: document.getElementById('upgradeEmailForm'), upgradeEmailInput: document.getElementById('upgradeEmailInput'), upgradePasswordInput: document.getElementById('upgradePasswordInput'), upgradeEmailBtn: document.getElementById('upgradeEmailBtn'),
-  langToggleBtn: document.getElementById('langToggleBtn'), langToggleBtnAuth: document.getElementById('langToggleBtnAuth')
+  langToggleBtn: document.getElementById('langToggleBtn'), langToggleBtnAuth: document.getElementById('langToggleBtnAuth'),
+  langToggleBtnGate: document.getElementById('langToggleBtnGate'),
+  consentRow: document.getElementById('consentRow'), consentCheckbox: document.getElementById('consentCheckbox'), analyticsCheckbox: document.getElementById('analyticsCheckbox'),
+  privacyAnalyticsToggle: document.getElementById('privacyAnalyticsToggle'),
+  consentGate: document.getElementById('consentGate'), gateConsentCheckbox: document.getElementById('gateConsentCheckbox'), gateAnalyticsCheckbox: document.getElementById('gateAnalyticsCheckbox'),
+  gateAcceptBtn: document.getElementById('gateAcceptBtn'), gateDeclineBtn: document.getElementById('gateDeclineBtn')
   };
 
 // If index.html is out of sync with this app.js, the auth gate can silently
@@ -788,6 +832,202 @@ if (!els.authScreen || !els.appShell) {
 }
 
 init();
+
+// --- Terms of Use / Privacy Policy consent ---------------------------
+// TERMS_VERSION must match VERSION in assets/legal.js. Change BOTH whenever the
+// legal text changes in a way people must accept again: everybody then sees the
+// acceptance screen once more at their next sign-in.
+const TERMS_VERSION = '2026-10-01';
+const GA_MEASUREMENT_ID = 'G-TVRSCRZNWW';
+const CONSENT_KEY_PREFIX = 'ct_consent:';          // + uid -> copy of the person's consent (this device)
+const PENDING_CONSENT_KEY = 'ct_consent_pending';  // box ticked on the login screen, before the uid exists
+const PENDING_CONSENT_TTL_MS = 10 * 60 * 1000;
+let pendingAuthMessage = '';
+let consentGateResolve = null;
+let analyticsLoaded = false;
+
+function readJsonStorage(key) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+function writeJsonStorage(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ } }
+function removeStorage(key) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } }
+function isConsentCurrent(consent) { return Boolean(consent && consent.termsVersion === TERMS_VERSION); }
+
+function buildConsent(analytics, method) {
+  return {
+    termsVersion: TERMS_VERSION,
+    acceptedAtClient: new Date().toISOString(),
+    language: state.settings.language || 'fr',
+    analytics: Boolean(analytics),
+    method: method || 'gate'
+  };
+}
+
+// Called when someone presses Google / Create account / Continue as guest with the box ticked.
+function markPendingConsentIfChecked(method) {
+  if (!els.consentCheckbox || !els.consentCheckbox.checked) return;
+  writeJsonStorage(PENDING_CONSENT_KEY, buildConsent(els.analyticsCheckbox && els.analyticsCheckbox.checked, method));
+}
+
+function takePendingConsent() {
+  const pending = readJsonStorage(PENDING_CONSENT_KEY);
+  removeStorage(PENDING_CONSENT_KEY);
+  if (!isConsentCurrent(pending)) return null;
+  const age = Date.now() - Date.parse(pending.acceptedAtClient);
+  return age >= 0 && age <= PENDING_CONSENT_TTL_MS ? pending : null;
+}
+
+// Create account needs the box ticked. (Google / guest / sign-in fall back to the acceptance screen.)
+function requireTermsCheckbox() {
+  if (els.consentCheckbox && els.consentCheckbox.checked) return true;
+  if (els.authStatus) els.authStatus.textContent = t('consent_required');
+  if (els.consentRow) els.consentRow.classList.add('consent-error');
+  if (els.consentCheckbox) els.consentCheckbox.focus();
+  return false;
+}
+
+async function loadStoredConsent(user) {
+  const cached = readJsonStorage(CONSENT_KEY_PREFIX + user.uid);
+  if (user.isAnonymous) return cached; // guests never touch Firestore
+  try {
+    const snap = await firestore.collection('userConsents').doc(user.uid).get();
+    if (!snap.exists) return null;
+    const data = snap.data() || {};
+    const record = {
+      termsVersion: data.termsVersion,
+      acceptedAtClient: data.acceptedAtClient || null,
+      language: data.language || null,
+      analytics: Boolean(data.analytics),
+      method: data.method || null
+    };
+    writeJsonStorage(CONSENT_KEY_PREFIX + user.uid, record);
+    return record;
+  } catch (error) {
+    console.error('Could not read the consent record, using the local copy if any:', error);
+    return cached;
+  }
+}
+
+function saveConsent(user, consent) {
+  const record = {
+    termsVersion: consent.termsVersion,
+    acceptedAtClient: consent.acceptedAtClient || new Date().toISOString(),
+    language: consent.language || state.settings.language || 'fr',
+    analytics: Boolean(consent.analytics),
+    method: consent.method || 'gate'
+  };
+  writeJsonStorage(CONSENT_KEY_PREFIX + user.uid, record);
+  if (user.isAnonymous) return; // guests: device only
+  // Not awaited on purpose: an offline write must never block the app from opening.
+  firestore.collection('userConsents').doc(user.uid)
+    .set({ ...record, acceptedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+    .catch((error) => console.error('Could not save the consent record:', error));
+}
+
+// After a guest links Google/email the uid stays the same: move the guest's acceptance to Firestore.
+function recordConsentAfterLink() {
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous) return;
+  const stored = readJsonStorage(CONSENT_KEY_PREFIX + user.uid);
+  if (isConsentCurrent(stored)) saveConsent(user, stored);
+}
+
+function loadAnalytics() {
+  if (analyticsLoaded) return;
+  analyticsLoaded = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID);
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(script);
+}
+
+function applyAnalyticsPreference(enabled) {
+  window[`ga-disable-${GA_MEASUREMENT_ID}`] = !enabled; // GA's official opt-out switch
+  if (enabled) loadAnalytics();
+}
+
+function syncPrivacyControls(consent) {
+  if (els.privacyAnalyticsToggle) els.privacyAnalyticsToggle.checked = Boolean(consent && consent.analytics);
+}
+
+function askConsentGate() {
+  return new Promise((resolve) => {
+    if (!els.consentGate) { resolve({ accepted: true, analytics: false }); return; }
+    consentGateResolve = resolve;
+    els.gateConsentCheckbox.checked = false;
+    els.gateAnalyticsCheckbox.checked = false;
+    els.gateAcceptBtn.disabled = true;
+    els.consentGate.hidden = false;
+    els.gateConsentCheckbox.focus();
+    const finish = (result) => {
+      els.consentGate.hidden = true;
+      consentGateResolve = null;
+      resolve(result);
+    };
+    els.gateConsentCheckbox.onchange = () => { els.gateAcceptBtn.disabled = !els.gateConsentCheckbox.checked; };
+    els.gateAcceptBtn.onclick = () => { if (els.gateConsentCheckbox.checked) finish({ accepted: true, analytics: els.gateAnalyticsCheckbox.checked }); };
+    els.gateDeclineBtn.onclick = () => finish({ accepted: false });
+  });
+}
+
+// Another sign-in/sign-out happened while the acceptance screen was open: close it quietly.
+function abandonConsentGate() {
+  if (els.consentGate) els.consentGate.hidden = true;
+  if (consentGateResolve) { const resolve = consentGateResolve; consentGateResolve = null; resolve({ accepted: false, abandoned: true }); }
+}
+
+async function declineConsent(user) {
+  // A brand-new account that never accepted is removed; an existing account keeps its data.
+  const isFresh = user.metadata && user.metadata.creationTime === user.metadata.lastSignInTime;
+  pendingAuthMessage = t('consent_declined');
+  if (isFresh) { try { await user.delete(); } catch (e) { console.warn('Could not delete the unaccepted account:', e); } }
+  try { await auth.signOut(); } catch (e) { /* already signed out */ }
+}
+
+// Returns true when the person has accepted the CURRENT terms; otherwise signs them out.
+async function ensureConsent(user, generation) {
+  let consent = await loadStoredConsent(user);
+  if (generation !== authGeneration) return false;
+  const pending = takePendingConsent();
+  if (!isConsentCurrent(consent)) {
+    if (pending) {
+      consent = pending;
+      saveConsent(user, consent);
+    } else {
+      const answer = await askConsentGate();
+      if (generation !== authGeneration || answer.abandoned) return false;
+      if (!answer.accepted) { await declineConsent(user); return false; }
+      consent = buildConsent(answer.analytics, 'gate');
+      saveConsent(user, consent);
+    }
+  }
+  applyAnalyticsPreference(Boolean(consent.analytics));
+  syncPrivacyControls(consent);
+  return true;
+}
+
+function bindConsentEvents() {
+  els.consentCheckbox?.addEventListener('change', () => {
+    if (els.consentRow) els.consentRow.classList.remove('consent-error');
+    if (els.consentCheckbox.checked && els.authStatus && els.authStatus.textContent === t('consent_required')) els.authStatus.textContent = '';
+  });
+  els.privacyAnalyticsToggle?.addEventListener('change', () => {
+    const user = auth.currentUser;
+    if (!user) return;
+    const enabled = els.privacyAnalyticsToggle.checked;
+    const stored = readJsonStorage(CONSENT_KEY_PREFIX + user.uid);
+    if (!isConsentCurrent(stored)) return;
+    writeJsonStorage(CONSENT_KEY_PREFIX + user.uid, { ...stored, analytics: enabled });
+    applyAnalyticsPreference(enabled);
+    if (!user.isAnonymous) {
+      firestore.collection('userConsents').doc(user.uid)
+        .set({ analytics: enabled, analyticsUpdatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+        .catch((error) => console.error('Could not save the statistics choice:', error));
+    }
+  });
+}
 
 async function init() {
   await hydrateState();
@@ -862,9 +1102,12 @@ async function handleAuthChange(user) {
     els.authScreen.hidden = Boolean(user);
   }
 
+  // The dashboard is revealed only after the current Terms/Privacy version is accepted (see ensureConsent below).
   if (els.appShell) {
-    els.appShell.hidden = !user;
+    els.appShell.hidden = true;
   }
+
+  abandonConsentGate();
 
   // -----------------------------------------------------------
   // SIGNED OUT
@@ -886,18 +1129,29 @@ async function handleAuthChange(user) {
 
     renderAll();
     safeRenderAccount();
+    window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
 
     if (els.syncStatus) {
       els.syncStatus.textContent = '';
     }
 
+    if (pendingAuthMessage && els.authStatus) {
+      els.authStatus.textContent = pendingAuthMessage;
+    }
+
     return;
   }
 
+  pendingAuthMessage = '';
   window.clearTimeout(quoteTimerId);
   quoteTimerId = null;
 
   safeRenderAccount();
+
+  // Terms of Use / Privacy Policy: nobody reaches the app without accepting the current version.
+  const consentOk = await ensureConsent(user, myGeneration);
+  if (myGeneration !== authGeneration || !consentOk) return;
+  if (els.appShell) els.appShell.hidden = false;
 
   // -----------------------------------------------------------
   // GUEST ACCOUNT
@@ -1084,6 +1338,7 @@ async function signInWithGoogle() {
     await auth.signInWithPopup(googleProvider);
   } catch (error) {
     console.error('Google sign-in failed:', error);
+    removeStorage(PENDING_CONSENT_KEY);
 
     if (els.authStatus) {
       els.authStatus.textContent = friendlyAuthError(error);
@@ -1102,6 +1357,7 @@ async function signUpWithEmail(email, password) {
     els.authStatus.textContent = '';
   } catch (error) {
     console.error('Email sign-up failed:', error);
+    removeStorage(PENDING_CONSENT_KEY);
     els.authStatus.textContent = friendlyAuthError(error);
   }
 }
@@ -1153,6 +1409,7 @@ async function continueAsGuest() {
     els.authStatus.textContent = '';
   } catch (error) {
     console.error('Anonymous sign-in failed:', error);
+    removeStorage(PENDING_CONSENT_KEY);
     els.authStatus.textContent = t('status_couldNotStartGuest');
   }
 }
@@ -1176,6 +1433,7 @@ async function linkGoogleAccount() {
     await currentUser.linkWithPopup(
       googleProvider
     );
+    recordConsentAfterLink();
 
   } catch (error) {
     console.error(
@@ -1194,6 +1452,7 @@ async function linkEmailAccount(email, password) {
   try {
     const credential = firebase.auth.EmailAuthProvider.credential(email, password);
     await currentUser.linkWithCredential(credential);
+    recordConsentAfterLink();
   } catch (error) {
     console.error('Linking email account failed:', error);
     if (error.code === 'auth/credential-already-in-use' || error.code === 'auth/email-already-in-use') {
@@ -1361,9 +1620,11 @@ function bindEvents() {
   els.sidebarToggle?.addEventListener('click', () => els.sidebar.classList.toggle('open'));
   els.langToggleBtn?.addEventListener('click', () => setLanguage(state.settings.language === 'fr' ? 'en' : 'fr'));
   els.langToggleBtnAuth?.addEventListener('click', () => setLanguage(state.settings.language === 'fr' ? 'en' : 'fr'));
-  els.signInBtn?.addEventListener('click', signInWithGoogle);
+  els.signInBtn?.addEventListener('click', () => { markPendingConsentIfChecked('google'); signInWithGoogle(); });
   els.signOutBtn?.addEventListener('click', signOutUser);
-  els.anonBtn?.addEventListener('click', continueAsGuest);
+  els.anonBtn?.addEventListener('click', () => { markPendingConsentIfChecked('guest'); continueAsGuest(); });
+  els.langToggleBtnGate?.addEventListener('click', () => setLanguage(state.settings.language === 'fr' ? 'en' : 'fr'));
+  bindConsentEvents();
   els.emailForm?.addEventListener(
   'submit',
   (event) => {
@@ -1486,6 +1747,8 @@ els.passwordResetForm?.addEventListener(
 els.emailSignUpBtn?.addEventListener(
   'click',
   () => {
+    if (!requireTermsCheckbox()) return;
+    markPendingConsentIfChecked('signup-email');
     signUpWithEmail(
       els.emailInput.value
         .trim()
