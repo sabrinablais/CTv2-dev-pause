@@ -21,15 +21,7 @@
     .auth-reset-back { margin-top: 0.25rem; }
   </style>
 </head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TVRSCRZNWW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-TVRSCRZNWW');
-</script>
+<!-- Google Analytics is no longer hard-coded here: assets/app.js loads it only after the person has opted in. -->
 <body>
 
   <div class="auth-screen" id="authScreen">
@@ -89,6 +81,21 @@
             </button>
           </label>
           <button class="forgot-password" id="forgotPasswordBtn" type="button" data-i18n="auth_forgotPassword">Forgot password?</button>
+          <div class="consent-box" id="consentBox">
+            <label class="consent-check" id="consentRow">
+              <input type="checkbox" id="consentCheckbox" />
+              <span class="consent-text">
+                <span data-i18n="consent_accept">I accept the</span>
+                <a href="terms.html" target="_blank" rel="noopener" data-legal="terms" data-i18n="consent_terms">Terms of Use</a>
+                <span data-i18n="consent_and">and the</span>
+                <a href="privacy.html" target="_blank" rel="noopener" data-legal="privacy" data-i18n="consent_privacy">Privacy Policy</a>.
+              </span>
+            </label>
+            <label class="consent-check consent-optional">
+              <input type="checkbox" id="analyticsCheckbox" />
+              <span class="consent-text" data-i18n="consent_analytics">Optional: allow usage statistics (Google Analytics).</span>
+            </label>
+          </div>
           <div class="inline-btn-row">
             <button class="btn btn-secondary" id="emailSignUpBtn" type="button" data-i18n="auth_createAccount">Create account</button>
             <button class="btn btn-primary" id="emailSignInBtn" type="submit" data-i18n="auth_signIn">Sign in</button>
@@ -237,6 +244,23 @@
           <button class="btn btn-danger" id="resetDataBtn" type="button" data-i18n="data_reset">Reset everything</button>
         </div>
         <p class="helper-text" data-i18n="data_helper">Your projects, tasks, settings, and study history are automatically saved to your account.</p>
+      </section>
+      <section class="sidebar-card" id="privacyCard">
+        <div class="section-head compact">
+          <div>
+            <p class="eyebrow" data-i18n="privacy_eyebrow">Privacy</p>
+            <h2 data-i18n="privacy_heading">Privacy &amp; legal</h2>
+          </div>
+        </div>
+        <label class="consent-check consent-optional">
+          <input type="checkbox" id="privacyAnalyticsToggle" />
+          <span class="consent-text" data-i18n="privacy_analyticsLabel">Allow usage statistics (Google Analytics)</span>
+        </label>
+        <p class="helper-text">
+          <a href="terms.html" target="_blank" rel="noopener" data-legal="terms" data-i18n="consent_terms">Terms of Use</a>
+          <span aria-hidden="true">·</span>
+          <a href="privacy.html" target="_blank" rel="noopener" data-legal="privacy" data-i18n="consent_privacy">Privacy Policy</a>
+        </p>
       </section>
     </aside>
 
@@ -481,6 +505,35 @@
         </article>
       </section>
     </main>
+  </div>
+
+  <div class="consent-gate" id="consentGate" role="dialog" aria-modal="true" aria-labelledby="consentGateTitle" hidden>
+    <div class="consent-gate-card">
+      <button class="lang-toggle" id="langToggleBtnGate" type="button">FR</button>
+      <div>
+        <p class="eyebrow" data-i18n="gate_eyebrow">Before you continue</p>
+        <h2 id="consentGateTitle" data-i18n="gate_title">Terms of Use and Privacy Policy</h2>
+      </div>
+      <p class="subtle" data-i18n="gate_body">To use Cégep Tracker, please read and accept our Terms of Use and Privacy Policy.</p>
+      <label class="consent-check">
+        <input type="checkbox" id="gateConsentCheckbox" />
+        <span class="consent-text">
+          <span data-i18n="consent_accept">I accept the</span>
+          <a href="terms.html" target="_blank" rel="noopener" data-legal="terms" data-i18n="consent_terms">Terms of Use</a>
+          <span data-i18n="consent_and">and the</span>
+          <a href="privacy.html" target="_blank" rel="noopener" data-legal="privacy" data-i18n="consent_privacy">Privacy Policy</a>.
+        </span>
+      </label>
+      <label class="consent-check consent-optional">
+        <input type="checkbox" id="gateAnalyticsCheckbox" />
+        <span class="consent-text" data-i18n="consent_analytics">Optional: allow usage statistics (Google Analytics).</span>
+      </label>
+      <p class="helper-text" data-i18n="gate_minor">If you are under 14, a parent or guardian must accept on your behalf.</p>
+      <div class="consent-actions">
+        <button class="btn btn-secondary" id="gateDeclineBtn" type="button" data-i18n="gate_decline">Decline and sign out</button>
+        <button class="btn btn-primary" id="gateAcceptBtn" type="button" data-i18n="gate_accept" disabled>Accept and continue</button>
+      </div>
+    </div>
   </div>
 
   <div class="focus-overlay" id="focusOverlay" aria-hidden="true">
