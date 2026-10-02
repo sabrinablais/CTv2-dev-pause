@@ -478,7 +478,7 @@ const SPHERE_OVERRIDES = {
       stats_focusedMinutes: 'Activities minutes', stats_completedSessions: 'Activity sessions', stats_selectedProject: 'Selected activity',
       breakdown_heading: 'Time by activity',
       consistency_eyebrow: 'Activity', consistency_heading: 'Activity streaks',
-      goal_eyebrow: 'Activity goals', goal_heading: 'Set a training target', goal_targetLabel: 'Target activites minutes / week',
+      goal_eyebrow: 'Activity goals', goal_heading: 'Set an implication target', goal_targetLabel: 'Target activites minutes / week',
       tasks_eyebrow: 'Activites', tasks_heading: 'Activites & events', tasks_taskLabel: 'Activity / event',
       deadlines_eyebrow: 'Events',
       history_eyebrow: 'Activity history', history_heading: 'Recent activities',
@@ -486,7 +486,7 @@ const SPHERE_OVERRIDES = {
     },
     fr: {
       dashboard_eyebrow: 'Parascolaire', dashboard_heading: 'Tes activités parascolaires, tout au même endroit', dashboard_subtitle: 'Suis tes activités parascolaires, entraînements, événements et ton implication.',
-      projects_eyebrow: 'Activités parascolaires', projects_heading: 'Tes activités et équipes', projects_empty: 'Aucune activité pour l\u2019instant. Ajoutes-en une pour commencer.', projects_groupEmpty: 'Aucune activité ici pour l\u2019instant.',
+      projects_eyebrow: 'Activités parascolaires', projects_heading: 'Tes activités et projets', projects_empty: 'Aucune activité pour l\u2019instant. Ajoutes-en une pour commencer.', projects_groupEmpty: 'Aucune activité ici pour l\u2019instant.',
       addProject_eyebrow: 'Ajouter une activité', addProject_heading: 'Créer une nouvelle activité', addProject_submit: 'Créer l\u2019activité',
       timer_eyebrow: 'Activité', today_heading: 'Résumé d\u2019activité du jour',
       stats_focusedMinutes: "Minutes d'activité", stats_completedSessions: 'Séances d\u2019activités', stats_selectedProject: 'Activité sélectionnée',
