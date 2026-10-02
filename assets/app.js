@@ -648,6 +648,10 @@ let quoteTimerId = null;
 // its (now outdated) result — otherwise the old account's data can overwrite
 // the new one's, which is exactly the "guest inherits my data" bug.
 let authGeneration = 0;
+// SAFETY FLAG: true only once the cloud state of the CURRENT signed-in account has been
+// read and applied (or the account is confirmed brand new). While it is false, nothing may be
+// saved or pushed, otherwise the empty default state in memory can overwrite the real cloud data.
+let stateReady = false;
 
 const COLOR_OPTIONS = ['#01696f', '#437a22', '#a12c7b', '#da7101', '#006494', '#7a39bb', '#d7263d', '#eab308', '#d6336c', '#3f37c9', '#8a5a2b', '#52606d'];
 function setProjectColorValue(hex) {
@@ -1057,6 +1061,7 @@ async function init() {
 
   startAuthQuotes();
   auth.onAuthStateChanged(handleAuthChange);
+  window.addEventListener('online', () => { if (auth.currentUser && !stateReady) handleAuthChange(auth.currentUser); });
 }
 
 function startAuthQuotes() {
@@ -1096,6 +1101,7 @@ async function handleAuthChange(user) {
   );
 
   currentUser = user;
+  stateReady = false; // block every save/push until this account's data is loaded
 
   // Show the correct screen immediately.
   if (els.authScreen) {
@@ -1190,6 +1196,7 @@ async function handleAuthChange(user) {
         state.projects[0].id;
     }
 
+    stateReady = true;
     recoverRunningTimer();
     renderAll();
 
@@ -1243,7 +1250,8 @@ async function handleAuthChange(user) {
       const localTime = localSaved?.updatedAt ? Date.parse(localSaved.updatedAt) : 0;
       const useLocal = localSaved && localTime > remoteTime;
 
-      suppressNextPush = !useLocal;
+      suppressNextPush = false; // (old logic skipped the first real change after login)
+      stateReady = true;
 
       replaceState(
         buildSanitizedState(
@@ -1266,6 +1274,7 @@ async function handleAuthChange(user) {
     } else {
       // Brand-new account:
       // IMPORTANT — do NOT inherit old browser/guest data.
+      stateReady = true;
       replaceState(
         createDefaultState()
       );
@@ -1526,6 +1535,22 @@ async function signOutUser() {
   await auth.signOut();
 }
 
+// Safety net: once per day (per device), copy the cloud document that is about to be
+// overwritten into userStates/{uid}/backups/{YYYY-MM-DD}. Needs the Firestore rule shown in the notes.
+async function backupRemoteOncePerDay(uid) {
+  const today = new Date().toISOString().slice(0, 10);
+  const key = 'ct_lastBackup:' + uid;
+  try {
+    if (localStorage.getItem(key) === today) return;
+    const ref = firestore.collection('userStates').doc(uid);
+    const snap = await ref.get();
+    if (snap.exists) await ref.collection('backups').doc(today).set(snap.data());
+    localStorage.setItem(key, today);
+  } catch (error) {
+    console.warn('Daily cloud backup skipped:', error);
+  }
+}
+
 async function pushRemoteState() {
   // Guests never write to Firestore.
   if (
@@ -1535,12 +1560,15 @@ async function pushRemoteState() {
     return;
   }
 
+  if (!stateReady) return; // cloud data not loaded yet: never overwrite it
+
   if (suppressNextPush) {
     suppressNextPush = false;
     return;
   }
 
   try {
+    await backupRemoteOncePerDay(currentUser.uid);
     await firestore
       .collection('userStates')
       .doc(currentUser.uid)
@@ -1576,6 +1604,7 @@ async function pushRemoteState() {
 function schedulePush() {
   if (
     !currentUser ||
+    !stateReady ||
     currentUser.isAnonymous
   ) {
     return;
@@ -2262,6 +2291,9 @@ function getPersistableState() {
 
 
 async function persistState() {
+  // Never save/push while a signed-in account's data is still loading.
+  if (currentUser && !stateReady) return;
+
   await saveState(
     getPersistableState(),
     activeStateKey
