@@ -485,18 +485,18 @@ const SPHERE_OVERRIDES = {
       weekly_heading: 'Activity time this week'
     },
     fr: {
-      dashboard_eyebrow: 'Parascolaire', dashboard_heading: 'Tes activités parascolaires, tout au même endroit', dashboard_subtitle: 'Suis tes activités parascolaires, entraînements, événements et ta participation.',
+      dashboard_eyebrow: 'Parascolaire', dashboard_heading: 'Tes activités parascolaires, tout au même endroit', dashboard_subtitle: 'Suis tes activités parascolaires, entraînements, événements et ton implication.',
       projects_eyebrow: 'Activités parascolaires', projects_heading: 'Tes activités et équipes', projects_empty: 'Aucune activité pour l\u2019instant. Ajoutes-en une pour commencer.', projects_groupEmpty: 'Aucune activité ici pour l\u2019instant.',
       addProject_eyebrow: 'Ajouter une activité', addProject_heading: 'Créer une nouvelle activité', addProject_submit: 'Créer l\u2019activité',
-      timer_eyebrow: 'Entraînement', today_heading: 'Résumé d\u2019activité du jour',
-      stats_focusedMinutes: 'Minutes de pratique', stats_completedSessions: 'Séances d\u2019entraînement', stats_selectedProject: 'Activité sélectionnée',
+      timer_eyebrow: 'Activité', today_heading: 'Résumé d\u2019activité du jour',
+      stats_focusedMinutes: "Minutes d'activité", stats_completedSessions: 'Séances d\u2019activités', stats_selectedProject: 'Activité sélectionnée',
       breakdown_heading: 'Temps par activité',
-      consistency_eyebrow: 'Constance de participation', consistency_heading: 'Séries de participation',
-      goal_eyebrow: 'Objectifs liés aux activités', goal_heading: 'Fixe un objectif d\u2019entraînement', goal_targetLabel: 'Minutes de pratique cibles / semaine',
-      tasks_eyebrow: 'Pratiques', tasks_heading: 'Pratiques et événements', tasks_taskLabel: 'Pratique / événement',
+      consistency_eyebrow: "Constance d'implication", consistency_heading: "Séries d'activités",
+      goal_eyebrow: 'Objectifs liés aux activités', goal_heading: 'Fixe un objectif d\u2019implication', goal_targetLabel: "Minutes d'implications cibles / semaine",
+      tasks_eyebrow: 'Activités', tasks_heading: 'Activités et événements', tasks_taskLabel: 'Activité / événement',
       deadlines_eyebrow: 'Événements',
-      history_eyebrow: 'Historique des activités', history_heading: 'Pratiques récentes',
-      weekly_heading: 'Temps de pratique cette semaine'
+      history_eyebrow: 'Historique des activités', history_heading: 'Activités récentes',
+      weekly_heading: "Temps d'implication cette semaine"
     }
   },
   personnel: {
