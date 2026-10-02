@@ -471,18 +471,18 @@ const SPHERE_OVERRIDES = {
   },
   parascolaire: {
     en: {
-      dashboard_eyebrow: 'Extracurricular', dashboard_heading: 'Your activities, all in one place', dashboard_subtitle: 'Track your extracurricular projects, trainings, events and participation.',
-      projects_eyebrow: 'Extracurricular activities', projects_heading: 'Your activities & teams', projects_empty: 'No activities yet. Add one to begin.', projects_groupEmpty: 'No activities here yet.',
+      dashboard_eyebrow: 'Extracurricular', dashboard_heading: 'Your activities, all in one place', dashboard_subtitle: 'Track your extracurricular projects, trainings, events and implications.',
+      projects_eyebrow: 'Extracurricular activities', projects_heading: 'Your activities & projects', projects_empty: 'No activities yet. Add one to begin.', projects_groupEmpty: 'No activities here yet.',
       addProject_eyebrow: 'Add activity', addProject_heading: 'Create a new activity', addProject_submit: 'Create activity',
-      timer_eyebrow: 'Training', today_heading: "Today's activity summary",
-      stats_focusedMinutes: 'Activities minutes', stats_completedSessions: 'Training sessions', stats_selectedProject: 'Selected activity',
+      timer_eyebrow: 'Activity', today_heading: "Today's activity summary",
+      stats_focusedMinutes: 'Activities minutes', stats_completedSessions: 'Activity sessions', stats_selectedProject: 'Selected activity',
       breakdown_heading: 'Time by activity',
-      consistency_eyebrow: 'Participation', consistency_heading: 'Participation streaks',
+      consistency_eyebrow: 'Activity', consistency_heading: 'Activity streaks',
       goal_eyebrow: 'Activity goals', goal_heading: 'Set a training target', goal_targetLabel: 'Target activites minutes / week',
       tasks_eyebrow: 'Activites', tasks_heading: 'Activites & events', tasks_taskLabel: 'Activity / event',
       deadlines_eyebrow: 'Events',
       history_eyebrow: 'Activity history', history_heading: 'Recent activities',
-      weekly_heading: 'Activities time this week'
+      weekly_heading: 'Activity time this week'
     },
     fr: {
       dashboard_eyebrow: 'Parascolaire', dashboard_heading: 'Tes activités parascolaires, tout au même endroit', dashboard_subtitle: 'Suis tes activités parascolaires, entraînements, événements et ta participation.',
