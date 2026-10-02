@@ -475,14 +475,14 @@ const SPHERE_OVERRIDES = {
       projects_eyebrow: 'Extracurricular activities', projects_heading: 'Your activities & teams', projects_empty: 'No activities yet. Add one to begin.', projects_groupEmpty: 'No activities here yet.',
       addProject_eyebrow: 'Add activity', addProject_heading: 'Create a new activity', addProject_submit: 'Create activity',
       timer_eyebrow: 'Training', today_heading: "Today's activity summary",
-      stats_focusedMinutes: 'Practice minutes', stats_completedSessions: 'Training sessions', stats_selectedProject: 'Selected activity',
+      stats_focusedMinutes: 'Activities minutes', stats_completedSessions: 'Training sessions', stats_selectedProject: 'Selected activity',
       breakdown_heading: 'Time by activity',
       consistency_eyebrow: 'Participation', consistency_heading: 'Participation streaks',
-      goal_eyebrow: 'Activity goals', goal_heading: 'Set a training target', goal_targetLabel: 'Target practice minutes / week',
-      tasks_eyebrow: 'Practices', tasks_heading: 'Practices & events', tasks_taskLabel: 'Practice / event',
+      goal_eyebrow: 'Activity goals', goal_heading: 'Set a training target', goal_targetLabel: 'Target activites minutes / week',
+      tasks_eyebrow: 'Activites', tasks_heading: 'Activites & events', tasks_taskLabel: 'Activities / event',
       deadlines_eyebrow: 'Events',
-      history_eyebrow: 'Activity history', history_heading: 'Recent practices',
-      weekly_heading: 'Practice time this week'
+      history_eyebrow: 'Activity history', history_heading: 'Recent activities',
+      weekly_heading: 'Activities time this week'
     },
     fr: {
       dashboard_eyebrow: 'Parascolaire', dashboard_heading: 'Tes activités parascolaires, tout au même endroit', dashboard_subtitle: 'Suis tes activités parascolaires, entraînements, événements et ta participation.',
