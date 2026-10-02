@@ -479,7 +479,7 @@ const SPHERE_OVERRIDES = {
       breakdown_heading: 'Time by activity',
       consistency_eyebrow: 'Participation', consistency_heading: 'Participation streaks',
       goal_eyebrow: 'Activity goals', goal_heading: 'Set a training target', goal_targetLabel: 'Target activites minutes / week',
-      tasks_eyebrow: 'Activites', tasks_heading: 'Activites & events', tasks_taskLabel: 'Activities / event',
+      tasks_eyebrow: 'Activites', tasks_heading: 'Activites & events', tasks_taskLabel: 'Activity / event',
       deadlines_eyebrow: 'Events',
       history_eyebrow: 'Activity history', history_heading: 'Recent activities',
       weekly_heading: 'Activities time this week'
