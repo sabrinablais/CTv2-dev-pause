@@ -847,6 +847,16 @@ const CONSENT_KEY_PREFIX = 'ct_consent:';          // + uid -> copy of the perso
 const PENDING_CONSENT_KEY = 'ct_consent_pending';  // box ticked on the login screen, before the uid exists
 const PENDING_CONSENT_TTL_MS = 10 * 60 * 1000;
 let pendingAuthMessage = '';
+// The acceptance screen only appears after the person actively signs in / creates an account /
+// continues as guest. When the app simply reopens with a saved session, nothing interrupts them.
+const SIGN_IN_INTENT_TTL_MS = 10 * 60 * 1000;
+let signInIntentAt = 0;
+function markSignInIntent() { signInIntentAt = Date.now(); }
+function takeSignInIntent() {
+  const active = signInIntentAt > 0 && (Date.now() - signInIntentAt) <= SIGN_IN_INTENT_TTL_MS;
+  signInIntentAt = 0;
+  return active;
+}
 let consentGateResolve = null;
 let analyticsLoaded = false;
 
@@ -995,10 +1005,17 @@ async function ensureConsent(user, generation) {
   let consent = await loadStoredConsent(user);
   if (generation !== authGeneration) return false;
   const pending = takePendingConsent();
+  const signedInOnPurpose = takeSignInIntent();
   if (!isConsentCurrent(consent)) {
     if (pending) {
       consent = pending;
       saveConsent(user, consent);
+    } else if (!signedInOnPurpose) {
+      // App reopened with a saved session: don't pop the acceptance screen up on arrival.
+      // It will be shown at the next explicit sign-in if the Terms/Privacy changed.
+      applyAnalyticsPreference(Boolean(consent && consent.analytics));
+      syncPrivacyControls(consent);
+      return true;
     } else {
       const answer = await askConsentGate();
       if (generation !== authGeneration || answer.abandoned) return false;
@@ -1344,6 +1361,7 @@ async function signInWithGoogle() {
   if (els.authStatus) els.authStatus.textContent = t('status_openingGoogle');
 
   try {
+    markSignInIntent();
     await auth.signInWithPopup(googleProvider);
   } catch (error) {
     console.error('Google sign-in failed:', error);
@@ -1359,6 +1377,7 @@ async function signUpWithEmail(email, password) {
   if (!email || !password) return;
   els.authStatus.textContent = t('status_creatingAccount');
   try {
+    markSignInIntent();
     await auth.createUserWithEmailAndPassword(
   email.trim().toLowerCase(),
   password
@@ -1388,6 +1407,7 @@ async function signInWithEmail(
   }
 
   try {
+    markSignInIntent();
     await auth.signInWithEmailAndPassword(
       cleanEmail,
       password
@@ -1414,6 +1434,7 @@ async function signInWithEmail(
 async function continueAsGuest() {
   els.authStatus.textContent = t('status_continuingGuest');
   try {
+    markSignInIntent();
     await auth.signInAnonymously();
     els.authStatus.textContent = '';
   } catch (error) {
