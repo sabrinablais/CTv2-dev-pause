@@ -10,8 +10,8 @@
   var CONFIG = {
     VERSION: '2026-10-01',                 // must match TERMS_VERSION in app.js
     EFFECTIVE_DATE: '2026-10-01',          // date these documents take effect (YYYY-MM-DD)
-    OPERATOR_NAME: '[Sabrina Blais]',
-    CONTACT_EMAIL: '[cegep.tracker@gmail.com]'
+    OPERATOR_NAME: 'Sabrina Blais',
+    CONTACT_EMAIL: 'cegep.tracker@gmail.com'
   };
 
   var LANG_KEY = 'ct_lang'; // same key as the app, so the choice follows the user
