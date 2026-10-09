@@ -1079,6 +1079,14 @@ async function init() {
   startAuthQuotes();
   auth.onAuthStateChanged(handleAuthChange);
   window.addEventListener('online', () => { if (auth.currentUser && !stateReady) handleAuthChange(auth.currentUser); });
+  // Multi-device safety: push before the tab is hidden/closed, pull fresh data when it comes back.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushPendingPush();
+    else pullRemoteNow();
+  });
+  window.addEventListener('pagehide', flushPendingPush);
+  window.addEventListener('focus', pullRemoteNow);
+  window.addEventListener('online', () => { schedulePush(); pullRemoteNow(); });
 }
 
 function startAuthQuotes() {
@@ -1119,6 +1127,9 @@ async function handleAuthChange(user) {
 
   currentUser = user;
   stateReady = false; // block every save/push until this account's data is loaded
+  stopRemoteListener();
+  syncBase = null;
+  pushPending = false;
 
   // Show the correct screen immediately.
   if (els.authScreen) {
@@ -1248,9 +1259,10 @@ async function handleAuthChange(user) {
   }
 
   try {
-    const [remoteSnap, localSaved] = await Promise.all([
+    const [remoteSnap, localSaved, storedBase] = await Promise.all([
       firestore.collection('userStates').doc(user.uid).get(),
-      loadState(activeStateKey)
+      loadState(activeStateKey),
+      loadState(SYNC_BASE_PREFIX + user.uid).catch(() => null)
     ]);
 
     // A newer sign-in/sign-out happened while this was loading — the result
@@ -1259,34 +1271,42 @@ async function handleAuthChange(user) {
 
     if (remoteSnap.exists) {
       const remoteData = remoteSnap.data();
-      // The local copy can be more recent than Firestore if the debounced
-      // cloud push (schedulePush, ~1.5s) hadn't fired yet — e.g. the person
-      // reloaded right after starting a timer. Compare timestamps and keep
-      // whichever is actually newer instead of always trusting the cloud.
+      const remoteCore = coreOf(remoteData);
       const remoteTime = remoteData?.updatedAt ? Date.parse(remoteData.updatedAt) : 0;
       const localTime = localSaved?.updatedAt ? Date.parse(localSaved.updatedAt) : 0;
-      const useLocal = localSaved && localTime > remoteTime;
+      const localNewer = Boolean(localSaved) && localTime > remoteTime;
+
+      // Merge (don't pick one side): sessions logged on this device while offline / before the
+      // last push AND sessions logged on other devices both survive.
+      syncBase = storedBase ? cloneJson(storedBase) : null;
+      const merged = localSaved
+        ? mergeStates(syncBase, coreOf(localSaved), remoteCore, { preferLocal: localNewer, timerFrom: localNewer ? 'local' : 'remote' })
+        : remoteCore;
 
       suppressNextPush = false; // (old logic skipped the first real change after login)
       stateReady = true;
 
       replaceState(
         buildSanitizedState(
-          useLocal ? localSaved : remoteData
+          merged
         )
       );
 
       recoverRunningTimer();
       renderAll();
 
+      // The cloud currently holds `remoteCore`; anything different locally still has to be pushed.
+      await persistSyncBase(remoteCore);
+
       await saveState(
         getPersistableState(),
         activeStateKey
       );
 
-      if (useLocal) {
+      if (!sameValue(coreOf(state), remoteCore)) {
         await pushRemoteState();
       }
+
 
     } else {
       // Brand-new account:
@@ -1318,6 +1338,8 @@ async function handleAuthChange(user) {
 
       await pushRemoteState();
     }
+
+    if (myGeneration === authGeneration) startRemoteListener(user.uid, myGeneration);
 
     if (els.syncStatus) {
       els.syncStatus.textContent =
@@ -1572,74 +1594,234 @@ async function backupRemoteOncePerDay(uid) {
   }
 }
 
-async function pushRemoteState() {
+// =====================================================================
+// MULTI-DEVICE SYNC (3-way merge)
+// ---------------------------------------------------------------------
+// Old behaviour: every push did a blind set() of this device's whole in-memory
+// state, so a device that had been open for hours (stale) wiped out sessions
+// logged on another device.
+// New behaviour: before writing, we read the cloud copy inside a Firestore
+// transaction and MERGE it with local changes, using `syncBase` (the last cloud
+// state this device saw) to tell "added/changed/deleted here" apart from
+// "added/changed/deleted elsewhere". We also pull remote changes live
+// (onSnapshot), when the tab regains focus, and when the network comes back.
+// =====================================================================
+const SYNC_BASE_PREFIX = 'syncBase:';
+const LOCAL_ONLY_SETTINGS = ['activeTab', 'language']; // per-device UI choices, never overwritten by the cloud
+let syncBase = null;          // last cloud state this device has seen (core fields only)
+let syncEpoch = 0;            // bumped whenever syncBase is replaced by an incoming remote state
+let syncChain = Promise.resolve();
+let pushPending = false;
+let remoteUnsubscribe = null;
+let lastPullAt = 0;
+
+function cloneJson(value) { return value === undefined ? undefined : JSON.parse(JSON.stringify(value)); }
+function stableStringify(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';
+  return '{' + Object.keys(value).filter((k) => value[k] !== undefined).sort().map((k) => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
+}
+function sameValue(a, b) { return stableStringify(a) === stableStringify(b); }
+function coreOf(source) {
+  return cloneJson({ projects: source.projects, sessions: source.sessions, settings: source.settings, timer: source.timer });
+}
+
+// Field-by-field merge of two versions of the same plain object.
+// With a base: a field changed on only one side takes that side's value; changed on both -> this device wins.
+// Without a base we cannot tell who changed what, so `preferLocal` decides.
+function mergeFields(base, local, remote, preferLocal, skipKeys = []) {
+  const out = {};
+  const keys = new Set([...Object.keys(remote || {}), ...Object.keys(local || {})]);
+  keys.forEach((key) => {
+    if (skipKeys.includes(key)) return;
+    const l = local ? local[key] : undefined;
+    const r = remote ? remote[key] : undefined;
+    const b = base ? base[key] : undefined;
+    let value;
+    if (sameValue(l, r)) value = l;
+    else if (base) value = sameValue(l, b) ? r : l;
+    else value = preferLocal ? l : r;
+    if (value !== undefined) out[key] = cloneJson(value);
+  });
+  return out;
+}
+
+// Merge two lists of {id,...} items. Items added on either side are kept; items
+// deleted on either side (present in base, absent on that side) stay deleted.
+function mergeCollection(baseArr, localArr, remoteArr, mergeItem, preferLocal) {
+  const hasBase = Array.isArray(baseArr);
+  const index = (arr) => new Map((Array.isArray(arr) ? arr : []).map((item) => [item.id, item]));
+  const b = index(baseArr), l = index(localArr), r = index(remoteArr);
+  const order = [...r.keys(), ...l.keys()];
+  const seen = new Set();
+  const out = [];
+  order.forEach((id) => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    const bi = b.get(id), li = l.get(id), ri = r.get(id);
+    if (li && ri) out.push(mergeItem(bi, li, ri, preferLocal));
+    else if (li) { if (!(hasBase && bi)) out.push(cloneJson(li)); }  // deleted remotely if it was in base
+    else if (ri) { if (!(hasBase && bi)) out.push(cloneJson(ri)); }  // deleted locally if it was in base
+  });
+  return out;
+}
+
+function mergeSubtask(b, l, r, p) { return mergeFields(b, l, r, p); }
+function mergeTask(b, l, r, p) {
+  const out = mergeFields(b, l, r, p, ['subtasks']);
+  out.subtasks = mergeCollection(b && b.subtasks, l.subtasks, r.subtasks, mergeSubtask, p);
+  return out;
+}
+function mergeProject(b, l, r, p) {
+  const out = mergeFields(b, l, r, p, ['tasks']);
+  out.tasks = mergeCollection(b && b.tasks, l.tasks, r.tasks, mergeTask, p);
+  return out;
+}
+
+function mergeStates(base, local, remote, opts = {}) {
+  const p = opts.preferLocal !== false;
+  const projects = mergeCollection(base && base.projects, local.projects, remote.projects, mergeProject, p);
+  const projectIds = new Set(projects.map((project) => project.id));
+  // Sessions are append-only records: union by id. Drop those of projects deleted anywhere (mirrors project deletion).
+  const sessions = mergeCollection(base && base.sessions, local.sessions, remote.sessions, (b, l, r, pp) => mergeFields(b, l, r, pp), p)
+    .filter((session) => !session.projectId || projectIds.has(session.projectId));
+
+  const ls = local.settings || {}, rs = remote.settings || {}, bs = base ? base.settings : null;
+  const settings = mergeFields(bs, ls, rs, p, ['sphereGoals']);
+  settings.sphereGoals = mergeFields(bs && bs.sphereGoals, ls.sphereGoals, rs.sphereGoals, p);
+  LOCAL_ONLY_SETTINGS.forEach((key) => { if (ls[key] !== undefined) settings[key] = ls[key]; });
+
+  const timer = cloneJson(opts.timerFrom === 'remote' ? remote.timer : local.timer) || cloneJson(local.timer || remote.timer);
+  return { projects, sessions, settings, timer };
+}
+
+// Put a merged state into memory (keeping this device's own timer) and refresh the UI.
+function adoptMergedState(merged) {
+  replaceState(buildSanitizedState({ ...merged, timer: cloneJson(state.timer) }));
+  applyTheme();
+  const active = document.activeElement;
+  const typingInList = active && active.matches && active.matches('input, textarea, select') && els.taskList && els.taskList.contains(active);
+  if (typingInList) window.setTimeout(renderAll, 2000); // don't steal focus while someone is typing a sub-task
+  else renderAll();
+}
+
+async function persistSyncBase(core) {
+  syncBase = cloneJson(core);
+  if (!currentUser || currentUser.isAnonymous) return;
+  try { await saveState(syncBase, SYNC_BASE_PREFIX + currentUser.uid); }
+  catch (error) { console.warn('Could not store sync base locally:', error); }
+}
+
+function pushRemoteState() {
+  syncChain = syncChain.then(doPushRemoteState).catch((error) => console.error('Cloud push failed:', error));
+  return syncChain;
+}
+
+async function doPushRemoteState() {
+  pushPending = false;
   // Guests never write to Firestore.
-  if (
-    !currentUser ||
-    currentUser.isAnonymous
-  ) {
-    return;
-  }
-
+  if (!currentUser || currentUser.isAnonymous) return;
   if (!stateReady) return; // cloud data not loaded yet: never overwrite it
+  if (suppressNextPush) { suppressNextPush = false; return; }
 
-  if (suppressNextPush) {
-    suppressNextPush = false;
-    return;
-  }
+  const generation = authGeneration;
+  const epochAtStart = syncEpoch;
+  const ref = firestore.collection('userStates').doc(currentUser.uid);
 
   try {
     await backupRemoteOncePerDay(currentUser.uid);
-    await firestore
-      .collection('userStates')
-      .doc(currentUser.uid)
-      .set({
-        projects: state.projects,
-        sessions: state.sessions,
-        settings: state.settings,
-        timer: state.timer,
-        updatedAt:
-          new Date().toISOString()
-      });
+    if (generation !== authGeneration) return;
 
-    if (els.syncStatus) {
-      els.syncStatus.textContent =
-        t('status_synced');
+    const snapshot = coreOf(state);
+    let merged = snapshot;
+    await firestore.runTransaction(async (tx) => {
+      const snap = await tx.get(ref);
+      merged = snap.exists
+        ? mergeStates(syncBase, snapshot, coreOf(snap.data()), { preferLocal: true, timerFrom: 'local' })
+        : snapshot;
+      tx.set(ref, { ...merged, updatedAt: new Date().toISOString() });
+    });
+    if (generation !== authGeneration) return;
+
+    // Bring what other devices added into this device, without losing edits made while we were saving.
+    const nowLocal = coreOf(state);
+    const next = mergeStates(snapshot, nowLocal, merged, { preferLocal: true, timerFrom: 'local' });
+    if (epochAtStart === syncEpoch) syncBase = cloneJson(merged);
+    if (!sameValue(next, nowLocal)) {
+      adoptMergedState(next);
+      await saveState(getPersistableState(), activeStateKey);
     }
+    await persistSyncBase(epochAtStart === syncEpoch ? merged : syncBase);
+    if (!sameValue(next, merged)) schedulePush(); // local edits made during the save still need to go out
 
+    if (els.syncStatus) els.syncStatus.textContent = t('status_synced');
   } catch (error) {
-    console.error(
-      'Cloud push failed:',
-      error
-    );
-
-    if (els.syncStatus) {
-      els.syncStatus.textContent =
-        t('status_syncFailed');
-    }
+    console.error('Cloud push failed:', error);
+    if (els.syncStatus) els.syncStatus.textContent = t('status_syncFailed');
   }
 }
 
 // Debounce cloud writes so rapid local changes (e.g. the timer ticking) don't
 // trigger a Firestore write every second.
 function schedulePush() {
-  if (
-    !currentUser ||
-    !stateReady ||
-    currentUser.isAnonymous
-  ) {
-    return;
+  if (!currentUser || !stateReady || currentUser.isAnonymous) return;
+  pushPending = true;
+  window.clearTimeout(pushTimeoutId);
+  pushTimeoutId = window.setTimeout(pushRemoteState, 1500);
+}
+
+// Send pending changes right now (tab hidden / page closing) instead of waiting for the debounce.
+function flushPendingPush() {
+  if (!pushPending) return;
+  window.clearTimeout(pushTimeoutId);
+  pushRemoteState();
+}
+
+// A newer cloud copy arrived (live listener, tab refocus, back online): merge it into this device.
+function applyIncomingRemote(remoteData) {
+  if (!currentUser || currentUser.isAnonymous || !stateReady) return;
+  const remote = coreOf(remoteData);
+  const local = coreOf(state);
+  const merged = mergeStates(syncBase, local, remote, { preferLocal: true, timerFrom: 'local' });
+  syncEpoch += 1;
+  syncBase = cloneJson(remote); // the cloud now holds `remote`; local-only changes are pushed below
+  if (!sameValue(merged, local)) {
+    adoptMergedState(merged);
+    saveState(getPersistableState(), activeStateKey).catch((error) => console.warn('Local save failed:', error));
   }
+  persistSyncBase(remote);
+  if (!sameValue(merged, remote)) schedulePush();
+}
 
-  window.clearTimeout(
-    pushTimeoutId
+async function pullRemoteNow() {
+  if (!currentUser || currentUser.isAnonymous || !stateReady) return;
+  if (Date.now() - lastPullAt < 3000) return;
+  lastPullAt = Date.now();
+  const generation = authGeneration;
+  try {
+    const snap = await firestore.collection('userStates').doc(currentUser.uid).get({ source: 'server' });
+    if (generation !== authGeneration || !snap.exists) return;
+    applyIncomingRemote(snap.data());
+  } catch (error) {
+    console.warn('Could not refresh from cloud (offline?):', error);
+  }
+}
+
+function stopRemoteListener() {
+  if (remoteUnsubscribe) { try { remoteUnsubscribe(); } catch (e) { /* ignore */ } }
+  remoteUnsubscribe = null;
+}
+
+function startRemoteListener(uid, generation) {
+  stopRemoteListener();
+  remoteUnsubscribe = firestore.collection('userStates').doc(uid).onSnapshot(
+    (snap) => {
+      if (generation !== authGeneration || !snap.exists) return;
+      if (snap.metadata.hasPendingWrites || snap.metadata.fromCache) return;
+      applyIncomingRemote(snap.data());
+    },
+    (error) => console.warn('Live sync listener error:', error)
   );
-
-  pushTimeoutId =
-    window.setTimeout(
-      pushRemoteState,
-      1500
-    );
 }
 function initTabs() {
   const tabs = document.querySelectorAll('.tab-btn');
