@@ -219,7 +219,123 @@ const I18N = {
     weekly_eyebrow: 'Weekly view',
     weekly_heading: 'Last 7 days',
     weekly_helper: 'This graph updates from your saved session history.',
-    nav_dashboard: 'Dashboard'
+    nav_dashboard: 'Dashboard',
+    nav_analytics: 'Analytics',
+    an_scopeLabel: 'Show',
+    an_scopeAll: 'All spheres',
+    an_noData: 'Complete a few focus sessions and your analytics will appear here.',
+    an_notEnough: 'Not enough data yet.',
+    an_needDays: 'Needs at least {n} complete day of history.',
+    an_needDays_plural: 'Needs at least {n} complete days of history.',
+    an_needWeeks: 'Needs at least {n} complete week of history.',
+    an_needWeeks_plural: 'Needs at least {n} complete weeks of history.',
+    an_pctValue: '{n}%',
+    an_weeksCount: '{n} week',
+    an_weeksCount_plural: '{n} weeks',
+    an_pLess: 'p < 0.001',
+    an_pEquals: 'p = {p}',
+    an_min: 'min',
+    an_basedOnDays: 'Based on {n} complete day (today not included).',
+    an_basedOnDays_plural: 'Based on {n} complete days (today not included).',
+    an_weeksNote: 'Weeks run Monday to Sunday and only complete weeks are counted.',
+    an_daily_eyebrow: 'Overview',
+    an_daily_heading: 'Minutes per day',
+    an_mean: 'Mean',
+    an_median: 'Median',
+    an_sd: 'Standard deviation',
+    an_daily_help: 'Days without studying count as 0. A high standard deviation means your days vary a lot.',
+    an_weekday_eyebrow: 'Weekly rhythm',
+    an_weekday_heading: 'Best and worst day',
+    an_bestDay: 'Best day',
+    an_worstDay: 'Worst day',
+    an_best: 'Best',
+    an_worst: 'Worst',
+    an_avgMin: '{n} min on average',
+    an_weekday_even: 'Every day of the week looks the same so far.',
+    an_we_eyebrow: 'Weekdays vs weekends',
+    an_we_heading: 'Do you study differently on weekends?',
+    an_weekdays: 'Weekdays (Mon–Fri)',
+    an_weekends: 'Weekends (Sat–Sun)',
+    an_perDay: 'min per day',
+    an_daysCounted: '{n} days',
+    an_we_weekendMore: 'You study significantly more on weekends, about {n} min more per day.',
+    an_we_weekdayMore: 'You study significantly more on weekdays, about {n} min more per day.',
+    an_we_same: 'No significant difference. The gap could be due to chance.',
+    an_we_flat: 'Your weekday and weekend totals show no variation to test.',
+    an_we_test: 'Welch t-test: t = {t}, df = {df}, {p}',
+    an_we_need: 'Needs at least 2 weekdays and 2 weekend days of history.',
+    an_goal_eyebrow: 'Weekly goal',
+    an_goal_heading: 'Goal attainment',
+    an_goal_detail: 'You reached your {goal}-minute goal in {hit} of {weeks} weeks.',
+    an_goal_help: 'Your current goal is applied to every past week.',
+    an_trend_eyebrow: 'Trend',
+    an_trend_heading: 'Are you studying more or less over time?',
+    an_slope: 'Slope',
+    an_slopeUnit: 'min / week',
+    an_r2: 'R²',
+    an_pValue: 'p-value',
+    an_trend_up: 'Your weekly study time is trending up, by about {n} min each week.',
+    an_trend_down: 'Your weekly study time is trending down, by about {n} min each week.',
+    an_trend_flat: 'No clear trend. Week-to-week changes are within normal variation.',
+    an_trend_help: 'R² is the share of week-to-week changes the straight line explains, from 0% to 100%.',
+    an_legend_hit: 'Goal reached',
+    an_legend_miss: 'Below goal',
+    an_legend_goal: 'Goal',
+    an_legend_trend: 'Trend line',
+    an_legend_fc: 'Forecast',
+    an_chartLabel: 'Weekly study minutes for the last {n} weeks with trend line and forecast',
+    an_next: 'Next',
+    an_fc_eyebrow: 'Forecast',
+    an_fc_heading: 'Next week',
+    an_fc_ma: 'Moving average (last {n} weeks)',
+    an_fc_ses: 'Exponential smoothing (α = {a})',
+    an_fc_vsGoal: 'The average of the two is {pct}% of your {goal}-minute goal.',
+    an_fc_help: 'Both methods average past weeks and give more weight to recent ones. Use them as a rough guide, not a promise.',
+    an_fc_needMore: 'Exponential smoothing needs at least 3 complete weeks.',
+    an_streak_eyebrow: 'Consistency',
+    an_streak_heading: 'Streak analysis',
+    an_streak_avg: 'Average streak',
+    an_streak_count: 'Streaks',
+    an_streak_longest: 'Longest',
+    an_days: '{n} days',
+    an_streak_ongoing: 'Your current streak ({n} days) is still running, so it is not counted as ended.',
+    an_streak_tableTitle: 'After studying N days in a row, how often do you study again the next day?',
+    an_col_after: 'After day',
+    an_col_chance: 'Keeps going',
+    an_col_sample: 'Streaks seen',
+    an_streak_small: 'Fewer than 5 streaks reached these days, so treat those percentages with caution.',
+    an_streak_none: 'No streak yet. Study two days in a row to start one.',
+    an_plan_eyebrow: 'Plan vs reality',
+    an_plan_heading: 'Actual vs planned minutes per sphere',
+    an_plan_planned: 'Planned (weekly goal)',
+    an_plan_actual: 'Actual (weekly average)',
+    an_plan_thisWeek: 'This week so far: {n} min',
+    an_plan_ratio: '{pct}% of plan',
+    an_plan_noWeeks: 'Needs a complete week to average.',
+    an_plan_help: 'Planned minutes are the weekly goal you set for each sphere.',
+    an_late_eyebrow: 'Deadlines',
+    an_late_heading: 'Late tasks',
+    an_late_avg: 'Average days overdue',
+    an_late_count: 'Late tasks',
+    an_late_open: 'Still open: {n} (about {d} days overdue)',
+    an_late_done: 'Finished late: {n} (about {d} days late)',
+    an_late_none: 'No late tasks. Nice work.',
+    an_late_noDeadlines: 'No tasks with a deadline yet.',
+    an_late_legacy: '{n} completed task(s) were finished before completion dates were recorded, so they can’t be checked.',
+    an_tasks_eyebrow: 'Tasks',
+    an_proj_heading: 'Completion rate per project',
+    an_proj_done: '{done} of {total} done',
+    an_proj_none: 'No tasks yet.',
+    an_sub_heading: 'Do subtasks help you finish?',
+    an_sub_with: 'Tasks with subtasks',
+    an_sub_without: 'Tasks without subtasks',
+    an_sub_better: 'Tasks with subtasks get finished more often.',
+    an_sub_worse: 'Tasks without subtasks get finished more often.',
+    an_sub_equal: 'Both kinds of tasks are finished at the same rate.',
+    an_sub_sig: 'The gap is statistically significant ({p}).',
+    an_sub_ns: 'The gap is too small to rule out chance ({p}). Add more tasks to be sure.',
+    an_sub_need: 'Needs tasks both with and without subtasks.',
+    an_sub_done: '{done} of {n} done'
   },
   fr: {
     skipToContent: 'Passer au contenu',
@@ -429,7 +545,123 @@ const I18N = {
     weekly_eyebrow: 'Vue hebdomadaire',
     weekly_heading: '7 derniers jours',
     weekly_helper: 'Ce graphique se met à jour à partir de ton historique de sessions enregistrées.',
-    nav_dashboard: 'Tableau de bord'
+    nav_dashboard: 'Tableau de bord',
+    nav_analytics: 'Analytique',
+    an_scopeLabel: 'Afficher',
+    an_scopeAll: 'Toutes les sphères',
+    an_noData: 'Termine quelques sessions de concentration et tes statistiques apparaîtront ici.',
+    an_notEnough: 'Pas encore assez de données.',
+    an_needDays: 'Il faut au moins {n} jour complet d’historique.',
+    an_needDays_plural: 'Il faut au moins {n} jours complets d’historique.',
+    an_needWeeks: 'Il faut au moins {n} semaine complète d’historique.',
+    an_needWeeks_plural: 'Il faut au moins {n} semaines complètes d’historique.',
+    an_pctValue: '{n} %',
+    an_weeksCount: '{n} semaine',
+    an_weeksCount_plural: '{n} semaines',
+    an_pLess: 'p < 0,001',
+    an_pEquals: 'p = {p}',
+    an_min: 'min',
+    an_basedOnDays: 'Basé sur {n} jour complet (aujourd’hui exclu).',
+    an_basedOnDays_plural: 'Basé sur {n} jours complets (aujourd’hui exclu).',
+    an_weeksNote: 'Les semaines vont du lundi au dimanche et seules les semaines complètes sont comptées.',
+    an_daily_eyebrow: 'Vue d’ensemble',
+    an_daily_heading: 'Minutes par jour',
+    an_mean: 'Moyenne',
+    an_median: 'Médiane',
+    an_sd: 'Écart-type',
+    an_daily_help: 'Les jours sans étude comptent pour 0. Un écart-type élevé signifie que tes journées varient beaucoup.',
+    an_weekday_eyebrow: 'Rythme de la semaine',
+    an_weekday_heading: 'Meilleur et pire jour',
+    an_bestDay: 'Meilleur jour',
+    an_worstDay: 'Pire jour',
+    an_best: 'Meilleur',
+    an_worst: 'Pire',
+    an_avgMin: '{n} min en moyenne',
+    an_weekday_even: 'Tous les jours de la semaine se ressemblent pour l’instant.',
+    an_we_eyebrow: 'Semaine vs fin de semaine',
+    an_we_heading: 'Étudies-tu différemment la fin de semaine ?',
+    an_weekdays: 'En semaine (lun–ven)',
+    an_weekends: 'Fin de semaine (sam–dim)',
+    an_perDay: 'min par jour',
+    an_daysCounted: '{n} jours',
+    an_we_weekendMore: 'Tu étudies significativement plus la fin de semaine, environ {n} min de plus par jour.',
+    an_we_weekdayMore: 'Tu étudies significativement plus en semaine, environ {n} min de plus par jour.',
+    an_we_same: 'Aucune différence significative. L’écart pourrait être dû au hasard.',
+    an_we_flat: 'Tes totaux de semaine et de fin de semaine ne varient pas, il n’y a rien à tester.',
+    an_we_test: 'Test t de Welch : t = {t}, ddl = {df}, {p}',
+    an_we_need: 'Il faut au moins 2 jours de semaine et 2 jours de fin de semaine d’historique.',
+    an_goal_eyebrow: 'Objectif hebdomadaire',
+    an_goal_heading: 'Atteinte de l’objectif',
+    an_goal_detail: 'Tu as atteint ton objectif de {goal} minutes pendant {hit} semaines sur {weeks}.',
+    an_goal_help: 'Ton objectif actuel est appliqué à toutes les semaines passées.',
+    an_trend_eyebrow: 'Tendance',
+    an_trend_heading: 'Étudies-tu de plus en plus ou de moins en moins ?',
+    an_slope: 'Pente',
+    an_slopeUnit: 'min / semaine',
+    an_r2: 'R²',
+    an_pValue: 'Valeur p',
+    an_trend_up: 'Ton temps d’étude hebdomadaire est à la hausse, d’environ {n} min par semaine.',
+    an_trend_down: 'Ton temps d’étude hebdomadaire est à la baisse, d’environ {n} min par semaine.',
+    an_trend_flat: 'Aucune tendance claire. Les variations d’une semaine à l’autre restent normales.',
+    an_trend_help: 'Le R² est la part des variations d’une semaine à l’autre que la droite explique, de 0 % à 100 %.',
+    an_legend_hit: 'Objectif atteint',
+    an_legend_miss: 'Sous l’objectif',
+    an_legend_goal: 'Objectif',
+    an_legend_trend: 'Droite de tendance',
+    an_legend_fc: 'Prévision',
+    an_chartLabel: 'Minutes d’étude par semaine sur les {n} dernières semaines, avec droite de tendance et prévision',
+    an_next: 'Proch.',
+    an_fc_eyebrow: 'Prévision',
+    an_fc_heading: 'Semaine prochaine',
+    an_fc_ma: 'Moyenne mobile ({n} dernières semaines)',
+    an_fc_ses: 'Lissage exponentiel (α = {a})',
+    an_fc_vsGoal: 'La moyenne des deux représente {pct} % de ton objectif de {goal} minutes.',
+    an_fc_help: 'Les deux méthodes font la moyenne des semaines passées en donnant plus de poids aux récentes. C’est un repère approximatif, pas une promesse.',
+    an_fc_needMore: 'Le lissage exponentiel demande au moins 3 semaines complètes.',
+    an_streak_eyebrow: 'Constance',
+    an_streak_heading: 'Analyse des séries',
+    an_streak_avg: 'Série moyenne',
+    an_streak_count: 'Séries',
+    an_streak_longest: 'Plus longue',
+    an_days: '{n} jours',
+    an_streak_ongoing: 'Ta série actuelle ({n} jours) est toujours en cours, donc elle n’est pas comptée comme terminée.',
+    an_streak_tableTitle: 'Après N jours d’étude de suite, à quelle fréquence étudies-tu encore le lendemain ?',
+    an_col_after: 'Après le jour',
+    an_col_chance: 'Elle continue',
+    an_col_sample: 'Séries vues',
+    an_streak_small: 'Moins de 5 séries ont atteint ces jours, donc ces pourcentages sont à prendre avec prudence.',
+    an_streak_none: 'Aucune série pour l’instant. Étudie deux jours de suite pour en commencer une.',
+    an_plan_eyebrow: 'Plan vs réalité',
+    an_plan_heading: 'Minutes réelles vs planifiées par sphère',
+    an_plan_planned: 'Planifié (objectif hebdomadaire)',
+    an_plan_actual: 'Réel (moyenne hebdomadaire)',
+    an_plan_thisWeek: 'Cette semaine jusqu’ici : {n} min',
+    an_plan_ratio: '{pct} % du plan',
+    an_plan_noWeeks: 'Il faut une semaine complète pour calculer une moyenne.',
+    an_plan_help: 'Les minutes planifiées sont l’objectif hebdomadaire que tu as fixé pour chaque sphère.',
+    an_late_eyebrow: 'Échéances',
+    an_late_heading: 'Tâches en retard',
+    an_late_avg: 'Jours de retard en moyenne',
+    an_late_count: 'Tâches en retard',
+    an_late_open: 'Encore ouvertes : {n} (environ {d} jours de retard)',
+    an_late_done: 'Terminées en retard : {n} (environ {d} jours de retard)',
+    an_late_none: 'Aucune tâche en retard. Beau travail.',
+    an_late_noDeadlines: 'Aucune tâche avec échéance pour l’instant.',
+    an_late_legacy: '{n} tâche(s) terminée(s) l’ont été avant l’enregistrement des dates de complétion, donc elles ne peuvent pas être vérifiées.',
+    an_tasks_eyebrow: 'Tâches',
+    an_proj_heading: 'Taux de complétion par projet',
+    an_proj_done: '{done} sur {total} terminées',
+    an_proj_none: 'Aucune tâche pour l’instant.',
+    an_sub_heading: 'Les sous-tâches t’aident-elles à finir ?',
+    an_sub_with: 'Tâches avec sous-tâches',
+    an_sub_without: 'Tâches sans sous-tâches',
+    an_sub_better: 'Les tâches avec sous-tâches sont terminées plus souvent.',
+    an_sub_worse: 'Les tâches sans sous-tâches sont terminées plus souvent.',
+    an_sub_equal: 'Les deux types de tâches sont terminés au même rythme.',
+    an_sub_sig: 'L’écart est statistiquement significatif ({p}).',
+    an_sub_ns: 'L’écart est trop petit pour exclure le hasard ({p}). Ajoute plus de tâches pour en être sûr.',
+    an_sub_need: 'Il faut des tâches avec et sans sous-tâches.',
+    an_sub_done: '{done} sur {n} terminées'
   }
 };
 
@@ -439,6 +671,10 @@ const I18N = {
 // wording matches that sphere. Keys not listed here simply fall back to the
 // base I18N dictionary above (see t()).
 const SPHERE_OVERRIDES = {
+  analytics: {
+    en: { dashboard_eyebrow: 'Analytics', dashboard_heading: 'Your study numbers', dashboard_subtitle: 'Spot patterns in how you study and see where your time goes.' },
+    fr: { dashboard_eyebrow: 'Analytique', dashboard_heading: 'Tes chiffres d’étude', dashboard_subtitle: 'Repère les tendances dans ta façon d’étudier et vois où va ton temps.' }
+  },
   ecole: {
     en: {
       dashboard_eyebrow: 'School', dashboard_heading: 'Your academic command center', dashboard_subtitle: 'Track your school projects, homework, exams and study time in one place.',
@@ -688,7 +924,9 @@ const DEFAULT_SPHERE_GOALS = { ecole: 300, parascolaire: 150, personnel: 120 };
 // (projects, stats, streaks, goal, tasks, deadlines, history, weekly chart)
 // re-render filtered to that sphere's projects/sessions. currentRoute is the
 // single source of truth read by t() and every render*() function below.
-const ROUTES = ['dashboard', ...PROJECT_CATEGORIES];
+const ROUTES = ['dashboard', ...PROJECT_CATEGORIES, 'analytics'];
+// 'dashboard' and 'analytics' both look at every sphere; the three spheres filter.
+function isAllSpheres(route) { return route === 'dashboard' || route === 'analytics'; }
 
 function routeFromHash() {
   const hash = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
@@ -698,12 +936,12 @@ function routeFromHash() {
 let currentRoute = routeFromHash();
 
 function sphereProjects(sphere) {
-  if (sphere === 'dashboard') return state.projects;
+  if (isAllSpheres(sphere)) return state.projects;
   return state.projects.filter((project) => (project.category || 'ecole') === sphere);
 }
 function sphereProjectIdSet(sphere) { return new Set(sphereProjects(sphere).map((project) => project.id)); }
 function sphereSessions(sphere) {
-  if (sphere === 'dashboard') return state.sessions;
+  if (isAllSpheres(sphere)) return state.sessions;
   const ids = sphereProjectIdSet(sphere);
   return state.sessions.filter((session) => ids.has(session.projectId));
 }
@@ -711,13 +949,13 @@ function currentSphereProjects() { return sphereProjects(currentRoute); }
 function currentSphereSessions() { return sphereSessions(currentRoute); }
 
 function getGoalTarget(sphere) {
-  if (sphere === 'dashboard') return clampNumber(Number(state.settings.weeklyGoalMinutes), 30, 5000, 300);
+  if (isAllSpheres(sphere)) return clampNumber(Number(state.settings.weeklyGoalMinutes), 30, 5000, 300);
   const fallback = DEFAULT_SPHERE_GOALS[sphere] || 300;
   return clampNumber(Number(state.settings.sphereGoals && state.settings.sphereGoals[sphere]), 30, 5000, fallback);
 }
 function setGoalTarget(sphere, minutes) {
   const clamped = clampNumber(Number(minutes), 30, 5000, getGoalTarget(sphere));
-  if (sphere === 'dashboard') { state.settings.weeklyGoalMinutes = clamped; return; }
+  if (isAllSpheres(sphere)) { state.settings.weeklyGoalMinutes = clamped; return; }
   state.settings.sphereGoals = state.settings.sphereGoals || { ...DEFAULT_SPHERE_GOALS };
   state.settings.sphereGoals[sphere] = clamped;
 }
@@ -725,7 +963,7 @@ function setGoalTarget(sphere, minutes) {
 function renderSphereNav() {
   if (!els.sphereNav) return;
   els.sphereNav.innerHTML = ROUTES.map((route) => {
-    const label = route === 'dashboard' ? t('nav_dashboard') : t(`category_${route}`);
+    const label = route === 'dashboard' ? t('nav_dashboard') : route === 'analytics' ? t('nav_analytics') : t(`category_${route}`);
     return `<button type="button" class="sphere-pill ${route === currentRoute ? 'active' : ''}" data-route="${route}" aria-current="${route === currentRoute ? 'page' : 'false'}">${label}</button>`;
   }).join('');
   els.sphereNav.querySelectorAll('[data-route]').forEach((button) => button.addEventListener('click', () => navigateTo(button.dataset.route)));
@@ -734,7 +972,7 @@ function renderSphereNav() {
 function applyRoute(route) {
   currentRoute = ROUTES.includes(route) ? route : 'dashboard';
   document.body.dataset.sphere = currentRoute;
-  if (els.projectCategory && currentRoute !== 'dashboard') els.projectCategory.value = currentRoute;
+  if (els.projectCategory && !isAllSpheres(currentRoute)) els.projectCategory.value = currentRoute;
   if (els.sidebar) els.sidebar.classList.remove('open');
   renderSphereNav();
   applyStaticTranslations();
@@ -788,7 +1026,7 @@ let audioContext = null;
 const expandedTaskIds = new Set();
 
 const els = {
-  sphereNav: document.getElementById('sphereNav'),
+  sphereNav: document.getElementById('sphereNav'), analyticsBody: document.getElementById('analyticsBody'), analyticsScope: document.getElementById('analyticsScope'),
   sidebar: document.getElementById('sidebar'), sidebarToggle: document.getElementById('sidebarToggle'), themeToggle: document.getElementById('themeToggle'), themeIcon: document.getElementById('themeIcon'),
   projectList: document.getElementById('projectList'), projectForm: document.getElementById('projectForm'), projectName: document.getElementById('projectName'), projectColor: document.getElementById('projectColor'), projectColorSelect: document.getElementById('projectColorSelect'), projectColorTrigger: document.getElementById('projectColorTrigger'), projectColorTriggerDot: document.getElementById('projectColorTriggerDot'), projectColorTriggerLabel: document.getElementById('projectColorTriggerLabel'), projectColorMenu: document.getElementById('projectColorMenu'), projectCategory: document.getElementById('projectCategory'),
   exportBtn: document.getElementById('exportBtn'), importInput: document.getElementById('importInput'), resetDataBtn: document.getElementById('resetDataBtn'),
@@ -2128,7 +2366,7 @@ function sanitizeTask(task) {
   if (!task || typeof task !== 'object') return null;
   const title = typeof task.title === 'string' ? task.title.trim() : '';
   if (!title) return null;
-  return { id: typeof task.id === 'string' ? task.id : crypto.randomUUID(), title, completed: Boolean(task.completed), createdAt: typeof task.createdAt === 'string' ? task.createdAt : new Date().toISOString(), dueDate: typeof task.dueDate === 'string' && task.dueDate ? task.dueDate : null, priority: ['low', 'medium', 'high'].includes(task.priority) ? task.priority : 'medium', subtasks: Array.isArray(task.subtasks) ? task.subtasks.map(sanitizeSubtask).filter(Boolean) : [] };
+  return { id: typeof task.id === 'string' ? task.id : crypto.randomUUID(), title, completed: Boolean(task.completed), ...(task.completed && typeof task.completedAt === 'string' && task.completedAt ? { completedAt: task.completedAt } : {}), createdAt: typeof task.createdAt === 'string' ? task.createdAt : new Date().toISOString(), dueDate: typeof task.dueDate === 'string' && task.dueDate ? task.dueDate : null, priority: ['low', 'medium', 'high'].includes(task.priority) ? task.priority : 'medium', subtasks: Array.isArray(task.subtasks) ? task.subtasks.map(sanitizeSubtask).filter(Boolean) : [] };
 }
 
 function sanitizeSession(session) {
@@ -2143,7 +2381,7 @@ function setTimerSettings(focusMinutes, breakMinutes) {
 }
 
 function renderAll() {
-  renderProjects(); renderTimer(); renderStats(); renderHeatmapAndStreaks(); renderGoal(); renderTasks(); renderDeadlines(); renderSessions(); renderWeeklyChart();
+  renderProjects(); renderTimer(); renderStats(); renderHeatmapAndStreaks(); renderGoal(); renderTasks(); renderDeadlines(); renderSessions(); renderWeeklyChart(); renderAnalytics();
   if (els.soundToggle) els.soundToggle.checked = state.settings.soundEnabled !== false;
 }
 
@@ -2156,7 +2394,7 @@ function renderProjects() {
     return `<div class="project-item ${project.id === state.timer.activeProjectId ? 'active' : ''}"><button class="project-select" data-project-select="${project.id}" type="button" style="all:unset; cursor:pointer; flex:1; min-width:0;"><span class="project-meta"><span class="project-dot" style="background:${project.color};"></span><span class="project-text"><span class="project-name">${escapeHtml(project.name)}</span><span class="project-minutes">${t('projects_minutesLogged', { n: total, open: openTasks, total: taskCount })}</span></span></span></button><span class="project-actions"><select class="category-select" data-project-category="${project.id}" aria-label="${t('addProject_categoryLabel')}" title="${t('addProject_categoryLabel')}">${categoryOptions(project.category || 'ecole')}</select><button class="mini-btn" data-project-edit="${project.id}" type="button">${t('projects_edit')}</button><button class="mini-btn" data-project-delete="${project.id}" type="button">${t('projects_delete')}</button></span></div>`;
   };
 
-  if (currentRoute === 'dashboard') {
+  if (isAllSpheres(currentRoute)) {
     // Unchanged original dashboard behaviour: every project, grouped by sphere.
     if (!state.projects.length) {
       els.projectList.innerHTML = `<div class="empty-state">${t('projects_empty')}</div>`;
@@ -2285,7 +2523,7 @@ function renderTasks() {
     const expanded = expandedTaskIds.has(task.id);
     return `<article class="task-card ${task.completed ? 'completed' : ''}"><button class="task-check ${task.completed ? 'is-complete' : ''}" data-task-toggle="${task.id}" type="button" aria-label="${task.completed ? t('tasks_markIncomplete') : t('tasks_markComplete')}"></button><div class="task-main"><div class="task-topline"><span class="task-title">${escapeHtml(task.title)}</span><span class="priority-chip ${task.priority}">${translatePriority(task.priority)}</span>${subtaskChip}</div><div class="task-meta">${formatTaskMeta(task)}</div><div class="subtask-section ${expanded ? 'open' : ''}"><div class="subtask-list" data-task-id="${task.id}">${renderSubtaskList(task)}</div><div class="subtask-add-row"><input type="text" class="subtask-add-input" data-subtask-input="${task.id}" maxlength="80" placeholder="${t('subtasks_addPlaceholder')}" /><button class="mini-btn" data-subtask-add="${task.id}" type="button">${t('subtasks_add')}</button></div></div></div><div class="task-actions"><button class="mini-btn subtask-toggle-btn" data-task-expand="${task.id}" type="button" aria-expanded="${expanded}">${t('subtasks_toggle')} ${expanded ? '▴' : '▾'}</button><button class="mini-btn" data-task-edit="${task.id}" type="button">${t('projects_edit')}</button><button class="mini-btn warn" data-task-delete="${task.id}" type="button">${t('projects_delete')}</button></div></article>`;
   }).join('');
-  els.taskList.querySelectorAll('[data-task-toggle]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskToggle); if (!task) return; task.completed = !task.completed; renderAll(); await persistState(); }));
+  els.taskList.querySelectorAll('[data-task-toggle]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskToggle); if (!task) return; task.completed = !task.completed; if (task.completed) task.completedAt = new Date().toISOString(); else delete task.completedAt; renderAll(); await persistState(); }));
   els.taskList.querySelectorAll('[data-task-delete]').forEach((button) => button.addEventListener('click', async () => { activeProject.tasks = activeProject.tasks.filter((task) => task.id !== button.dataset.taskDelete); renderAll(); await persistState(); }));
   els.taskList.querySelectorAll('[data-task-edit]').forEach((button) => button.addEventListener('click', async () => { const task = activeProject.tasks.find((item) => item.id === button.dataset.taskEdit); if (!task) return; const nextTitle = prompt(t('tasks_renamePrompt'), task.title)?.trim(); if (!nextTitle) return; task.title = nextTitle; const nextDueDate = prompt(t('tasks_editDeadlinePrompt'), task.dueDate || '')?.trim(); task.dueDate = nextDueDate || null; const nextPriority = prompt(t('tasks_editPriorityPrompt'), task.priority)?.trim().toLowerCase(); if (['low', 'medium', 'high'].includes(nextPriority)) task.priority = nextPriority; renderAll(); await persistState(); }));
   els.taskList.querySelectorAll('[data-task-expand]').forEach((button) => button.addEventListener('click', () => {
@@ -2396,6 +2634,230 @@ function renderWeeklyChart() {
   const totals = days.map((date) => ({ date, total: sessions.filter((session) => sameDay(new Date(session.completedAt), date)).reduce((sum, session) => sum + session.minutes, 0) }));
   const max = Math.max(...totals.map((item) => item.total), 1);
   els.weeklyChart.innerHTML = totals.map(({ date, total }) => `<div class="day-column"><div class="day-minutes">${total}m</div><div class="day-bar-wrap"><div class="day-bar" style="height:${Math.max(8, (total / max) * 180)}px;"></div></div><div class="day-label">${date.toLocaleDateString(currentLocale(), { weekday: 'short' })}</div></div>`).join('');
+}
+
+// --- Analytics page ----------------------------------------------------
+// All maths lives in assets/analytics.js (window.CTAnalytics); this section only
+// picks the data for the chosen scope and turns the results into HTML.
+let analyticsScope = 'all';
+
+function anFmt(value, digits = 0) {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '–';
+  return Number(value).toLocaleString(currentLocale(), { minimumFractionDigits: 0, maximumFractionDigits: digits });
+}
+function anPct(ratio) { return ratio === null || ratio === undefined ? '–' : t('an_pctValue', { n: anFmt(ratio * 100, 0) }); }
+function anP(p) { return p === null || p === undefined ? '' : (p < 0.001 ? t('an_pLess') : t('an_pEquals', { p: anFmt(p, 3) })); }
+function anWeekdayName(index) { return capitalize(new Date(2024, 0, 1 + index).toLocaleDateString(currentLocale(), { weekday: 'long' })); }
+function anPanel(eyebrow, heading, body, cls = '') {
+  return `<article class="panel ${cls}"><div class="section-head compact"><div><p class="eyebrow">${eyebrow}</p><h2>${heading}</h2></div></div>${body}</article>`;
+}
+function anNote(text) { return `<p class="helper-text an-note">${text}</p>`; }
+function anEmpty(text) { return `<div class="empty-state">${text}</div>`; }
+function anCard(label, value, unit, accent, sub) {
+  return `<div class="stat-card ${accent ? 'accent-card' : ''}"><span>${label}</span><strong>${value}${unit ? `<small> ${unit}</small>` : ''}</strong>${sub ? `<span class="an-sub">${sub}</span>` : ''}</div>`;
+}
+
+function analyticsScopeData() {
+  const everything = analyticsScope === 'all';
+  const projects = everything ? state.projects : state.projects.filter((project) => (project.category || 'ecole') === analyticsScope);
+  const ids = new Set(projects.map((project) => project.id));
+  const sessions = everything ? state.sessions : state.sessions.filter((session) => ids.has(session.projectId));
+  return { projects, sessions, goal: getGoalTarget(everything ? 'dashboard' : analyticsScope) };
+}
+
+function renderAnalytics() {
+  if (!els.analyticsBody || currentRoute !== 'analytics') return;
+  els.analyticsScope.setAttribute('aria-label', t('an_scopeLabel'));
+  els.analyticsScope.innerHTML = `<span class="an-scope-label">${t('an_scopeLabel')}</span>` + ['all', ...PROJECT_CATEGORIES].map((scope) =>
+    `<button type="button" data-an-scope="${scope}" aria-pressed="${scope === analyticsScope}">${scope === 'all' ? t('an_scopeAll') : t(`category_${scope}`)}</button>`).join('');
+  els.analyticsScope.querySelectorAll('[data-an-scope]').forEach((button) => button.addEventListener('click', () => { analyticsScope = button.dataset.anScope; renderAnalytics(); }));
+
+  if (!window.CTAnalytics) { els.analyticsBody.innerHTML = anEmpty('analytics.js did not load. Make sure assets/analytics.js is next to app.js.'); return; }
+  const { projects, sessions, goal } = analyticsScopeData();
+  const r = window.CTAnalytics.compute({
+    sessions, projects, goal, allSessions: state.sessions,
+    sphereData: PROJECT_CATEGORIES.map((sphere) => ({ sphere, goal: getGoalTarget(sphere), sessions: sphereSessions(sphere) }))
+  });
+  if (!r.hasData && !r.tasks.totalTasks) { els.analyticsBody.innerHTML = `<div class="an-wide">${anEmpty(t('an_noData'))}</div>`; return; }
+
+  // Two balanced columns per block (so short panels never leave gaps), with the
+  // chart and the per-project list spanning the full width.
+  const column = (...panels) => `<div class="an-col">${panels.join('')}</div>`;
+  els.analyticsBody.innerHTML = [
+    column(anDailyPanel(r), anWeekendPanel(r)), column(anWeekdayPanel(r), anGoalPanel(r, goal)),
+    anTrendPanel(r, goal),
+    column(anForecastPanel(r, goal), anStreakPanel(r)), column(anPlanPanel(r), anLatePanel(r), anSubtaskPanel(r)),
+    anProjectPanel(r)
+  ].join('');
+}
+
+function anDailyPanel(r) {
+  const d = r.daily;
+  const head = [t('an_daily_eyebrow'), t('an_daily_heading')];
+  if (d.n < 2) return anPanel(...head, anEmpty(tPlural('an_needDays', 2)));
+  return anPanel(...head,
+    `<div class="an-stats">${anCard(t('an_mean'), anFmt(d.mean, 1), t('an_min'), true)}${anCard(t('an_median'), anFmt(d.median, 1), t('an_min'))}${anCard(t('an_sd'), anFmt(d.sd, 1), t('an_min'))}</div>`
+    + anNote(`${tPlural('an_basedOnDays', d.n)} ${t('an_daily_help')}`));
+}
+
+function anWeekdayPanel(r) {
+  const head = [t('an_weekday_eyebrow'), t('an_weekday_heading')];
+  if (r.daily.n < 7) return anPanel(...head, anEmpty(tPlural('an_needDays', 7)));
+  const w = r.weekdays;
+  const max = Math.max(...w.days.map((day) => day.mean || 0), 1);
+  const rows = w.days.map((day) => {
+    const isBest = w.best && w.best.index === day.index, isWorst = w.worst && w.worst.index === day.index;
+    const tag = isBest ? `<span class="an-tag">${t('an_best')}</span>` : isWorst ? `<span class="an-tag">${t('an_worst')}</span>` : '';
+    return `<div class="breakdown-row an-day ${isBest ? 'best' : ''} ${isWorst ? 'worst' : ''}"><div class="breakdown-header"><span class="breakdown-name">${anWeekdayName(day.index)}${tag}</span><span class="breakdown-minutes">${anFmt(day.mean, 0)} ${t('an_min')}</span></div><div class="breakdown-bar"><div class="breakdown-fill" style="width:${((day.mean || 0) / max) * 100}%"></div></div></div>`;
+  }).join('');
+  const summary = w.best
+    ? `<div class="an-stats">${anCard(t('an_bestDay'), anWeekdayName(w.best.index), '', true, t('an_avgMin', { n: anFmt(w.best.mean, 0) }))}${anCard(t('an_worstDay'), anWeekdayName(w.worst.index), '', false, t('an_avgMin', { n: anFmt(w.worst.mean, 0) }))}</div>`
+    : anNote(t('an_weekday_even'));
+  return anPanel(...head, summary + `<div class="breakdown-list">${rows}</div>`);
+}
+
+function anWeekendPanel(r) {
+  const head = [t('an_we_eyebrow'), t('an_we_heading')];
+  const test = r.weekend.test;
+  if (!test) return anPanel(...head, anEmpty(t('an_we_need')));
+  let verdict;
+  if (test.degenerate) verdict = t('an_we_flat');
+  else if (test.p < 0.05) verdict = t(test.diff > 0 ? 'an_we_weekdayMore' : 'an_we_weekendMore', { n: anFmt(Math.abs(test.diff), 0) });
+  else verdict = t('an_we_same');
+  const stats = test.degenerate ? '' : anNote(t('an_we_test', { t: anFmt(test.t, 2), df: anFmt(test.df, 1), p: anP(test.p) }));
+  return anPanel(...head,
+    `<div class="an-stats">${anCard(t('an_weekdays'), anFmt(test.mean1, 1), t('an_perDay'), false, t('an_daysCounted', { n: test.n1 }))}${anCard(t('an_weekends'), anFmt(test.mean2, 1), t('an_perDay'), false, t('an_daysCounted', { n: test.n2 }))}</div>`
+    + `<p class="an-verdict">${verdict}</p>` + stats);
+}
+
+function anGoalPanel(r, goal) {
+  const head = [t('an_goal_eyebrow'), t('an_goal_heading')];
+  const g = r.goal;
+  if (!g.weeks) return anPanel(...head, anEmpty(tPlural('an_needWeeks', 1)));
+  const pct = Math.round(g.rate * 100);
+  return anPanel(...head,
+    `<div class="goal-panel"><div class="goal-ring" style="--goal-progress:${pct}"><div class="goal-ring-core"><strong>${anPct(g.rate)}</strong><span>${g.hit} / ${g.weeks}</span></div></div><div class="goal-copy"><div class="goal-line"><strong>${t('an_goal_detail', { goal: anFmt(goal), hit: g.hit, weeks: g.weeks })}</strong></div></div></div>`
+    + anNote(`${t('an_goal_help')} ${t('an_weeksNote')}`));
+}
+
+function anTrendChart(r, goal) {
+  const weeks = r.trend.weeks, fit = r.trend.fit;
+  const MAXW = 26;
+  const offset = Math.max(0, weeks.length - MAXW);
+  const shown = weeks.slice(offset);
+  const fc = r.forecast ? (r.forecast.ses !== null ? (r.forecast.ma + r.forecast.ses) / 2 : r.forecast.ma) : null;
+  const W = 640, H = 230, L = 40, R = 12, T = 12, B = 30;
+  const slots = shown.length + (fc !== null ? 1 : 0);
+  const slot = (W - L - R) / slots, bw = Math.max(4, slot * 0.64);
+  const top = Math.max(goal, fc || 0, ...shown.map((w) => w.minutes), 1) * 1.1;
+  const y = (v) => T + (H - T - B) * (1 - v / top);
+  const x = (i) => L + slot * i + (slot - bw) / 2;
+  const step = top > 600 ? 300 : top > 240 ? 120 : top > 120 ? 60 : 30;
+  let svg = '';
+  for (let v = 0; v <= top; v += step) svg += `<line class="an-grid-line" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  shown.forEach((w, i) => {
+    const h = Math.max(1, y(0) - y(w.minutes));
+    svg += `<rect class="${w.minutes >= goal ? 'an-bar-hit' : 'an-bar-miss'}" x="${x(i)}" y="${y(w.minutes)}" width="${bw}" height="${h}" rx="2"><title>${formatDate(window.CTAnalytics.dayKey(w.monday))}: ${w.minutes} ${t('an_min')}</title></rect>`;
+  });
+  svg += `<line class="an-goal-line" x1="${L}" x2="${W - R}" y1="${y(goal)}" y2="${y(goal)}"/>`;
+  if (fit) {
+    const at = (i) => fit.intercept + fit.slope * (offset + i);
+    svg += `<line class="an-trend-line" x1="${x(0) + bw / 2}" y1="${y(Math.max(0, at(0)))}" x2="${x(shown.length - 1) + bw / 2}" y2="${y(Math.max(0, at(shown.length - 1)))}"/>`;
+  }
+  if (fc !== null) {
+    const i = shown.length;
+    svg += `<rect class="an-bar-forecast" x="${x(i)}" y="${y(fc)}" width="${bw}" height="${Math.max(1, y(0) - y(fc))}" rx="2"><title>${t('an_legend_fc')}: ${anFmt(fc)} ${t('an_min')}</title></rect><text x="${x(i) + bw / 2}" y="${H - 10}" text-anchor="middle">${t('an_next')}</text>`;
+  }
+  const label = (i) => `<text x="${x(i) + bw / 2}" y="${H - 10}" text-anchor="${i === 0 ? 'start' : i === shown.length - 1 ? 'end' : 'middle'}">${formatDate(window.CTAnalytics.dayKey(shown[i].monday))}</text>`;
+  if (shown.length) { svg += label(0); if (shown.length > 2) svg += label(Math.floor((shown.length - 1) / 2)); if (shown.length > 1 && fc === null) svg += label(shown.length - 1); }
+  const legend = `<div class="an-legend"><span>${t('an_legend_hit')}</span><span class="lg-miss">${t('an_legend_miss')}</span><span class="lg-goal">${t('an_legend_goal')}</span>${fit ? `<span class="lg-trend">${t('an_legend_trend')}</span>` : ''}${fc !== null ? `<span class="lg-fc">${t('an_legend_fc')}</span>` : ''}</div>`;
+  return `<svg class="an-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('an_chartLabel', { n: shown.length })}">${svg}</svg>${legend}`;
+}
+
+function anTrendPanel(r, goal) {
+  const head = [t('an_trend_eyebrow'), t('an_trend_heading')];
+  const fit = r.trend.fit;
+  if (!fit) return anPanel(...head, anEmpty(tPlural('an_needWeeks', 3)), 'an-wide');
+  const significant = fit.p < 0.05;
+  const verdict = !significant ? t('an_trend_flat') : t(fit.slope > 0 ? 'an_trend_up' : 'an_trend_down', { n: anFmt(Math.abs(fit.slope), 1) });
+  const signed = `${fit.slope > 0 ? '+' : fit.slope < 0 ? '−' : ''}${anFmt(Math.abs(fit.slope), 1)}`;
+  return anPanel(...head,
+    `<div class="an-stats">${anCard(t('an_slope'), signed, t('an_slopeUnit'), true)}${anCard(t('an_r2'), anPct(fit.r2), '')}${anCard(t('an_pValue'), fit.p < 0.001 ? `< ${anFmt(0.001, 3)}` : anFmt(fit.p, 3), '', false, tPlural('an_weeksCount', fit.n))}</div>`
+    + `<p class="an-verdict">${verdict}</p>` + anTrendChart(r, goal) + anNote(`${t('an_trend_help')} ${t('an_weeksNote')}`), 'an-wide');
+}
+
+function anForecastPanel(r, goal) {
+  const head = [t('an_fc_eyebrow'), t('an_fc_heading')];
+  const f = r.forecast;
+  if (!f) return anPanel(...head, anEmpty(tPlural('an_needWeeks', 2)));
+  const cards = anCard(t('an_fc_ma', { n: f.window }), anFmt(f.ma, 0), t('an_min'), true)
+    + (f.ses !== null ? anCard(t('an_fc_ses', { a: anFmt(f.alpha, 2) }), anFmt(f.ses, 0), t('an_min')) : '');
+  const mid = f.ses !== null ? (f.ma + f.ses) / 2 : f.ma;
+  return anPanel(...head,
+    `<div class="an-stats">${cards}</div>`
+    + (f.ses === null ? anNote(t('an_fc_needMore')) : '')
+    + `<p class="an-verdict">${t('an_fc_vsGoal', { pct: anFmt((mid / goal) * 100, 0), goal: anFmt(goal) })}</p>`
+    + anNote(t('an_fc_help')));
+}
+
+function anStreakPanel(r) {
+  const head = [t('an_streak_eyebrow'), t('an_streak_heading')];
+  const s = r.streaks;
+  if (!s.count) return anPanel(...head, anEmpty(t('an_streak_none')));
+  const rows = s.table.slice(0, 10);
+  const small = rows.some((row) => row.atRisk < 5);
+  const table = `<table class="an-table"><thead><tr><th scope="col">${t('an_col_after')}</th><th scope="col">${t('an_col_chance')}</th><th scope="col">${t('an_col_sample')}</th></tr></thead><tbody>${rows.map((row) =>
+    `<tr><td>${row.day}</td><td><span class="an-meter" aria-hidden="true"><span style="width:${Math.round(row.probability * 100)}%"></span></span>${anPct(row.probability)}${row.atRisk < 5 ? ' *' : ''}</td><td>${row.atRisk}</td></tr>`).join('')}</tbody></table>`;
+  return anPanel(...head,
+    `<div class="an-stats">${anCard(t('an_streak_avg'), anFmt(s.avgLength, 1), t('an_days', { n: '' }).trim(), true)}${anCard(t('an_streak_count'), anFmt(s.count), '')}${anCard(t('an_streak_longest'), anFmt(s.longest), t('an_days', { n: '' }).trim())}</div>`
+    + (s.ongoing ? anNote(t('an_streak_ongoing', { n: s.ongoing.length })) : '')
+    + `<p class="an-verdict">${t('an_streak_tableTitle')}</p>${table}`
+    + (small ? anNote(`* ${t('an_streak_small')}`) : ''));
+}
+
+function anPlanPanel(r) {
+  const head = [t('an_plan_eyebrow'), t('an_plan_heading')];
+  const max = Math.max(...r.planned.map((p) => Math.max(p.goal, p.avgActual || 0)), 1);
+  const rows = r.planned.map((p) => {
+    const over = p.ratio !== null && p.ratio >= 1;
+    return `<div class="breakdown-row"><div class="breakdown-header" style="display:flex; justify-content:space-between; gap:1rem; align-items:center;"><span class="breakdown-name">${t(`category_${p.sphere}`)}</span><span class="breakdown-minutes">${p.weeks ? `${anFmt(p.avgActual, 0)} / ${anFmt(p.goal)} ${t('an_min')} · ${anPct(p.ratio)}` : `${anFmt(p.goal)} ${t('an_min')}`}</span></div>`
+      + `<div class="an-bar-pair"><div class="breakdown-bar" title="${t('an_plan_planned')}"><div class="breakdown-fill planned" style="width:${(p.goal / max) * 100}%"></div></div>`
+      + (p.weeks ? `<div class="breakdown-bar" title="${t('an_plan_actual')}"><div class="breakdown-fill actual ${over ? 'over' : ''}" style="width:${((p.avgActual || 0) / max) * 100}%"></div></div>` : '')
+      + `</div><div class="an-bar-caption"><span>${p.weeks ? '' : t('an_plan_noWeeks')}</span><span>${t('an_plan_thisWeek', { n: anFmt(p.thisWeek) })}</span></div></div>`;
+  }).join('');
+  return anPanel(...head,
+    `<div class="an-legend"><span style="--lg:color-mix(in srgb, var(--color-text) 28%, transparent)">${t('an_plan_planned')}</span><span>${t('an_plan_actual')}</span></div><div class="breakdown-list">${rows}</div>` + anNote(`${t('an_plan_help')} ${t('an_weeksNote')}`));
+}
+
+function anLatePanel(r) {
+  const head = [t('an_late_eyebrow'), t('an_late_heading')];
+  const o = r.tasks.overdue;
+  if (!o.withDeadline) return anPanel(...head, anEmpty(t('an_late_noDeadlines')));
+  const legacy = o.legacyDone ? anNote(t('an_late_legacy', { n: o.legacyDone })) : '';
+  if (!o.count) return anPanel(...head, anEmpty(t('an_late_none')) + legacy);
+  const lines = [o.open.n ? `<li>${t('an_late_open', { n: o.open.n, d: anFmt(o.open.avgDays, 1) })}</li>` : '', o.done.n ? `<li>${t('an_late_done', { n: o.done.n, d: anFmt(o.done.avgDays, 1) })}</li>` : ''].join('');
+  return anPanel(...head,
+    `<div class="an-stats">${anCard(t('an_late_avg'), anFmt(o.avgDays, 1), t('an_days', { n: '' }).trim(), true)}${anCard(t('an_late_count'), anFmt(o.count), '')}</div><ul class="an-note helper-text" style="margin:0; padding-left:1.1rem;">${lines}</ul>${legacy}`);
+}
+
+function anSubtaskPanel(r) {
+  const head = [t('an_tasks_eyebrow'), t('an_sub_heading')];
+  const s = r.tasks.subtasks;
+  if (!s.withSubs.n || !s.without.n) return anPanel(...head, anEmpty(t('an_sub_need')));
+  const diff = s.test ? s.test.diff : 0;
+  const headline = Math.abs(diff) < 0.005 ? t('an_sub_equal') : t(diff > 0 ? 'an_sub_better' : 'an_sub_worse');
+  const sig = s.test && s.test.p < 0.05 ? t('an_sub_sig', { p: anP(s.test.p) }) : t('an_sub_ns', { p: anP(s.test ? s.test.p : null) });
+  return anPanel(...head,
+    `<div class="an-stats">${anCard(t('an_sub_with'), anPct(s.withSubs.rate), '', true, t('an_sub_done', { done: s.withSubs.done, n: s.withSubs.n }))}${anCard(t('an_sub_without'), anPct(s.without.rate), '', false, t('an_sub_done', { done: s.without.done, n: s.without.n }))}</div>`
+    + `<p class="an-verdict">${headline}</p>` + anNote(sig));
+}
+
+function anProjectPanel(r) {
+  const head = [t('an_tasks_eyebrow'), t('an_proj_heading')];
+  const list = r.tasks.perProject.filter((p) => p.total > 0).sort((a, b) => b.rate - a.rate || b.total - a.total);
+  if (!list.length) return anPanel(...head, anEmpty(t('an_proj_none')), 'an-wide');
+  const rows = list.map((p) => `<div class="breakdown-row"><div class="breakdown-header" style="display:flex; justify-content:space-between; gap:1rem; align-items:center;"><span style="display:flex; align-items:center; gap:0.6rem; min-width:0;"><span class="project-dot" style="background:${p.color};"></span><span class="breakdown-name">${escapeHtml(p.name)}</span></span><span class="breakdown-minutes">${t('an_proj_done', { done: p.done, total: p.total })} · ${anPct(p.rate)}</span></div><div class="breakdown-bar"><div class="breakdown-fill" style="width:${p.rate * 100}%; background:${p.color};"></div></div></div>`).join('');
+  return anPanel(...head, `<div class="breakdown-list">${rows}</div>`, 'an-wide');
 }
 
 function startClockLoop() {
