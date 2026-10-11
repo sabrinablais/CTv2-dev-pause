@@ -290,7 +290,7 @@ const I18N = {
     an_fc_ma: 'Moving average (last {n} weeks)',
     an_fc_ses: 'Exponential smoothing (α = {a})',
     an_fc_vsGoal: 'The average of the two is {pct}% of your {goal}-minute goal.',
-    an_fc_help: 'Both methods average past weeks and give more weight to recent ones. Use them as a rough guide, not a promise.',
+    an_fc_help: 'Both methods average past weeks and give more weight to recent ones. Use them as a rough guide.',
     an_fc_needMore: 'Exponential smoothing needs at least 3 complete weeks.',
     an_streak_eyebrow: 'Consistency',
     an_streak_heading: 'Streak analysis',
