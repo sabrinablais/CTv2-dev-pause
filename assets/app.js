@@ -616,7 +616,7 @@ const I18N = {
     an_fc_ma: 'Moyenne mobile ({n} dernières semaines)',
     an_fc_ses: 'Lissage exponentiel (α = {a})',
     an_fc_vsGoal: 'La moyenne des deux représente {pct} % de ton objectif de {goal} minutes.',
-    an_fc_help: 'Les deux méthodes font la moyenne des semaines passées en donnant plus de poids aux récentes. C’est un repère approximatif, pas une promesse.',
+    an_fc_help: 'Les deux méthodes font la moyenne des semaines passées en donnant plus de poids aux récentes. C’est un repère approximatif.',
     an_fc_needMore: 'Le lissage exponentiel demande au moins 3 semaines complètes.',
     an_streak_eyebrow: 'Constance',
     an_streak_heading: 'Analyse des séries',
