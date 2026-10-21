@@ -2804,15 +2804,10 @@ function anStreakPanel(r) {
   const head = [t('an_streak_eyebrow'), t('an_streak_heading')];
   const s = r.streaks;
   if (!s.count) return anPanel(...head, anEmpty(t('an_streak_none')));
-  const rows = s.table.slice(0, 10);
-  const small = rows.some((row) => row.atRisk < 5);
-  const table = `<table class="an-table"><thead><tr><th scope="col">${t('an_col_after')}</th><th scope="col">${t('an_col_chance')}</th><th scope="col">${t('an_col_sample')}</th></tr></thead><tbody>${rows.map((row) =>
-    `<tr><td>${row.day}</td><td><span class="an-meter" aria-hidden="true"><span style="width:${Math.round(row.probability * 100)}%"></span></span>${anPct(row.probability)}${row.atRisk < 5 ? ' *' : ''}</td><td>${row.atRisk}</td></tr>`).join('')}</tbody></table>`;
   return anPanel(...head,
     `<div class="an-stats">${anCard(t('an_streak_avg'), anFmt(s.avgLength, 1), t('an_days', { n: '' }).trim(), true)}${anCard(t('an_streak_count'), anFmt(s.count), '')}${anCard(t('an_streak_longest'), anFmt(s.longest), t('an_days', { n: '' }).trim())}</div>`
     + (s.ongoing ? anNote(t('an_streak_ongoing', { n: s.ongoing.length })) : '')
-    + `<p class="an-verdict">${t('an_streak_tableTitle')}</p>${table}`
-    + (small ? anNote(`* ${t('an_streak_small')}`) : ''));
+    );
 }
 
 function anPlanPanel(r) {
