@@ -307,6 +307,10 @@
             </button>
           </div>
 
+          <div class="timer-switch" id="timerSwitch" hidden>
+            <button class="btn btn-secondary" id="switchTimerProjectBtn" type="button"></button>
+          </div>
+
           <div class="timer-ring" id="timerRing" aria-live="polite">
             <div class="timer-core">
               <p class="eyebrow" data-i18n="timer_remaining">Remaining</p>
@@ -569,6 +573,17 @@
       <button class="btn btn-secondary" id="focusResetBtn" type="button" data-i18n="timer_reset">Reset</button>
     </div>
   </div>
+
+  <dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <form method="dialog">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" id="confirmCancelBtn" type="submit" value="cancel">Annuler</button>
+        <button class="btn btn-primary" id="confirmOkBtn" type="submit" value="confirm">OK</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
