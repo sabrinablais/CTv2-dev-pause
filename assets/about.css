@@ -1,0 +1,112 @@
+/* About page (about.html) — loaded after legal.css, reuses its colors and layout */
+
+.about-intro {
+  font-size: 1.08rem;
+  color: var(--text);
+}
+
+/* Jump links to each feature */
+.feature-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-nav li { margin: 0; }
+
+.feature-nav a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.feature-nav a:hover,
+.feature-nav a:focus-visible { border-color: var(--primary); color: var(--primary); }
+
+/* One section per feature */
+.feature {
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.feature h2 { margin-top: 0; }
+
+.in-app {
+  margin: 0.4rem 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.in-app strong { color: var(--primary); }
+
+.limits {
+  margin: 1rem 0;
+  padding: 0.75rem 0.95rem;
+  border-left: 4px solid var(--warn-text);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 0.95rem;
+}
+
+.limits p { margin: 0.3rem 0; }
+
+/* References: shared by both languages */
+.refs-title {
+  margin: 1.2rem 0 0.3rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.refs {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.refs li { margin: 0.45rem 0; }
+.refs em { color: var(--text); }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media print {
+  .feature-nav { display: none !important; }
+  .refs a::after { content: " (" attr(href) ")"; }
+}
+
+/* Opening quote (La Fontaine) */
+.about-quote {
+  margin: 1.5rem 0 1.25rem;
+  padding: 0 0 0 1.1rem;
+  border-left: 3px solid var(--primary);
+}
+.about-quote blockquote { margin: 0; }
+.about-quote blockquote p {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.8vw, 1.45rem);
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--text);
+}
+.about-quote figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
