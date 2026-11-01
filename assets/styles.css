@@ -585,3 +585,22 @@ body:not([data-sphere="analytics"]) .analytics-view { display: none; }
 .info-link:hover, .info-link:focus-visible { color: var(--color-primary); border-color: var(--color-primary); }
 .info-link:focus-visible { outline: 2px solid color-mix(in srgb, var(--color-primary) 70%, white 10%); outline-offset: 2px; }
 #aboutCard .btn { display: flex; justify-content: center; text-decoration: none; margin-top: var(--space-3); }
+
+/* Space between Start/Reset and the timer presets */
+.timer-controls + .preset-grid { margin-top: var(--space-5); }
+
+/* "Switch timer to …" button, shown only during a session */
+.timer-switch { display: flex; justify-content: center; margin-top: var(--space-3); }
+.timer-switch[hidden] { display: none; }
+.timer-switch .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Marks the timer's project in the sidebar while another project is shown */
+.project-timer-badge { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.45rem; border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 700; vertical-align: middle; color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 14%, transparent); }
+
+/* Confirmation dialog */
+.confirm-dialog { width: min(440px, calc(100vw - 2rem)); padding: var(--space-5); border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); border-radius: var(--radius-xl); background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-md); }
+.confirm-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.confirm-dialog h2 { margin: 0 0 var(--space-2); font-size: 1.15rem; }
+.confirm-dialog p { margin: 0; color: var(--color-text-muted); line-height: 1.5; }
+.confirm-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+@media (max-width: 480px) { .confirm-actions .btn { flex: 1; } }
