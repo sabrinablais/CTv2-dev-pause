@@ -56,6 +56,20 @@ const I18N = {
     about_body: 'Where each feature comes from and what research says about it, with sources.',
     about_link: 'About & the science',
     about_infoAria: 'Learn more about this feature (opens a new tab)',
+    timer_switchTo: 'Switch timer to {name}',
+    timer_badge: 'Timer',
+    confirm_cancel: 'Cancel',
+    confirm_switchTitle: 'Change the timer subject?',
+    confirm_switchMessage: 'The timer is running for {from}. The time already studied ({minutes} min) will be credited to {from}, and the rest of the session will count for {to}.',
+    confirm_switchMessageNoTime: 'The timer is running for {from}. The rest of the session will count for {to}.',
+    confirm_switchConfirm: 'Switch subject',
+    confirm_resetTitle: 'Reset the timer?',
+    confirm_resetMessage: 'The time studied in this session will not be saved.',
+    confirm_resetMessagePartial: 'The time studied since the last subject change will not be saved.',
+    confirm_durationTitle: 'Change the timer length?',
+    confirm_durationMessage: 'The timer will be reset, and the time studied in this session will not be saved.',
+    confirm_durationConfirm: 'Change length',
+    confirm_deleteTitle: 'Delete this project?',
     status_openingGoogle: 'Opening Google…',
     status_creatingAccount: 'Creating account…',
     status_signingIn: 'Signing in…',
@@ -387,6 +401,20 @@ const I18N = {
     about_body: 'D\u2019o\u00f9 vient chaque fonctionnalit\u00e9 et ce que la recherche en dit, avec les sources.',
     about_link: '\u00c0 propos et la science',
     about_infoAria: 'En savoir plus sur cette fonctionnalit\u00e9 (nouvel onglet)',
+    timer_switchTo: 'Passer le minuteur \u00e0 {name}',
+    timer_badge: 'Minuteur',
+    confirm_cancel: 'Annuler',
+    confirm_switchTitle: 'Changer la mati\u00e8re du minuteur\u00a0?',
+    confirm_switchMessage: 'Le minuteur est en cours pour {from}. Le temps d\u00e9j\u00e0 \u00e9tudi\u00e9 ({minutes} min) sera cr\u00e9dit\u00e9 \u00e0 {from}, et le reste de la session comptera pour {to}.',
+    confirm_switchMessageNoTime: 'Le minuteur est en cours pour {from}. Le reste de la session comptera pour {to}.',
+    confirm_switchConfirm: 'Changer de mati\u00e8re',
+    confirm_resetTitle: 'R\u00e9initialiser le minuteur\u00a0?',
+    confirm_resetMessage: 'Le temps \u00e9tudi\u00e9 pendant cette session ne sera pas enregistr\u00e9.',
+    confirm_resetMessagePartial: 'Le temps \u00e9tudi\u00e9 depuis le dernier changement de mati\u00e8re ne sera pas enregistr\u00e9.',
+    confirm_durationTitle: 'Changer la dur\u00e9e du minuteur\u00a0?',
+    confirm_durationMessage: 'Le minuteur sera r\u00e9initialis\u00e9 et le temps \u00e9tudi\u00e9 pendant cette session ne sera pas enregistr\u00e9.',
+    confirm_durationConfirm: 'Changer la dur\u00e9e',
+    confirm_deleteTitle: 'Supprimer ce projet\u00a0?',
     status_openingGoogle: 'Ouverture de Google…',
     status_creatingAccount: 'Création du compte…',
     status_signingIn: 'Connexion en cours…',
@@ -1058,7 +1086,8 @@ function createDefaultState() {
       isRunning: false,
       remainingSeconds: 1500,
       startedAt: null,
-      expectedEndAt: null
+      expectedEndAt: null,
+      creditedMinutes: 0
     }
   };
 }
@@ -1067,6 +1096,9 @@ const state = createDefaultState();
 let dbPromise = null;
 let intervalId = null;
 let audioContext = null;
+// Project shown in the sidebar/task board while a timer session is in progress,
+// when it differs from the timer's project (UI-only, not persisted).
+let viewedProjectId = null;
 // Which tasks currently have their sub-task list expanded (UI-only, not persisted).
 const expandedTaskIds = new Set();
 
@@ -1077,7 +1109,7 @@ const els = {
   exportBtn: document.getElementById('exportBtn'), importInput: document.getElementById('importInput'), resetDataBtn: document.getElementById('resetDataBtn'),
   activeProjectTitle: document.getElementById('activeProjectTitle'), modeChip: document.getElementById('modeChip'), timeDisplay: document.getElementById('timeDisplay'), timerMessage: document.getElementById('timerMessage'), timerRing: document.getElementById('timerRing'),
   focusModeBtn: document.getElementById('focusModeBtn'), focusExitBtn: document.getElementById('focusExitBtn'), focusOverlay: document.getElementById('focusOverlay'), focusProjectTitle: document.getElementById('focusProjectTitle'), focusTimeDisplay: document.getElementById('focusTimeDisplay'), focusMessage: document.getElementById('focusMessage'), focusStartPauseBtn: document.getElementById('focusStartPauseBtn'), focusResetBtn: document.getElementById('focusResetBtn'), focusTimerRing: document.getElementById('focusTimerRing'),
-  startPauseBtn: document.getElementById('startPauseBtn'), resetBtn: document.getElementById('resetBtn'), skipBtn: document.getElementById('skipBtn'), presetList: document.getElementById('presetList'),
+  startPauseBtn: document.getElementById('startPauseBtn'), resetBtn: document.getElementById('resetBtn'), timerSwitch: document.getElementById('timerSwitch'), switchTimerProjectBtn: document.getElementById('switchTimerProjectBtn'), skipBtn: document.getElementById('skipBtn'), presetList: document.getElementById('presetList'),
   focusMinutesInput: document.getElementById('focusMinutesInput'), breakMinutesInput: document.getElementById('breakMinutesInput'), customTimerForm: document.getElementById('customTimerForm'),
   todayMinutes: document.getElementById('todayMinutes'), todaySessions: document.getElementById('todaySessions'), activeProjectMinutes: document.getElementById('activeProjectMinutes'), breakLength: document.getElementById('breakLength'), breakdownList: document.getElementById('breakdownList'),
   currentStreak: document.getElementById('currentStreak'), bestStreak: document.getElementById('bestStreak'), activeDays30: document.getElementById('activeDays30'), heatmap: document.getElementById('heatmap'),
@@ -2281,7 +2313,9 @@ els.emailSignUpBtn?.addEventListener(
     if (!name) return;
     const project = createDefaultProject(name, els.projectColor.value, els.projectCategory.value);
     state.projects.unshift(project);
-    state.timer.activeProjectId = project.id;
+    // During a session, a new project is only shown; the timer keeps its subject.
+    if (isSessionInProgress()) viewedProjectId = project.id;
+    else state.timer.activeProjectId = project.id;
     els.projectForm.reset();
     setProjectColorValue(COLOR_OPTIONS[0]);
     renderAll();
@@ -2294,7 +2328,7 @@ els.emailSignUpBtn?.addEventListener(
   setProjectColorValue(COLOR_OPTIONS[0]);
   els.taskForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const activeProject = getActiveProject();
+    const activeProject = getViewedProject();
     if (!activeProject) return alert(t('alert_selectOrCreateProject'));
     const title = els.taskTitleInput.value.trim();
     if (!title) return;
@@ -2322,7 +2356,17 @@ els.emailSignUpBtn?.addEventListener(
     renderTimer();
     await persistState();
   });
-  els.resetBtn.addEventListener('click', async () => { stopRunningTimer(); state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null; renderAll(); await persistState(); });
+  els.resetBtn.addEventListener('click', async () => {
+    if (isSessionInProgress()) {
+      const partial = Number(state.timer.creditedMinutes) > 0;
+      const ok = await confirmAction({ title: t('confirm_resetTitle'), message: t(partial ? 'confirm_resetMessagePartial' : 'confirm_resetMessage'), confirmLabel: t('timer_reset'), danger: true });
+      if (!ok) return;
+    }
+    stopRunningTimer(); state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null;
+    resetSessionCredit(); syncViewToTimer();
+    renderAll(); await persistState();
+  });
+  els.switchTimerProjectBtn?.addEventListener('click', () => switchTimerToViewedProject());
   els.focusStartPauseBtn.addEventListener('click', () => els.startPauseBtn.click());
   els.focusResetBtn.addEventListener('click', () => els.resetBtn.click());
   els.focusModeBtn.addEventListener('click', () => enterFocusMode());
@@ -2333,11 +2377,12 @@ els.emailSignUpBtn?.addEventListener(
   document.addEventListener('webkitfullscreenchange', () => {
     if (!document.webkitFullscreenElement) els.focusOverlay.classList.remove('active');
   });
-  els.skipBtn.addEventListener('click', async () => { stopRunningTimer(); state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null; renderAll(); await persistState(); });
+  els.skipBtn.addEventListener('click', async () => { stopRunningTimer(); state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null; resetSessionCredit(); syncViewToTimer(); renderAll(); await persistState(); });
   els.presetList.addEventListener('click', async (event) => {
     const button = event.target.closest('.preset-card');
     if (!button) return;
     const minutes = Number(button.dataset.minutes);
+    if (!(await confirmDurationChange())) return;
     setTimerSettings(minutes, minutes >= 45 ? 10 : 5);
     highlightPreset(minutes);
     await persistState();
@@ -2346,6 +2391,7 @@ els.emailSignUpBtn?.addEventListener(
     event.preventDefault();
     const focus = clampNumber(Number(els.focusMinutesInput.value), 5, 180, 25);
     const breakMin = clampNumber(Number(els.breakMinutesInput.value), 1, 60, 5);
+    if (!(await confirmDurationChange())) { renderTimer(); return; }
     setTimerSettings(focus, breakMin);
     clearPresetHighlight();
     await persistState();
@@ -2423,6 +2469,7 @@ function sanitizeSession(session) {
 function setTimerSettings(focusMinutes, breakMinutes) {
   stopRunningTimer();
   state.settings.focusMinutes = focusMinutes; state.settings.breakMinutes = breakMinutes; state.timer.isBreak = false; state.timer.remainingSeconds = focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null;
+  resetSessionCredit(); syncViewToTimer();
   els.focusMinutesInput.value = focusMinutes; els.breakMinutesInput.value = breakMinutes; renderAll();
 }
 
@@ -2437,7 +2484,9 @@ function renderProjects() {
     const total = getProjectTotalMinutes(project.id);
     const taskCount = project.tasks.length;
     const openTasks = project.tasks.filter((task) => !task.completed).length;
-    return `<div class="project-item ${project.id === state.timer.activeProjectId ? 'active' : ''}"><button class="project-select" data-project-select="${project.id}" type="button" style="all:unset; cursor:pointer; flex:1; min-width:0;"><span class="project-meta"><span class="project-dot" style="background:${project.color};"></span><span class="project-text"><span class="project-name">${escapeHtml(project.name)}</span><span class="project-minutes">${t('projects_minutesLogged', { n: total, open: openTasks, total: taskCount })}</span></span></span></button><span class="project-actions"><select class="category-select" data-project-category="${project.id}" aria-label="${t('addProject_categoryLabel')}" title="${t('addProject_categoryLabel')}">${categoryOptions(project.category || 'ecole')}</select><button class="mini-btn" data-project-edit="${project.id}" type="button">${t('projects_edit')}</button><button class="mini-btn" data-project-delete="${project.id}" type="button">${t('projects_delete')}</button></span></div>`;
+    const shownId = getViewedProject()?.id ?? null;
+    const timerBadge = viewedProjectId && project.id === state.timer.activeProjectId ? ` <span class="project-timer-badge">⏱ ${t('timer_badge')}</span>` : '';
+    return `<div class="project-item ${project.id === shownId ? 'active' : ''}"><button class="project-select" data-project-select="${project.id}" type="button" style="all:unset; cursor:pointer; flex:1; min-width:0;"><span class="project-meta"><span class="project-dot" style="background:${project.color};"></span><span class="project-text"><span class="project-name">${escapeHtml(project.name)}${timerBadge}</span><span class="project-minutes">${t('projects_minutesLogged', { n: total, open: openTasks, total: taskCount })}</span></span></span></button><span class="project-actions"><select class="category-select" data-project-category="${project.id}" aria-label="${t('addProject_categoryLabel')}" title="${t('addProject_categoryLabel')}">${categoryOptions(project.category || 'ecole')}</select><button class="mini-btn" data-project-edit="${project.id}" type="button">${t('projects_edit')}</button><button class="mini-btn" data-project-delete="${project.id}" type="button">${t('projects_delete')}</button></span></div>`;
   };
 
   if (isAllSpheres(currentRoute)) {
@@ -2459,9 +2508,16 @@ function renderProjects() {
       : `<div class="empty-state">${t('projects_empty')}</div>`;
   }
 
-  els.projectList.querySelectorAll('[data-project-select]').forEach((button) => button.addEventListener('click', async () => { state.timer.activeProjectId = button.dataset.projectSelect; renderAll(); await persistState(); }));
+  els.projectList.querySelectorAll('[data-project-select]').forEach((button) => button.addEventListener('click', async () => {
+    const id = button.dataset.projectSelect;
+    // During a session, clicking a project only shows its tasks; the timer keeps
+    // its subject until the user confirms a switch with the timer's button.
+    if (isSessionInProgress() && id !== state.timer.activeProjectId) { viewedProjectId = id; renderAll(); return; }
+    viewedProjectId = null;
+    state.timer.activeProjectId = id; renderAll(); await persistState();
+  }));
   els.projectList.querySelectorAll('[data-project-edit]').forEach((button) => button.addEventListener('click', async () => { const project = state.projects.find((item) => item.id === button.dataset.projectEdit); if (!project) return; const nextName = prompt(t('projects_renamePrompt'), project.name)?.trim(); if (!nextName) return; project.name = nextName; renderAll(); await persistState(); }));
-  els.projectList.querySelectorAll('[data-project-delete]').forEach((button) => button.addEventListener('click', async () => { const projectId = button.dataset.projectDelete; const project = state.projects.find((item) => item.id === projectId); if (!project) return; if (!confirm(t('projects_deleteConfirm', { name: project.name }))) return; state.projects = state.projects.filter((item) => item.id !== projectId); state.sessions = state.sessions.filter((session) => session.projectId !== projectId); if (state.timer.activeProjectId === projectId) state.timer.activeProjectId = state.projects[0]?.id ?? null; renderAll(); await persistState(); }));
+  els.projectList.querySelectorAll('[data-project-delete]').forEach((button) => button.addEventListener('click', async () => { const projectId = button.dataset.projectDelete; const project = state.projects.find((item) => item.id === projectId); if (!project) return; if (!(await confirmAction({ title: t('confirm_deleteTitle'), message: t('projects_deleteConfirm', { name: project.name }), confirmLabel: t('projects_delete'), danger: true }))) return; const wasRunningSession = state.timer.activeProjectId === projectId && isSessionInProgress(); state.projects = state.projects.filter((item) => item.id !== projectId); state.sessions = state.sessions.filter((session) => session.projectId !== projectId); if (viewedProjectId === projectId) viewedProjectId = null; if (state.timer.activeProjectId === projectId) { if (wasRunningSession) { stopRunningTimer(); state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; resetSessionCredit(); } state.timer.activeProjectId = viewedProjectId || (state.projects[0]?.id ?? null); viewedProjectId = null; } renderAll(); await persistState(); }));
   els.projectList.querySelectorAll('[data-project-category]').forEach((select) => select.addEventListener('change', async () => {
     // This is the "Move to" control: changing it moves the project to another
     // sphere while keeping its id, name, color, tasks and session history intact.
@@ -2487,6 +2543,10 @@ function renderTimer() {
   els.startPauseBtn.textContent = state.timer.isRunning ? t('timer_pause') : t('timer_start');
   els.skipBtn.style.display = state.timer.isBreak ? 'inline-flex' : 'none';
   els.timerMessage.textContent = state.timer.isBreak ? (state.timer.isRunning ? t('timer_shortRecovery') : t('timer_breakReady')) : (state.timer.isRunning ? t('timer_stayWithTask') : t('timer_chooseProject'));
+  const viewed = getViewedProject();
+  const canSwitch = Boolean(viewed && activeProject && viewed.id !== activeProject.id && isSessionInProgress());
+  if (els.timerSwitch) els.timerSwitch.hidden = !canSwitch;
+  if (els.switchTimerProjectBtn && canSwitch) els.switchTimerProjectBtn.textContent = t('timer_switchTo', { name: viewed.name });
   els.focusProjectTitle.textContent = els.activeProjectTitle.textContent;
   els.focusTimeDisplay.textContent = els.timeDisplay.textContent;
   els.focusMessage.textContent = els.timerMessage.textContent;
@@ -2500,7 +2560,7 @@ function renderStats() {
   const sphereProjectsList = currentSphereProjects();
   const todaySessions = sphereSessionsList.filter((session) => isToday(session.completedAt));
   const totalMinutes = todaySessions.reduce((sum, session) => sum + session.minutes, 0);
-  const activeProject = getActiveProject();
+  const activeProject = getViewedProject();
   const activeMinutes = activeProject ? todaySessions.filter((session) => session.projectId === activeProject.id).reduce((sum, session) => sum + session.minutes, 0) : 0;
   els.todayMinutes.textContent = totalMinutes;
   els.todaySessions.textContent = todaySessions.length;
@@ -2557,7 +2617,7 @@ function getSubtaskDragAfterElement(container, y) {
 }
 
 function renderTasks() {
-  const activeProject = getActiveProject();
+  const activeProject = getViewedProject();
   if (!activeProject) { els.taskProjectMeta.innerHTML = `<div class="empty-state">${t('tasks_selectProject')}</div>`; els.taskList.innerHTML = ''; return; }
   const openTasks = activeProject.tasks.filter((task) => !task.completed).length;
   els.taskProjectMeta.innerHTML = `<div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;"><span class="project-dot" style="background:${activeProject.color};"></span><strong>${escapeHtml(activeProject.name)}</strong><span class="task-project-chip">${t('tasks_openTotal', { open: openTasks, total: activeProject.tasks.length })}</span></div>`;
@@ -2916,7 +2976,10 @@ async function completeCurrentBlock() {
   stopRunningTimer(); playAlarm();
   if (!state.timer.isBreak) {
     const activeProject = getActiveProject();
-    if (activeProject) state.sessions.push({ id: crypto.randomUUID(), projectId: activeProject.id, projectName: activeProject.name, color: activeProject.color, minutes: state.settings.focusMinutes, completedAt: new Date().toISOString() });
+    // Part of this session may already have been credited to a previous subject.
+    const minutes = Math.max(0, state.settings.focusMinutes - (Number(state.timer.creditedMinutes) || 0));
+    if (activeProject && minutes > 0) state.sessions.push({ id: crypto.randomUUID(), projectId: activeProject.id, projectName: activeProject.name, color: activeProject.color, minutes, completedAt: new Date().toISOString() });
+    resetSessionCredit(); syncViewToTimer();
     state.timer.isBreak = true; state.timer.remainingSeconds = state.settings.breakMinutes * 60;
   } else { state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; }
   renderAll(); await persistState();
@@ -2939,10 +3002,79 @@ function stopRunningTimer() { state.timer.isRunning = false; state.timer.started
 function recoverRunningTimer() {
   if (!state.timer.isRunning || !state.timer.expectedEndAt) return stopRunningTimer();
   const remaining = Math.max(0, Math.round((state.timer.expectedEndAt - Date.now()) / 1000));
-  if (remaining <= 0) { state.timer.isRunning = false; state.timer.remainingSeconds = state.timer.isBreak ? state.settings.breakMinutes * 60 : state.settings.focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null; }
+  if (remaining <= 0) { state.timer.isRunning = false; state.timer.remainingSeconds = state.timer.isBreak ? state.settings.breakMinutes * 60 : state.settings.focusMinutes * 60; state.timer.startedAt = null; state.timer.expectedEndAt = null; resetSessionCredit(); }
   else state.timer.remainingSeconds = remaining;
 }
 function getActiveProject() { return state.projects.find((project) => project.id === state.timer.activeProjectId) ?? null; }
+
+// --- Session protection (subject switch, reset, length change) -----------
+// A focus session is "in progress" when the timer runs, or is paused with time elapsed.
+function isSessionInProgress() {
+  if (state.timer.isBreak) return false;
+  return Boolean(state.timer.isRunning) || state.timer.remainingSeconds < state.settings.focusMinutes * 60;
+}
+// Project shown in the sidebar and task board (may differ from the timer's during a session).
+function getViewedProject() {
+  if (viewedProjectId) {
+    const viewed = state.projects.find((project) => project.id === viewedProjectId);
+    if (viewed) return viewed;
+    viewedProjectId = null;
+  }
+  return getActiveProject();
+}
+function resetSessionCredit() { state.timer.creditedMinutes = 0; }
+// Once no session is in progress, the timer follows the project the user is looking at.
+function syncViewToTimer() {
+  if (viewedProjectId && state.projects.some((project) => project.id === viewedProjectId)) state.timer.activeProjectId = viewedProjectId;
+  viewedProjectId = null;
+}
+// Styled confirmation dialog; resolves to true only if the user confirms.
+function confirmAction({ title, message, confirmLabel, danger = false }) {
+  const dialog = document.getElementById('confirmDialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return Promise.resolve(window.confirm(`${title}\n\n${message}`));
+  if (dialog.open) return Promise.resolve(false);
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMessage').textContent = message;
+  const okBtn = document.getElementById('confirmOkBtn');
+  const cancelBtn = document.getElementById('confirmCancelBtn');
+  okBtn.textContent = confirmLabel;
+  okBtn.className = `btn ${danger ? 'btn-danger' : 'btn-primary'}`;
+  cancelBtn.textContent = t('confirm_cancel');
+  dialog.returnValue = '';
+  return new Promise((resolve) => {
+    dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), { once: true });
+    dialog.showModal();
+    cancelBtn.focus();
+  });
+}
+async function confirmDurationChange() {
+  if (!isSessionInProgress()) return true;
+  return confirmAction({ title: t('confirm_durationTitle'), message: t('confirm_durationMessage'), confirmLabel: t('confirm_durationConfirm') });
+}
+// Option B: credit the time already studied to the current subject, then keep
+// the session going for the newly selected subject.
+async function switchTimerToViewedProject() {
+  const from = getActiveProject();
+  const to = getViewedProject();
+  if (!from || !to || from.id === to.id || !isSessionInProgress()) return;
+  const pendingNow = () => Math.max(0, Math.round((state.settings.focusMinutes * 60 - state.timer.remainingSeconds) / 60) - (Number(state.timer.creditedMinutes) || 0));
+  const shown = pendingNow();
+  const message = shown > 0
+    ? t('confirm_switchMessage', { from: from.name, to: to.name, minutes: shown })
+    : t('confirm_switchMessageNoTime', { from: from.name, to: to.name });
+  const ok = await confirmAction({ title: t('confirm_switchTitle'), message, confirmLabel: t('confirm_switchConfirm') });
+  if (!ok) return;
+  // Recompute: the timer kept running while the dialog was open.
+  const credit = pendingNow();
+  if (credit > 0) {
+    state.sessions.push({ id: crypto.randomUUID(), projectId: from.id, projectName: from.name, color: from.color, minutes: credit, completedAt: new Date().toISOString() });
+    state.timer.creditedMinutes = (Number(state.timer.creditedMinutes) || 0) + credit;
+  }
+  state.timer.activeProjectId = to.id;
+  viewedProjectId = null;
+  renderAll();
+  await persistState();
+}
 function getProjectTotalMinutes(projectId) { return state.sessions.filter((session) => session.projectId === projectId).reduce((sum, session) => sum + session.minutes, 0); }
 function getAllUpcomingTasks(projects = state.projects) { return projects.flatMap((project) => project.tasks.filter((task) => task.dueDate && !task.completed).map((task) => ({ project, task }))).sort((a, b) => compareDueDates(a.task.dueDate, b.task.dueDate)); }
 function compareDueDates(a, b) { if (!a && !b) return 0; if (!a) return 1; if (!b) return -1; return new Date(`${a}T00:00:00`).getTime() - new Date(`${b}T00:00:00`).getTime(); }
