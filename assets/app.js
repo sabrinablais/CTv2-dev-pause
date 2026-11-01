@@ -51,6 +51,11 @@ const I18N = {
     privacy_eyebrow: 'Privacy',
     privacy_heading: 'Privacy & legal',
     privacy_analyticsLabel: 'Allow usage statistics (Google Analytics)',
+    about_eyebrow: 'About',
+    about_heading: 'Why it works',
+    about_body: 'Where each feature comes from and what research says about it, with sources.',
+    about_link: 'About & the science',
+    about_infoAria: 'Learn more about this feature (opens a new tab)',
     status_openingGoogle: 'Opening Google…',
     status_creatingAccount: 'Creating account…',
     status_signingIn: 'Signing in…',
@@ -377,6 +382,11 @@ const I18N = {
     privacy_eyebrow: 'Confidentialité',
     privacy_heading: 'Confidentialité et légal',
     privacy_analyticsLabel: 'Autoriser les statistiques d\u2019utilisation (Google Analytics)',
+    about_eyebrow: '\u00c0 propos',
+    about_heading: 'Pourquoi \u00e7a marche',
+    about_body: 'D\u2019o\u00f9 vient chaque fonctionnalit\u00e9 et ce que la recherche en dit, avec les sources.',
+    about_link: '\u00c0 propos et la science',
+    about_infoAria: 'En savoir plus sur cette fonctionnalit\u00e9 (nouvel onglet)',
     status_openingGoogle: 'Ouverture de Google…',
     status_creatingAccount: 'Création du compte…',
     status_signingIn: 'Connexion en cours…',
@@ -834,6 +844,10 @@ function applyStaticTranslations() {
   document.querySelectorAll('a[data-legal]').forEach((link) => {
     link.href = `${link.dataset.legal === 'privacy' ? 'privacy' : 'terms'}.html?lang=${state.settings.language}`;
   });
+  document.querySelectorAll('a[data-about]').forEach((link) => {
+    const anchor = link.dataset.about ? `#${link.dataset.about}` : '';
+    link.href = `about.html?lang=${state.settings.language}${anchor}`;
+  });
   if (els.projectColor) setProjectColorValue(els.projectColor.value);
 }
 
@@ -859,7 +873,18 @@ async function setLanguage(lang) {
 let activeStateKey = 'guest:local';
 
 // --- Firebase config -------------------------------------------------
-const firebaseConfig = {
+// The app picks its Firebase project by itself, based on the site's address:
+//   - sabrinablais.github.io/CTv2/          -> OFFICIAL project (real users)
+//   - sabrinablais.github.io/CTv2-dev/      -> TEST project (cegep-tracker-dev)
+//   - localhost / 127.0.0.1 (Live Server)   -> TEST project
+// So the SAME files can be pushed to both repos without changing anything.
+const IS_STAGING =
+  location.hostname === 'localhost' ||
+  location.hostname === '127.0.0.1' ||
+  location.pathname.startsWith('/CTv2-dev');
+
+// OFFICIAL project: do not change.
+const firebaseConfigProd = {
   apiKey: 'AIzaSyBNewv0WH02w8-Dtv52NQ10oW9baTiOo-k',
   authDomain: 'cegep-tracker.firebaseapp.com',
   projectId: 'cegep-tracker',
@@ -867,6 +892,26 @@ const firebaseConfig = {
   messagingSenderId: '599905927249',
   appId: '1:599905927249:web:4fc302ca700c5285ce3870'
 };
+
+// TEST project (cegep-tracker-dev): only used on CTv2-dev and localhost.
+const firebaseConfigStaging = {
+  apiKey: 'AIzaSyBsmqFe-7K7KgtPfD3lno5TEZtnPXMXoOA',
+  authDomain: 'cegep-tracker-dev.firebaseapp.com',
+  projectId: 'cegep-tracker-dev',
+  storageBucket: 'cegep-tracker-dev.firebasestorage.app',
+  messagingSenderId: '511504635926',
+  appId: '1:511504635926:web:daa35457b988e66469fd37'
+};
+
+const firebaseConfig = IS_STAGING ? firebaseConfigStaging : firebaseConfigProd;
+
+if (IS_STAGING) {
+  const banner = document.createElement('div');
+  banner.textContent = `TEST ENVIRONMENT · ENVIRONNEMENT DE TEST (${firebaseConfig.projectId})`;
+  banner.setAttribute('role', 'status');
+  banner.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:6px 12px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));background:#da7101;color:#fff;font:700 13px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none;';
+  document.body.appendChild(banner);
+}
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
@@ -1183,6 +1228,7 @@ function recordConsentAfterLink() {
 }
 
 function loadAnalytics() {
+  if (IS_STAGING) return; // never send test visits to Google Analytics
   if (analyticsLoaded) return;
   analyticsLoaded = true;
   window.dataLayer = window.dataLayer || [];
