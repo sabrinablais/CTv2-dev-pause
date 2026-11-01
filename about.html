@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>À propos – Cégep Tracker</title>
+<meta name="description" content="À propos de Cégep Tracker et la recherche derrière ses fonctionnalités / About Cégep Tracker and the research behind its features" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="./assets/legal.css" />
+<link rel="stylesheet" href="./assets/about.css" />
+</head>
+<body data-title-fr="À propos – Cégep Tracker" data-title-en="About – Cégep Tracker">
+
+<header class="legal-bar">
+  <a href="index.html" data-keep-lang="index.html">
+    <span data-lang="fr">← Retour à l’app</span><span data-lang="en">← Back to the app</span>
+  </a>
+  <button id="langToggle" type="button">EN</button>
+</header>
+
+<main class="legal-page">
+
+  <nav class="legal-switch" aria-label="Pages">
+    <a href="about.html" data-keep-lang="about.html" aria-current="page">
+      <span data-lang="fr">À propos</span><span data-lang="en">About</span>
+    </a>
+    <a href="terms.html" data-keep-lang="terms.html">
+      <span data-lang="fr">Conditions d’utilisation</span><span data-lang="en">Terms of Use</span>
+    </a>
+    <a href="privacy.html" data-keep-lang="privacy.html">
+      <span data-lang="fr">Politique de confidentialité</span><span data-lang="en">Privacy Policy</span>
+    </a>
+  </nav>
+
+  <!-- ===================== À PROPOS / ABOUT ===================== -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div data-lang="fr" lang="fr">
+      <h1 id="aboutTitle">À propos de Cégep Tracker</h1>
+      <figure class="about-quote">
+        <blockquote><p>« Rien ne sert de courir&nbsp;; il faut partir à point. »</p></blockquote>
+        <figcaption>Jean de La Fontaine, <cite>Le Lièvre et la Tortue</cite></figcaption>
+      </figure>
+      <p class="about-intro">Le lièvre aurait eu besoin de Cégep Tracker. La créatrice de l’app, elle, a préféré la méthode de la tortue.</p>
+      <p>Elle cherchait un moyen de s’organiser, d’optimiser son temps d’étude et de suivre son évolution au fil des sessions. Après avoir essayé agendas, listes, minuteurs et applications de toutes sortes, elle n’en a trouvé aucune qui réunissait ces trois besoins. Elle a donc conçu la sienne.</p>
+      <p>D’abord pensée pour un usage personnel, l’application est aujourd’hui offerte à l’ensemble de la communauté étudiante.</p>
+      <p>Chaque fonctionnalité s’appuie sur la recherche en psychologie et en sciences de l’éducation, présentée dans la suite de cette page.</p>
+      <p>Une question, une idée ou un bogue&nbsp;? Écris à <a href="#" data-fill="email"></a>.</p>
+    </div>
+
+    <div data-lang="en" lang="en">
+      <h1>About Cégep Tracker</h1>
+      <figure class="about-quote">
+        <blockquote><p>“Running is no use; what matters is setting out on time.”</p></blockquote>
+        <figcaption>Jean de La Fontaine, <cite>The Hare and the Tortoise</cite> (free translation)</figcaption>
+      </figure>
+      <p class="about-intro">The hare could have used Cégep Tracker. The app’s creator, for her part, preferred the tortoise’s method.</p>
+      <p>She was looking for a way to get organized, make the most of her study time and track her progress from one semester to the next. After trying planners, lists, timers and all kinds of apps, she couldn’t find one that met all three needs. So she built her own.</p>
+      <p>First designed for personal use, the app is now available to the entire student community.</p>
+      <p>Every feature is grounded in research in psychology and education, presented in the rest of this page.</p>
+      <p>A question, an idea or a bug? Write to <a href="#" data-fill="email"></a>.</p>
+    </div>
+
+    <h2>
+      <span data-lang="fr">La science derrière les fonctionnalités</span>
+      <span data-lang="en">The science behind the features</span>
+    </h2>
+    <ul class="feature-nav">
+      <li><a href="#pomodoro"><span data-lang="fr">Minuteur Pomodoro</span><span data-lang="en">Pomodoro timer</span></a></li>
+      <li><a href="#focus"><span data-lang="fr">Mode focus</span><span data-lang="en">Focus mode</span></a></li>
+      <li><a href="#tasks"><span data-lang="fr">Tâches et sous-tâches</span><span data-lang="en">Tasks and subtasks</span></a></li>
+      <li><a href="#deadlines"><span data-lang="fr">Échéances et planification</span><span data-lang="en">Deadlines and planning</span></a></li>
+      <li><a href="#goals"><span data-lang="fr">Objectif hebdomadaire</span><span data-lang="en">Weekly goal</span></a></li>
+      <li><a href="#tracking"><span data-lang="fr">Suivi et analytique</span><span data-lang="en">Tracking and analytics</span></a></li>
+      <li><a href="#streaks"><span data-lang="fr">Séries</span><span data-lang="en">Streaks</span></a></li>
+      <li><a href="#spacing"><span data-lang="fr">Étudier régulièrement</span><span data-lang="en">Studying regularly</span></a></li>
+    </ul>
+  </section>
+
+  <!-- ===================== POMODORO ===================== -->
+  <section class="feature" id="pomodoro">
+    <div data-lang="fr" lang="fr">
+      <h2>Minuteur Pomodoro</h2>
+      <p class="in-app"><strong>Dans l’app&nbsp;:</strong> choisis un projet, lance le minuteur et prends une courte pause quand il sonne. Tu peux ajuster la durée des blocs.</p>
+      <h3>D’où ça vient</h3>
+      <p>La technique Pomodoro a été inventée à la fin des années 1980 par Francesco Cirillo, alors étudiant universitaire en Italie. Il se servait d’un minuteur de cuisine en forme de tomate (<em>pomodoro</em> en italien) pour se forcer à étudier en blocs courts. La version classique&nbsp;: 25&nbsp;minutes de travail, 5&nbsp;minutes de pause, et une pause plus longue après quatre blocs.</p>
+      <h3>Ce que la recherche montre</h3>
+      <p>Garder son attention sur une même tâche longtemps sans arrêt la fait baisser peu à peu. Une expérience a montré que de brèves pauses mentales, même rares, empêchent cette baisse (Ariga et Lleras, 2011).</p>
+      <p>Une étude menée auprès de 87 étudiants universitaires a comparé des pauses fixes de type Pomodoro à des pauses prises «&nbsp;quand on en a envie&nbsp;». Les étudiants qui géraient eux-mêmes leurs pauses étudiaient en blocs plus longs et devenaient plus fatigués. Ceux qui suivaient des pauses fixes avaient une meilleure humeur et terminaient autant de travail en moins de temps (Biwer et al., 2023).</p>
+      <div class="limits">
+        <p><strong>Limites&nbsp;:</strong> les études directes sur la technique sont encore peu nombreuses et leurs résultats sont mitigés. Une étude de 2025 n’a pas trouvé d’avantage clair aux pauses Pomodoro par rapport aux pauses libres (Smits et al., 2025). Rien ne prouve que 25&nbsp;minutes soit la durée idéale&nbsp;: l’important est de planifier ses pauses. Essaie différentes durées pour voir ce qui te convient.</p>
+      </div>
+    </div>
+    <div data-lang="en" lang="en">
+      <h2>Pomodoro timer</h2>
+      <p class="in-app"><strong>In the app:</strong> pick a project, start the timer and take a short break when it rings. You can adjust the length of each block.</p>
+      <h3>Where it comes from</h3>
+      <p>The Pomodoro Technique was invented in the late 1980s by Francesco Cirillo, then a university student in Italy. He used a tomato-shaped kitchen timer (<em>pomodoro</em> in Italian) to make himself study in short blocks. The classic version: 25 minutes of work, a 5-minute break, and a longer break after four blocks.</p>
+      <h3>What the research shows</h3>
+      <p>Keeping your attention on one task for a long time without stopping makes it gradually drop. One experiment showed that brief mental breaks, even rare ones, prevent this drop (Ariga &amp; Lleras, 2011).</p>
+      <p>A study of 87 university students compared fixed, Pomodoro-style breaks with breaks taken “whenever you feel like it.” Students who managed their own breaks studied in longer blocks and became more tired. Those who followed fixed breaks were in a better mood and finished as much work in less time (Biwer et al., 2023).</p>
+      <div class="limits">
+        <p><strong>Limits:</strong> direct studies of the technique are still few, and their results are mixed. A 2025 study found no clear advantage of Pomodoro breaks over self-chosen breaks (Smits et al., 2025). Nothing shows that 25 minutes is the ideal length: what matters is planning your breaks. Try different lengths to see what works for you.</p>
+      </div>
+    </div>
+    <h3 class="refs-title"><span data-lang="fr">Sources</span><span data-lang="en">Sources</span></h3>
+    <ol class="refs">
+      <li>Cirillo, F. (2018). <em>The Pomodoro Technique: The life-changing time-management system</em>. Currency. <a href="https://www.francescocirillo.com/" target="_blank" rel="noopener">francescocirillo.com</a></li>
+      <li>Ariga, A., &amp; Lleras, A. (2011). Brief and rare mental “breaks” keep you focused: Deactivation and reactivation of task goals preempt vigilance decrements. <em>Cognition, 118</em>(3), 439–443. <a href="https://doi.org/10.1016/j.cognition.2010.12.007" target="_blank" rel="noopener">https://doi.org/10.1016/j.cognition.2010.12.007</a></li>
+      <li>Biwer, F., Wiradhany, W., oude Egbrink, M. G. A., &amp; de Bruin, A. B. H. (2023). Understanding effort regulation: Comparing “Pomodoro” breaks and self-regulated breaks. <em>British Journal of Educational Psychology, 93</em>(S2), 353–367. <a href="https://doi.org/10.1111/bjep.12593" target="_blank" rel="noopener">https://doi.org/10.1111/bjep.12593</a></li>
+      <li>Smits, E. J. C., Wenzel, N., &amp; de Bruin, A. (2025). Investigating the effectiveness of self-regulated, Pomodoro, and Flowtime break-taking techniques among students. <em>Behavioral Sciences, 15</em>(7), 861. <a href="https://doi.org/10.3390/bs15070861" target="_blank" rel="noopener">https://doi.org/10.3390/bs15070861</a></li>
+    </ol>
+  </section>
+
+  <!-- ===================== FOCUS ===================== -->
+  <section class="feature" id="focus">
+    <div data-lang="fr" lang="fr">
+      <h2>Mode focus</h2>
+      <p class="in-app"><strong>Dans l’app&nbsp;:</strong> le mode focus affiche seulement le minuteur et ton projet en plein écran, sans le reste de l’interface.</p>
+      <h3>Ce que la recherche montre</h3>
+      <p>Chaque interruption a un coût. Dans une expérience, des personnes interrompues pendant une tâche compensaient en travaillant plus vite, mais au prix de plus de stress, de frustration et d’effort (Mark et al., 2008). D’autres travaux ont trouvé que les personnes qui font souvent plusieurs choses à la fois avec des écrans ont plus de difficulté à ignorer les distractions (Ophir et al., 2009).</p>
+      <p>Le mode focus enlève ce qui peut attirer ton attention ailleurs pendant un bloc d’étude.</p>
+      <div class="limits">
+        <p><strong>Limites&nbsp;:</strong> l’étude d’Ophir et al. est corrélationnelle&nbsp;: elle ne prouve pas que le multitâche cause ces difficultés. Et l’app ne peut rien contre les notifications de ton téléphone&nbsp;: le mettre hors de portée reste la meilleure option.</p>
+      </div>
+    </div>
+    <div data-lang="en" lang="en">
+      <h2>Focus mode</h2>
+      <p class="in-app"><strong>In the app:</strong> focus mode shows only the timer and your project full screen, without the rest of the interface.</p>
+      <h3>What the research shows</h3>
+      <p>Every interruption has a cost. In one experiment, people who were interrupted during a task made up for it by working faster, but at the price of more stress, frustration and effort (Mark et al., 2008). Other work found that people who often juggle several screens at once have more trouble ignoring distractions (Ophir et al., 2009).</p>
+      <p>Focus mode removes what could pull your attention away during a study block.</p>
+      <div class="limits">
+        <p><strong>Limits:</strong> the Ophir et al. study is correlational: it doesn’t prove that multitasking causes these difficulties. And the app can’t do anything about your phone’s notifications: putting it out of reach is still the best option.</p>
+      </div>
+    </div>
+    <h3 class="refs-title"><span data-lang="fr">Sources</span><span data-lang="en">Sources</span></h3>
+    <ol class="refs">
+      <li>Mark, G., Gudith, D., &amp; Klocke, U. (2008). The cost of interrupted work: More speed and stress. In <em>Proceedings of the SIGCHI Conference on Human Factors in Computing Systems</em> (pp. 107–110). ACM. <a href="https://doi.org/10.1145/1357054.1357072" target="_blank" rel="noopener">https://doi.org/10.1145/1357054.1357072</a></li>
+      <li>Ophir, E., Nass, C., &amp; Wagner, A. D. (2009). Cognitive control in media multitaskers. <em>Proceedings of the National Academy of Sciences, 106</em>(37), 15583–15587. <a href="https://doi.org/10.1073/pnas.0903620106" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.0903620106</a></li>
+    </ol>
+  </section>
+
+  <!-- ===================== TASKS ===================== -->
+  <section class="feature" id="tasks">
+    <div data-lang="fr" lang="fr">
+      <h2>Tâches et sous-tâches</h2>
+      <p class="in-app"><strong>Dans l’app&nbsp;:</strong> chaque projet a ses tâches, que tu peux découper en sous-tâches et réorganiser par glisser-déposer.</p>
+      <h3>Ce que la recherche montre</h3>
+      <p>Un objectif vague («&nbsp;étudier la chimie&nbsp;») est plus difficile à commencer qu’une action précise («&nbsp;faire les exercices 1 à 10 du chapitre 4&nbsp;»). Le psychologue Peter Gollwitzer a montré que formuler un plan concret (quoi, quand, comment) aide à passer à l’action. Une méta-analyse de 94 études a confirmé un effet moyen à fort de ces plans sur l’atteinte des objectifs (Gollwitzer et Sheeran, 2006).</p>
+      <p>Écrire ses tâches libère aussi la tête&nbsp;: des tâches inachevées ont tendance à revenir en pensée et à nuire à la concentration, mais faire un plan précis pour les accomplir réduit cet effet (Masicampo et Baumeister, 2011).</p>
+      <div class="limits">
+        <p><strong>Limites&nbsp;:</strong> une liste ne remplace pas l’action. L’effet vient surtout de sous-tâches précises et réalistes, pas d’une longue liste de tâches vagues.</p>
+      </div>
+    </div>
+    <div data-lang="en" lang="en">
+      <h2>Tasks and subtasks</h2>
+      <p class="in-app"><strong>In the app:</strong> each project has its own tasks, which you can break into subtasks and reorder by drag and drop.</p>
+      <h3>What the research shows</h3>
+      <p>A vague goal (“study chemistry”) is harder to start than a specific action (“do exercises 1 to 10 in chapter 4”). Psychologist Peter Gollwitzer showed that making a concrete plan (what, when, how) helps you get started. A meta-analysis of 94 studies confirmed a medium-to-large effect of these plans on reaching goals (Gollwitzer &amp; Sheeran, 2006).</p>
+      <p>Writing your tasks down also clears your head: unfinished tasks tend to pop back into your thoughts and hurt concentration, but making a specific plan to complete them reduces this effect (Masicampo &amp; Baumeister, 2011).</p>
+      <div class="limits">
+        <p><strong>Limits:</strong> a list doesn’t replace doing the work. The effect comes mostly from specific, realistic subtasks, not from a long list of vague tasks.</p>
+      </div>
+    </div>
+    <h3 class="refs-title"><span data-lang="fr">Sources</span><span data-lang="en">Sources</span></h3>
+    <ol class="refs">
+      <li>Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. <em>American Psychologist, 54</em>(7), 493–503. <a href="https://doi.org/10.1037/0003-066X.54.7.493" target="_blank" rel="noopener">https://doi.org/10.1037/0003-066X.54.7.493</a></li>
+      <li>Gollwitzer, P. M., &amp; Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. <em>Advances in Experimental Social Psychology, 38</em>, 69–119. <a href="https://doi.org/10.1016/S0065-2601(06)38002-1" target="_blank" rel="noopener">https://doi.org/10.1016/S0065-2601(06)38002-1</a></li>
+      <li>Masicampo, E. J., &amp; Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. <em>Journal of Personality and Social Psychology, 101</em>(4), 667–683. <a href="https://doi.org/10.1037/a0024192" target="_blank" rel="noopener">https://doi.org/10.1037/a0024192</a></li>
+    </ol>
+  </section>
+
+  <!-- ===================== DEADLINES ===================== -->
+  <section class="feature" id="deadlines">
+    <div data-lang="fr" lang="fr">
+      <h2>Échéances et planification</h2>
+      <p class="in-app"><strong>Dans l’app&nbsp;:</strong> la liste des échéances montre ce qui s’en vient, et la page Analytique compare le temps que tu avais prévu au temps réellement passé.</p>
+      <h3>Ce que la recherche montre</h3>
+      <p>On sous-estime presque toujours le temps qu’il faut pour finir un travail, même quand on sait que nos travaux précédents ont pris plus de temps que prévu. C’est ce qu’on appelle l’«&nbsp;erreur de planification&nbsp;». Dans les études de Buehler, Griffin et Ross (1994), la majorité des étudiants ont terminé leurs travaux après la date qu’ils avaient eux-mêmes prédite.</p>
+      <p>Voir ses échéances à l’avance et comparer ses prévisions à la réalité aide à commencer plus tôt et à mieux estimer la prochaine fois.</p>
+      <div class="limits">
+        <p><strong>Limites&nbsp;:</strong> savoir que l’erreur de planification existe ne suffit pas à l’éviter. Ce qui aide le plus, c’est de se baser sur le temps que des travaux semblables ont <em>vraiment</em> pris, d’où l’utilité de ton historique.</p>
+      </div>
+    </div>
+    <div data-lang="en" lang="en">
+      <h2>Deadlines and planning</h2>
+      <p class="in-app"><strong>In the app:</strong> the deadline list shows what’s coming up, and the Analytics page compares the time you planned with the time you actually spent.</p>
+      <h3>What the research shows</h3>
+      <p>We almost always underestimate how long it takes to finish a piece of work, even when we know our past assignments took longer than expected. This is called the “planning fallacy.” In the studies by Buehler, Griffin and Ross (1994), most students finished their work after the date they had predicted themselves.</p>
+      <p>Seeing deadlines ahead of time and comparing your estimates with reality helps you start earlier and estimate better next time.</p>
+      <div class="limits">
+        <p><strong>Limits:</strong> knowing about the planning fallacy isn’t enough to avoid it. What helps most is basing your estimate on how long similar work <em>actually</em> took, which is where your history comes in.</p>
+      </div>
+    </div>
+    <h3 class="refs-title"><span data-lang="fr">Sources</span><span data-lang="en">Sources</span></h3>
+    <ol class="refs">
+      <li>Buehler, R., Griffin, D., &amp; Ross, M. (1994). Exploring the “planning fallacy”: Why people underestimate their task completion times. <em>Journal of Personality and Social Psychology, 67</em>(3), 366–381. <a href="https://doi.org/10.1037/0022-3514.67.3.366" target="_blank" rel="noopener">https://doi.org/10.1037/0022-3514.67.3.366</a></li>
+    </ol>
+  </section>
+
+  <!-- ===================== GOALS ===================== -->
+  <section class="feature" id="goals">
+    <div data-lang="fr" lang="fr">
+      <h2>Objectif hebdomadaire</h2>
+      <p class="in-app"><strong>Dans l’app&nbsp;:</strong> fixe un nombre de minutes à atteindre chaque semaine, pour chaque sphère (École, Parascolaire, Personnel), et suis ta progression.</p>
+      <h3>Ce que la recherche montre</h3>
+      <p>Après 35 ans de recherche, les psychologues Edwin Locke et Gary Latham ont conclu que des objectifs précis et stimulants mènent à de meilleures performances qu’un simple «&nbsp;fais de ton mieux&nbsp;» (Locke et Latham, 2002). Ces objectifs fonctionnent mieux quand on reçoit une rétroaction régulière sur ses progrès, ce que fait l’anneau de progression.</p>
+      <div class="limits">
+        <p><strong>Limites&nbsp;:</strong> un objectif trop élevé peut décourager. Commence avec un objectif réaliste et ajuste-le selon tes semaines. Et le temps passé n’est qu’une partie de l’histoire&nbsp;: une heure concentrée vaut plus que deux heures distraites.</p>
+      </div>
+    </div>
+    <div data-lang="en" lang="en">
+      <h2>Weekly goal</h2>
+      <p class="in-app"><strong>In the app:</strong> set a number of minutes to reach each week for each life area (School, Extracurricular, Personal) and follow your progress.</p>
+      <h3>What the research shows</h3>
+      <p>After 35 years of research, psychologists Edwin Locke and Gary Latham concluded that specific, challenging goals lead to better performance than a simple “do your best” (Locke &amp; Latham, 2002). These goals work best when you get regular feedback on your progress, which is what the progress ring gives you.</p>
+      <div class="limits">
+        <p><strong>Limits:</strong> a goal that’s too high can be discouraging. Start with a realistic goal and adjust it to your weeks. And time spent is only part of the story: one focused hour is worth more than two distracted ones.</p>
+      </div>
+    </div>
+    <h3 class="refs-title"><span data-lang="fr">Sources</span><span data-lang="en">Sources</span></h3>
+    <ol class="refs">
+      <li>Locke, E. A., &amp; Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation: A 35-year odyssey. <em>American Psychologist, 57</em>(9), 705–717. <a href="https://doi.org/10.1037/0003-066X.57.9.705" target="_blank" rel="noopener">https://doi.org/10.1037/0003-066X.57.9.705</a></li>
+    </ol>
+  </section>
+
+  <!-- ===================== TRACKING ===================== -->
+  <section class="feature" id="tracking">
+    <div data-lang="fr" lang="fr">
+      <h2>Suivi et analytique</h2>
+      <p class="in-app"><strong>Dans l’app&nbsp;:</strong> l’historique des sessions, le graphique des 7 derniers jours, la carte thermique et la page Analytique te montrent comment tu étudies vraiment.</p>
+      <h3>Ce que la recherche montre</h3>
+      <p>Une méta-analyse regroupant plus de 130 études a montré que suivre ses progrès augmente les chances d’atteindre ses objectifs. L’effet était plus fort quand les progrès étaient notés (et non seulement estimés de mémoire) (Harkin et al., 2016). C’est exactement ce que fait l’app&nbsp;: elle enregistre ton temps pour que tu n’aies pas à le deviner.</p>
+      <div class="limits">
+        <p><strong>Limites&nbsp;:</strong> l’app mesure le temps, pas la qualité de l’apprentissage. Les chiffres sont là pour t’aider à réfléchir à tes habitudes, pas pour te comparer aux autres.</p>
+      </div>
+    </div>
+    <div data-lang="en" lang="en">
+      <h2>Tracking and analytics</h2>
+      <p class="in-app"><strong>In the app:</strong> your session history, the last-7-days chart, the heatmap and the Analytics page show you how you really study.</p>
+      <h3>What the research shows</h3>
+      <p>A meta-analysis of more than 130 studies showed that monitoring your progress increases your chances of reaching your goals. The effect was stronger when progress was recorded (not just estimated from memory) (Harkin et al., 2016). That’s exactly what the app does: it records your time so you don’t have to guess.</p>
+      <div class="limits">
+        <p><strong>Limits:</strong> the app measures time, not the quality of learning. The numbers are there to help you think about your habits, not to compare yourself with others.</p>
+      </div>
+    </div>
+    <h3 class="refs-title"><span data-lang="fr">Sources</span><span data-lang="en">Sources</span></h3>
+    <ol class="refs">
+      <li>Harkin, B., Webb, T. L., Chang, B. P. I., Prestwich, A., Conner, M., Kellar, I., Benn, Y., &amp; Sheeran, P. (2016). Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. <em>Psychological Bulletin, 142</em>(2), 198–229. <a href="https://doi.org/10.1037/bul0000025" target="_blank" rel="noopener">https://doi.org/10.1037/bul0000025</a></li>
+    </ol>
+  </section>
+
+  <!-- ===================== STREAKS ===================== -->
+  <section class="feature" id="streaks">
+    <div data-lang="fr" lang="fr">
+      <h2>Séries</h2>
+      <p class="in-app"><strong>Dans l’app&nbsp;:</strong> ta série actuelle et ta meilleure série comptent les jours consécutifs où tu as étudié.</p>
+      <h3>Ce que la recherche montre</h3>
+      <p>Une habitude se forme en répétant un comportement dans un contexte stable, jusqu’à ce qu’il devienne automatique. Dans une étude qui a suivi 96 personnes, il a fallu en moyenne 66&nbsp;jours pour qu’un nouveau comportement devienne automatique, avec de grandes différences d’une personne à l’autre (de 18 à 254&nbsp;jours) (Lally et al., 2010). Les séries rendent cette répétition visible et motivante.</p>
+      <div class="limits">
+        <p><strong>Bonne nouvelle&nbsp;:</strong> dans cette même étude, manquer une journée n’empêchait pas l’habitude de se former. Si ta série se brise, ce n’est pas grave&nbsp;: recommence le lendemain. Une série ne devrait jamais devenir une source de stress.</p>
+      </div>
+    </div>
+    <div data-lang="en" lang="en">
+      <h2>Streaks</h2>
+      <p class="in-app"><strong>In the app:</strong> your current streak and best streak count the consecutive days you studied.</p>
+      <h3>What the research shows</h3>
+      <p>A habit forms by repeating a behaviour in a stable context until it becomes automatic. In a study that followed 96 people, it took 66 days on average for a new behaviour to become automatic, with big differences from one person to another (from 18 to 254 days) (Lally et al., 2010). Streaks make this repetition visible and motivating.</p>
+      <div class="limits">
+        <p><strong>Good news:</strong> in that same study, missing one day didn’t stop the habit from forming. If your streak breaks, it’s fine: start again the next day. A streak should never become a source of stress.</p>
+      </div>
+    </div>
+    <h3 class="refs-title"><span data-lang="fr">Sources</span><span data-lang="en">Sources</span></h3>
+    <ol class="refs">
+      <li>Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W., &amp; Wardle, J. (2010). How are habits formed: Modelling habit formation in the real world. <em>European Journal of Social Psychology, 40</em>(6), 998–1009. <a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">https://doi.org/10.1002/ejsp.674</a></li>
+    </ol>
+  </section>
+
+  <!-- ===================== SPACING ===================== -->
+  <section class="feature" id="spacing">
+    <div data-lang="fr" lang="fr">
+      <h2>Étudier régulièrement plutôt qu’à la dernière minute</h2>
+      <p class="in-app"><strong>Dans l’app&nbsp;:</strong> la carte thermique des 30 derniers jours montre d’un coup d’œil si ton étude est répartie dans le temps ou concentrée juste avant les examens.</p>
+      <h3>Ce que la recherche montre</h3>
+      <p>Répartir son étude sur plusieurs jours, plutôt que tout faire la veille, est l’une des stratégies d’apprentissage les mieux appuyées par la recherche. Une synthèse de centaines d’expériences a montré qu’on retient mieux à long terme quand l’étude est espacée (Cepeda et al., 2006). Dans une revue des techniques d’étude les plus courantes, la pratique espacée fait partie des deux seules jugées d’«&nbsp;utilité élevée&nbsp;», avec le fait de se tester soi-même (Dunlosky et al., 2013).</p>
+      <div class="limits">
+        <p><strong>Limites&nbsp;:</strong> l’app voit <em>quand</em> tu étudies, pas <em>comment</em>. Pour en tirer le maximum, combine l’étude espacée avec des exercices et des questions pour te tester, plutôt que de seulement relire tes notes.</p>
+      </div>
+      <p>Pour en savoir plus de façon accessible&nbsp;: <a href="https://www.learningscientists.org/" target="_blank" rel="noopener">The Learning Scientists</a> (en anglais), un site créé par des chercheuses en psychologie cognitive.</p>
+    </div>
+    <div data-lang="en" lang="en">
+      <h2>Studying regularly instead of last minute</h2>
+      <p class="in-app"><strong>In the app:</strong> the 30-day heatmap shows at a glance whether your studying is spread out or packed right before exams.</p>
+      <h3>What the research shows</h3>
+      <p>Spreading your studying over several days, instead of doing it all the night before, is one of the best-supported learning strategies in research. A synthesis of hundreds of experiments showed that people remember better in the long run when study is spaced out (Cepeda et al., 2006). In a review of the most common study techniques, spaced practice was one of only two rated “high utility,” along with testing yourself (Dunlosky et al., 2013).</p>
+      <div class="limits">
+        <p><strong>Limits:</strong> the app sees <em>when</em> you study, not <em>how</em>. To get the most out of it, combine spaced studying with exercises and practice questions instead of just rereading your notes.</p>
+      </div>
+      <p>For an accessible introduction: <a href="https://www.learningscientists.org/" target="_blank" rel="noopener">The Learning Scientists</a>, a site created by cognitive psychology researchers.</p>
+    </div>
+    <h3 class="refs-title"><span data-lang="fr">Sources</span><span data-lang="en">Sources</span></h3>
+    <ol class="refs">
+      <li>Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <em>Psychological Bulletin, 132</em>(3), 354–380. <a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener">https://doi.org/10.1037/0033-2909.132.3.354</a></li>
+      <li>Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., &amp; Willingham, D. T. (2013). Improving students’ learning with effective learning techniques: Promising directions from cognitive and educational psychology. <em>Psychological Science in the Public Interest, 14</em>(1), 4–58. <a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener">https://doi.org/10.1177/1529100612453266</a></li>
+    </ol>
+  </section>
+
+  <!-- ===================== NOTE ===================== -->
+  <section class="feature" id="method">
+    <div data-lang="fr" lang="fr">
+      <h2>Comment les sources ont été choisies</h2>
+      <p>Les sources citées sont des articles révisés par des pairs, publiés dans des revues scientifiques, ou l’ouvrage original de l’auteur de la technique. Chaque lien mène à l’article original (lien DOI). Certains articles sont en accès libre, d’autres demandent un abonnement&nbsp;; la bibliothèque du Collège peut t’aider à y accéder.</p>
+      <p>Cette page présente aussi les limites de chaque idée, parce qu’aucune technique ne fonctionne de la même façon pour tout le monde. Si tu as de la difficulté à t’organiser ou à étudier, les services d’aide à la réussite du Collège sont là pour toi.</p>
+    </div>
+    <div data-lang="en" lang="en">
+      <h2>How the sources were chosen</h2>
+      <p>The sources cited are peer-reviewed articles published in scientific journals, or the original book by the technique’s creator. Each link leads to the original article (DOI link). Some articles are open access, others require a subscription; the Collège library can help you access them.</p>
+      <p>This page also presents the limits of each idea, because no technique works the same way for everyone. If you’re having trouble getting organized or studying, the Collège’s academic success services are there for you.</p>
+    </div>
+  </section>
+
+  <footer class="legal-footer">
+    <p><span data-lang="fr">Cégep Tracker, un projet étudiant du Collège Jean-de-Brébeuf.</span><span data-lang="en">Cégep Tracker, a student project at Collège Jean-de-Brébeuf.</span> <a href="#" data-fill="email"></a></p>
+  </footer>
+
+</main>
+
+<script src="./assets/legal.js"></script>
+</body>
+</html>
