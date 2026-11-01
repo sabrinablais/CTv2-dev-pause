@@ -245,6 +245,16 @@
         </div>
         <p class="helper-text" data-i18n="data_helper">Your projects, tasks, settings, and study history are automatically saved to your account.</p>
       </section>
+      <section class="sidebar-card" id="aboutCard">
+        <div class="section-head compact">
+          <div>
+            <p class="eyebrow" data-i18n="about_eyebrow">About</p>
+            <h2 data-i18n="about_heading">Why it works</h2>
+          </div>
+        </div>
+        <p class="helper-text" data-i18n="about_body">Where each feature comes from and what research says about it, with sources.</p>
+        <a class="btn btn-secondary" href="about.html" data-about="" target="_blank" rel="noopener" data-i18n="about_link">About &amp; the science</a>
+      </section>
       <section class="sidebar-card" id="privacyCard">
         <div class="section-head compact">
           <div>
@@ -289,7 +299,7 @@
           <div class="section-head">
             <div>
               <p class="eyebrow" data-i18n="timer_eyebrow">Timer</p>
-              <h2 id="activeProjectTitle" data-i18n="timer_noProject">No project selected</h2>
+              <div class="head-title"><h2 id="activeProjectTitle" data-i18n="timer_noProject">No project selected</h2><a class="info-link" href="about.html#pomodoro" data-about="pomodoro" target="_blank" rel="noopener" aria-label="Learn more" data-i18n-aria="about_infoAria">?</a></div>
             </div>
             <span class="chip" id="modeChip" data-i18n="timer_focusMode">Focus mode</span>
             <button class="icon-btn" id="focusModeBtn" type="button" data-i18n-aria="timer_focusModeAria" aria-label="Enter focus mode">
@@ -386,7 +396,7 @@
           <div class="section-head compact">
             <div>
               <p class="eyebrow" data-i18n="consistency_eyebrow">Consistency</p>
-              <h2 data-i18n="consistency_heading">Heatmap & streaks</h2>
+              <div class="head-title"><h2 data-i18n="consistency_heading">Heatmap & streaks</h2><a class="info-link" href="about.html#streaks" data-about="streaks" target="_blank" rel="noopener" aria-label="Learn more" data-i18n-aria="about_infoAria">?</a></div>
             </div>
           </div>
           <div class="streak-grid">
@@ -411,7 +421,7 @@
           <div class="section-head compact">
             <div>
               <p class="eyebrow" data-i18n="goal_eyebrow">Weekly goal</p>
-              <h2 data-i18n="goal_heading">Set a target</h2>
+              <div class="head-title"><h2 data-i18n="goal_heading">Set a target</h2><a class="info-link" href="about.html#goals" data-about="goals" target="_blank" rel="noopener" aria-label="Learn more" data-i18n-aria="about_infoAria">?</a></div>
             </div>
           </div>
           <form id="goalForm" class="goal-form">
@@ -441,7 +451,7 @@
           <div class="section-head compact">
             <div>
               <p class="eyebrow" data-i18n="tasks_eyebrow">Tasks</p>
-              <h2 data-i18n="tasks_heading">Project task board</h2>
+              <div class="head-title"><h2 data-i18n="tasks_heading">Project task board</h2><a class="info-link" href="about.html#tasks" data-about="tasks" target="_blank" rel="noopener" aria-label="Learn more" data-i18n-aria="about_infoAria">?</a></div>
             </div>
           </div>
 
@@ -474,7 +484,7 @@
           <div class="section-head compact">
             <div>
               <p class="eyebrow" data-i18n="deadlines_eyebrow">Deadlines</p>
-              <h2 data-i18n="deadlines_heading">Coming up next</h2>
+              <div class="head-title"><h2 data-i18n="deadlines_heading">Coming up next</h2><a class="info-link" href="about.html#deadlines" data-about="deadlines" target="_blank" rel="noopener" aria-label="Learn more" data-i18n-aria="about_infoAria">?</a></div>
             </div>
           </div>
           <div id="deadlineList" class="deadline-list"></div>
@@ -497,7 +507,7 @@
           <div class="section-head compact">
             <div>
               <p class="eyebrow" data-i18n="weekly_eyebrow">Weekly view</p>
-              <h2 data-i18n="weekly_heading">Last 7 days</h2>
+              <div class="head-title"><h2 data-i18n="weekly_heading">Last 7 days</h2><a class="info-link" href="about.html#tracking" data-about="tracking" target="_blank" rel="noopener" aria-label="Learn more" data-i18n-aria="about_infoAria">?</a></div>
             </div>
           </div>
           <div id="weeklyChart" class="weekly-chart"></div>
