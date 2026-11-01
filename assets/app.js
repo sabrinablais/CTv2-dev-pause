@@ -7,7 +7,7 @@ function getInitialLanguage() {
     const saved = localStorage.getItem('ct_lang');
     if (saved === 'fr' || saved === 'en') return saved;
   } catch (e) { /* localStorage unavailable — fall back to default */ }
-  return 'en';
+  return 'fr'; // Québec: French is the default when nothing was chosen
 }
 
 const I18N = {
@@ -797,7 +797,7 @@ const AUTH_QUOTES_BY_LANG = {
 };
 
 function t(key, vars) {
-  const lang = (state && state.settings && state.settings.language) || 'en';
+  const lang = (state && state.settings && state.settings.language) || 'fr';
   const dict = I18N[lang] || I18N.en;
   const sphere = typeof currentRoute !== 'undefined' && currentRoute !== 'dashboard' ? SPHERE_OVERRIDES[currentRoute] : null;
   let text = (sphere && sphere[lang] && sphere[lang][key]) ?? (sphere && sphere.en && sphere.en[key]) ?? dict[key] ?? I18N.en[key] ?? key;
@@ -881,7 +881,7 @@ let activeStateKey = 'guest:local';
 const IS_STAGING =
   location.hostname === 'localhost' ||
   location.hostname === '127.0.0.1' ||
-  location.pathname.startsWith('/CTv2-dev');
+  location.pathname.toLowerCase().startsWith('/ctv2-dev'); // case-insensitive: /CTv2-dev, /ctv2-dev…
 
 // OFFICIAL project: do not change.
 const firebaseConfigProd = {
