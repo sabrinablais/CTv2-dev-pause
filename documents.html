@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cégep Tracker - Documents</title>
+<meta name="description" content="Le dossier de présentation, le guide d'utilisation et la vidéo de Cégep Tracker.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e2120; --bg2:#173330; --mint:#dff1ec; --teal:#01696f; --teal2:#3e7169;
+    --text:#dff1ec; --muted:#8fc7bc; --card:#f5f8f6; --ink:#173330; --ink2:#55645f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Satoshi",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:40px 22px 64px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:36px}
+  header img{width:40px;height:40px;border-radius:10px}
+  header span{font-weight:700;font-size:18px}
+  h1{font-weight:900;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+  .lead{color:var(--muted);font-size:17px;margin:0 0 32px;max-width:560px}
+  video{width:100%;border-radius:16px;background:#000;display:block;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  .caption{color:var(--muted);font-size:14px;margin:10px 2px 40px}
+  .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .doc{background:var(--card);color:var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+    text-decoration:none;transition:transform .15s ease}
+  .doc:hover{transform:translateY(-3px)}
+  .doc img{width:100%;aspect-ratio:612/792;object-fit:cover;object-position:top;display:block;background:var(--bg2)}
+  .doc .body{padding:16px 18px 18px}
+  .doc h2{font-size:18px;margin:0 0 4px;font-weight:700}
+  .doc p{margin:0 0 14px;color:var(--ink2);font-size:14px}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none}
+  .btn.primary{background:var(--teal);color:#fff}
+  .btn.ghost{border:1.5px solid var(--teal);color:var(--teal)}
+  .app{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    background:var(--bg2);border-radius:16px;padding:18px 20px}
+  .app strong{display:block;font-size:17px}
+  .app span{color:var(--muted);font-size:14px}
+  .app .btn{background:var(--mint);color:var(--ink)}
+  footer{margin-top:36px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="">
+    <span>Cégep Tracker</span>
+  </header>
+
+  <h1>Documents</h1>
+  <p class="lead">La vidéo, le dossier de présentation et le guide d'utilisation de Cégep Tracker, au même endroit.</p>
+
+  <video controls playsinline preload="metadata" poster="affiche.jpg">
+    <source src="demo.mp4" type="video/mp4">
+  </video>
+  <p class="caption">Un aperçu de l'application en 1 min 30.</p>
+
+  <div class="docs">
+    <a class="doc" href="guide.pdf" target="_blank" rel="noopener">
+      <img src="apercu-guide.png" alt="Couverture du guide d'utilisation">
+      <div class="body">
+        <h2>Guide d'utilisation</h2>
+        <p>Comment créer un compte, organiser ses projets, utiliser le minuteur et suivre ses progrès.</p>
+        <div class="btns"><span class="btn primary">Ouvrir le PDF</span></div>
+      </div>
+    </a>
+    <a class="doc" href="dossier.pdf" target="_blank" rel="noopener">
+      <img src="apercu-dossier.png" alt="Couverture du dossier de présentation">
+      <div class="body">
+        <h2>Dossier de présentation</h2>
+        <p>L'histoire de l'application, ses fonctionnalités, ses calculs et les études sur lesquelles elle s'appuie.</p>
+        <div class="btns"><span class="btn primary">Ouvrir le PDF</span></div>
+      </div>
+    </a>
+  </div>
+
+  <div class="app">
+    <div><strong>Prêt à essayer?</strong><span>Gratuit, dans ton navigateur.</span></div>
+    <a class="btn" href="./">Ouvrir l'app</a>
+  </div>
+
+  <footer>Conçu par Sabrina Blais · <a href="mailto:cegep.tracker@gmail.com">cegep.tracker@gmail.com</a> · <a href="https://www.instagram.com/cegeptracker/">@cegeptracker</a></footer>
+</div>
+</body>
+</html>
