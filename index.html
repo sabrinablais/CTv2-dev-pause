@@ -9,7 +9,7 @@
   <title>Cégep Tracker</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=pause-9" />
+  <link rel="stylesheet" href="./assets/styles.css?v=pause-10" />
   <style>
     [hidden] { display: none !important; }
     .password-field { position: relative; }
@@ -604,10 +604,11 @@
         <li data-i18n="pause_how_streak">Streaks: paused days are frozen. Your streak neither grows nor breaks until you resume.</li>
         <li data-i18n="pause_how_goal">Weekly goal: a week with a paused day doesn’t count toward your goal, missed or reached.</li>
         <li data-i18n="pause_how_stats">Stats: paused days, and weeks with a paused day, are left out of your averages, trend and forecast.</li>
-        <li data-i18n="pause_how_study">Sessions during the pause are still saved: they show in your history, today’s minutes and the charts, but they don’t change your streak or stats.</li>
+        <li data-i18n="pause_how_study">Sessions you start during the pause are saved (history, today’s minutes, charts) but never count toward your streak or stats.</li>
+        <li data-i18n="pause_how_startDay">The day you turn on the pause: sessions done before, or already running when you paused, still count. Sessions started after don’t.</li>
         <li data-i18n="pause_how_resume">Resume whenever you want: tracking starts again that same day, and your paused days stay left out.</li>
       </ul>
-      <p class="pause-data-note" data-i18n="pause_dataNote">Only the start and end dates of your pause are saved.</p>
+      <p class="pause-data-note" data-i18n="pause_dataNote">Only the start and end dates of your pause are saved, plus a “during pause” mark on sessions started while paused.</p>
       <div class="confirm-actions">
         <button class="btn btn-secondary" type="submit" value="close" data-i18n="pause_close">Close</button>
         <button class="btn btn-primary" id="pauseToggleBtn" type="button" aria-pressed="false">Pause my progress</button>
@@ -620,7 +621,7 @@
     <form method="dialog">
       <p class="eyebrow pause-warn-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke-linecap="round"/></svg><span data-i18n="pauseStart_eyebrow">Pause is on</span></p>
       <h2 id="pauseStartTitle" data-i18n="pauseStart_title">Your progress is paused</h2>
-      <p id="pauseStartMessage" data-i18n="pauseStart_message">This session will be saved in your history, but it won’t count toward your streak, weekly goal or stats while the pause is on.</p>
+      <p id="pauseStartMessage" data-i18n="pauseStart_message">This session will be saved in your history, but it will never count toward your streak, weekly goal or stats, even if you resume later.</p>
       <div class="confirm-actions">
         <button class="btn btn-secondary" type="submit" value="cancel" data-i18n="pauseStart_cancel">Cancel</button>
         <button class="btn btn-secondary" type="submit" value="resume" data-i18n="pauseStart_resume">Resume progress and start</button>
@@ -632,7 +633,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
-  <script src="./assets/analytics.js?v=pause-9" defer></script>
-  <script src="./assets/app.js?v=pause-9" defer></script>
+  <script src="./assets/analytics.js?v=pause-10" defer></script>
+  <script src="./assets/app.js?v=pause-10" defer></script>
 </body>
 </html>

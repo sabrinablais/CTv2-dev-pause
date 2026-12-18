@@ -16,6 +16,9 @@
  *    grows nor breaks a streak, and never moves an average), and a week that
  *    touches a paused day is removed from every week-level series (goal
  *    attainment, trend, forecast, planned vs actual).
+ *    Exception, the day the pause was turned on: if it has study that counts,
+ *    it stays in (study done before pausing is not lost). Sessions STARTED
+ *    during a pause carry `inPause: true` and never count in any statistic.
  */
 (function (root) {
   'use strict';
@@ -153,6 +156,7 @@
   function sessionDayMap(sessions) {
     const map = new Map();
     for (const s of sessions) {
+      if (s.inPause) continue; // started during a pause: saved, but never counted in stats
       const when = new Date(s.completedAt);
       if (Number.isNaN(when.getTime())) continue;
       const k = dayKey(when);
@@ -203,19 +207,24 @@
   // ---------- pause ("Pause my progress") ----------
   // `pauses` is a list of { start: 'YYYY-MM-DD', end: 'YYYY-MM-DD' | null }.
   // end === null means the pause is still on, so it runs through `today`.
-  // Returns a function telling whether a given date falls inside any pause.
+  // Returns a function telling whether a given date falls inside any pause,
+  // with .isStart(date) telling whether it is the day a pause was turned on.
   function pauseChecker(pauses, today) {
     const todayKey = dayKey(today);
     const list = (Array.isArray(pauses) ? pauses : [])
       .filter((p) => p && typeof p.start === 'string')
       .map((p) => ({ start: p.start, end: typeof p.end === 'string' ? p.end : todayKey }));
     // Keys are zero-padded 'YYYY-MM-DD', so string order is date order.
-    return (date) => { const k = dayKey(date); return list.some((p) => k >= p.start && k <= p.end); };
+    const isPaused = (date) => { const k = dayKey(date); return list.some((p) => k >= p.start && k <= p.end); };
+    isPaused.isStart = (date) => { const k = dayKey(date); return list.some((p) => k === p.start); };
+    return isPaused;
   }
 
-  // Strict freeze: remove every paused day, even one with study, so the pause changes nothing.
+  // Strict freeze: remove every paused day so the pause changes nothing. The only day kept is
+  // the pause's start day when it has counted study (done before, or running when, the pause began;
+  // sessions started during the pause are already left out by sessionDayMap).
   function dropPausedDays(daily, isPaused) {
-    return daily.filter((d) => !isPaused(d.date));
+    return daily.filter((d) => !isPaused(d.date) || (d.minutes > 0 && isPaused.isStart && isPaused.isStart(d.date)));
   }
 
   // Remove weeks that contain at least one paused day.

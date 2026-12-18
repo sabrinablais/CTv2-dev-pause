@@ -367,17 +367,18 @@ const I18N = {
     pause_how_streak: 'Streaks: paused days are frozen. Your streak neither grows nor breaks until you resume.',
     pause_how_goal: 'Weekly goal: a week with a paused day doesn\u2019t count toward your goal, missed or reached.',
     pause_how_stats: 'Stats: paused days, and weeks with a paused day, are left out of your averages, trend and forecast.',
-    pause_how_study: 'Sessions during the pause are still saved: they show in your history, today\u2019s minutes and the charts, but they don\u2019t change your streak or stats.',
+    pause_how_study: 'Sessions you start during the pause are saved (history, today\u2019s minutes, charts) but never count toward your streak or stats.',
+    pause_how_startDay: 'The day you turn on the pause: sessions done before, or already running when you paused, still count. Sessions started after don\u2019t.',
     pause_how_resume: 'Resume whenever you want: tracking starts again that same day, and your paused days stay left out.',
     pause_close: 'Close',
     // Warning when a new study session starts during the pause
     pauseStart_eyebrow: 'Pause is on',
     pauseStart_title: 'Your progress is paused',
-    pauseStart_message: 'This session will be saved in your history, but it won\u2019t count toward your streak, weekly goal or stats while the pause is on.',
+    pauseStart_message: 'This session will be saved in your history, but it will never count toward your streak, weekly goal or stats, even if you resume later.',
     pauseStart_start: 'Start anyway',
     pauseStart_resume: 'Resume progress and start',
     pauseStart_cancel: 'Cancel',
-    pause_dataNote: 'Only the start and end dates of your pause are saved.',
+    pause_dataNote: 'Only the start and end dates of your pause are saved, plus a \u201cduring pause\u201d mark on sessions started while paused.',
     pause_statusOn: 'On',
     pause_statusOff: 'Off',
     pause_since: 'Paused from {date}: your streaks, weekly goal and stats are frozen until you resume.',
@@ -747,17 +748,18 @@ const I18N = {
     pause_how_streak: 'S\u00e9ries\u00a0: les jours de pause sont gel\u00e9s. Ta s\u00e9rie ne monte pas et ne se brise pas jusqu\u2019\u00e0 ta reprise.',
     pause_how_goal: 'Objectif hebdomadaire\u00a0: une semaine qui contient un jour de pause ne compte pas dans ton objectif, ni manqu\u00e9 ni atteint.',
     pause_how_stats: 'Statistiques\u00a0: les jours de pause et les semaines qui contiennent un jour de pause sont exclus de tes moyennes, de ta tendance et de ta pr\u00e9vision.',
-    pause_how_study: 'Tes sessions pendant la pause sont quand m\u00eame enregistr\u00e9es\u00a0: elles apparaissent dans ton historique, tes minutes du jour et les graphiques, mais ne changent ni ta s\u00e9rie ni tes statistiques.',
+    pause_how_study: 'Les sessions que tu commences pendant la pause sont enregistr\u00e9es (historique, minutes du jour, graphiques), mais ne comptent jamais dans ta s\u00e9rie ni tes statistiques.',
+    pause_how_startDay: 'Le jour o\u00f9 tu actives la pause\u00a0: les sessions faites avant, ou d\u00e9j\u00e0 en cours au moment de la pause, comptent quand m\u00eame. Celles commenc\u00e9es apr\u00e8s, non.',
     pause_how_resume: 'Reprends quand tu veux\u00a0: le suivi recommence le jour m\u00eame, et tes jours de pause restent exclus.',
     pause_close: 'Fermer',
     // Avertissement quand une nouvelle session d'étude commence pendant la pause
     pauseStart_eyebrow: 'Pause activ\u00e9e',
     pauseStart_title: 'Ta progression est en pause',
-    pauseStart_message: 'Cette session sera enregistr\u00e9e dans ton historique, mais elle ne comptera pas dans ta s\u00e9rie, ton objectif hebdomadaire ni tes statistiques tant que la pause est activ\u00e9e.',
+    pauseStart_message: 'Cette session sera enregistr\u00e9e dans ton historique, mais elle ne comptera jamais dans ta s\u00e9rie, ton objectif hebdomadaire ni tes statistiques, m\u00eame si tu reprends ta progression plus tard.',
     pauseStart_start: 'Commencer quand m\u00eame',
     pauseStart_resume: 'Reprendre ma progression et commencer',
     pauseStart_cancel: 'Annuler',
-    pause_dataNote: 'Seules les dates de d\u00e9but et de fin de ta pause sont enregistr\u00e9es.',
+    pause_dataNote: 'Seules les dates de d\u00e9but et de fin de ta pause sont enregistr\u00e9es, ainsi qu\u2019une marque \u00ab\u00a0pendant la pause\u00a0\u00bb sur les sessions commenc\u00e9es en pause.',
     pause_statusOn: 'Activ\u00e9e',
     pause_statusOff: 'D\u00e9sactiv\u00e9e',
     pause_since: 'En pause \u00e0 partir du {date}\u00a0: tes s\u00e9ries, ton objectif hebdomadaire et tes statistiques sont gel\u00e9s jusqu\u2019\u00e0 ta reprise.',
@@ -1158,7 +1160,8 @@ function createDefaultState() {
       remainingSeconds: 1500,
       startedAt: null,
       expectedEndAt: null,
-      creditedMinutes: 0
+      creditedMinutes: 0,
+      startedInPause: false // Pause my progress: this focus session began while a pause was on
     }
   };
 }
@@ -2432,6 +2435,8 @@ els.emailSignUpBtn?.addEventListener(
         // first await), so the timer can start now; the persistState() below saves both changes.
         if (choice === 'resume' && getActivePause()) togglePause().catch((error) => console.error('Resume failed:', error));
       }
+      // A NEW focus session remembers whether it began during a pause (after "resume", it didn't).
+      if (!state.timer.isBreak && !isSessionInProgress()) state.timer.startedInPause = Boolean(getActivePause());
       ensureAudioContext();
       state.timer.isRunning = true;
       state.timer.startedAt = Date.now();
@@ -2548,7 +2553,7 @@ function sanitizeTask(task) {
 
 function sanitizeSession(session) {
   if (!session || typeof session !== 'object' || !Number.isFinite(Number(session.minutes))) return null;
-  return { id: typeof session.id === 'string' ? session.id : crypto.randomUUID(), projectId: typeof session.projectId === 'string' ? session.projectId : null, projectName: typeof session.projectName === 'string' ? session.projectName : 'Unknown project', color: typeof session.color === 'string' ? session.color : '#01696f', minutes: Number(session.minutes), completedAt: typeof session.completedAt === 'string' ? session.completedAt : new Date().toISOString() };
+  return { id: typeof session.id === 'string' ? session.id : crypto.randomUUID(), projectId: typeof session.projectId === 'string' ? session.projectId : null, projectName: typeof session.projectName === 'string' ? session.projectName : 'Unknown project', color: typeof session.color === 'string' ? session.color : '#01696f', minutes: Number(session.minutes), completedAt: typeof session.completedAt === 'string' ? session.completedAt : new Date().toISOString(), ...(session.inPause === true ? { inPause: true } : {}) };
 }
 
 function setTimerSettings(focusMinutes, breakMinutes) {
@@ -3072,7 +3077,7 @@ async function completeCurrentBlock() {
     const activeProject = getActiveProject();
     // Part of this session may already have been credited to a previous subject.
     const minutes = Math.max(0, state.settings.focusMinutes - (Number(state.timer.creditedMinutes) || 0));
-    if (activeProject && minutes > 0) state.sessions.push({ id: crypto.randomUUID(), projectId: activeProject.id, projectName: activeProject.name, color: activeProject.color, minutes, completedAt: new Date().toISOString() });
+    if (activeProject && minutes > 0) state.sessions.push({ id: crypto.randomUUID(), projectId: activeProject.id, projectName: activeProject.name, color: activeProject.color, minutes, completedAt: new Date().toISOString(), ...pauseMark() });
     resetSessionCredit(); syncViewToTimer();
     state.timer.isBreak = true; state.timer.remainingSeconds = state.settings.breakMinutes * 60;
   } else { state.timer.isBreak = false; state.timer.remainingSeconds = state.settings.focusMinutes * 60; }
@@ -3161,7 +3166,7 @@ async function switchTimerToViewedProject() {
   // Recompute: the timer kept running while the dialog was open.
   const credit = pendingNow();
   if (credit > 0) {
-    state.sessions.push({ id: crypto.randomUUID(), projectId: from.id, projectName: from.name, color: from.color, minutes: credit, completedAt: new Date().toISOString() });
+    state.sessions.push({ id: crypto.randomUUID(), projectId: from.id, projectName: from.name, color: from.color, minutes: credit, completedAt: new Date().toISOString(), ...pauseMark() });
     state.timer.creditedMinutes = (Number(state.timer.creditedMinutes) || 0) + credit;
   }
   state.timer.activeProjectId = to.id;
@@ -3184,9 +3189,10 @@ function getDailyTotals(daysBack, sessions = state.sessions) {
 function getStreaks(sessions = state.sessions) {
   // Pause my progress (strict freeze): paused days are removed, so they never grow or break a streak.
   // Today with no study yet doesn't break the streak: the day isn't over, so we count up to yesterday.
-  const days = getDailyTotals(365, sessions);
+  const days = getDailyTotals(365, sessions.filter((session) => !session.inPause)); // sessions started during a pause never count
   if (days.length && days[days.length - 1].total === 0) days.pop();
-  const daily = days.filter((day) => !isDayPaused(day.date)).map((day) => day.total > 0 ? 1 : 0);
+  // The day the pause was turned on stays in when it has counted study (done before pausing).
+  const daily = days.filter((day) => !isDayPaused(day.date) || (day.total > 0 && isPauseStartDay(day.date))).map((day) => day.total > 0 ? 1 : 0);
   let best = 0, current = 0, running = 0;
   for (const value of daily) { running = value ? running + 1 : 0; if (running > best) best = running; }
   for (let i = daily.length - 1; i >= 0; i--) { if (daily[i]) current++; else break; }
@@ -3205,7 +3211,9 @@ function getThisWeekMinutes(sessions = state.sessions) {
 //   - STRICT FREEZE: a paused day never grows or breaks a streak, even if you studied,
 //   - a week that contains a paused day doesn't count toward the weekly goal (missed or reached),
 //   - analytics (assets/analytics.js) leave those days/weeks out of averages.
-// Sessions done during a pause are still saved and still show in history, today's minutes and charts.
+// Sessions STARTED during a pause are saved with { inPause: true }: they show in history, today's
+// minutes and charts, but never count. On the day the pause is turned on, study done before
+// (or a session already running) still counts: that day is kept when it has such study.
 // Loi 25 (data minimisation): we only store the start and end DATE of each
 // pause, as local 'YYYY-MM-DD' strings in state.settings.pausePeriods:
 //   [{ start: '2026-12-18', end: null }]   end === null -> pause is still on.
@@ -3237,6 +3245,10 @@ function isDayPaused(date) {
   const key = localDayKey(date), today = localDayKey(new Date());
   return getPausePeriods().some((p) => key >= p.start && key <= (p.end || today));
 }
+// The day a pause was turned on: study done before pausing (or a session already running) still counts.
+function isPauseStartDay(date) { const key = localDayKey(date); return getPausePeriods().some((p) => p.start === key); }
+// Mark added to a saved session that was started while a pause was on: it never counts in streaks/stats.
+function pauseMark() { return state.timer.startedInPause ? { inPause: true } : {}; }
 // True if any day from this Monday up to today is paused (same week as getThisWeekMinutes).
 function currentWeekTouchesPause() {
   const day = new Date(); day.setHours(0, 0, 0, 0);
@@ -3255,13 +3267,11 @@ async function togglePause() {
   if (!active) {
     const last = periods[periods.length - 1];
     // Pausing again the day after resuming simply continues the previous pause.
-    // Already studied today? The pause starts tomorrow so today's work still counts.
-    const studiedToday = state.sessions.some((session) => isToday(session.completedAt));
+    // The pause starts today; study done before this click still counts (see isPauseStartDay).
     if (last && last.end && last.end >= yesterday) last.end = null;
-    else periods.push({ start: studiedToday ? localDayKeyOffset(1) : today, end: null });
+    else periods.push({ start: today, end: null });
   } else {
-    // Today counts again; the pause ends yesterday. Paused and resumed the same day (or before a
-    // pause that starts tomorrow even began): nothing to keep.
+    // Today counts again; the pause ends yesterday. Paused and resumed the same day: nothing to keep.
     if (active.start >= today) periods.pop();
     else active.end = yesterday;
   }
