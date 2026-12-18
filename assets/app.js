@@ -364,25 +364,25 @@ const I18N = {
     pause_offDetail: 'The pause is off. Your progress is tracked as usual.',
     pause_how_heading: 'How it works',
     pause_how_who: 'For the term break: once your final exams are over, you can rest without losing your progress.',
-    pause_how_streak: 'Streaks: a paused day without studying is skipped, so your streak doesn\u2019t break.',
-    pause_how_goal: 'Weekly goal: a week with a paused day never counts as a missed goal.',
-    pause_how_stats: 'Stats: paused days without studying, and weeks with a paused day, are left out of your averages, trend and forecast.',
-    pause_how_study: 'Studying still counts: a session done during the pause is added as usual.',
+    pause_how_streak: 'Streaks: paused days are frozen. Your streak neither grows nor breaks until you resume.',
+    pause_how_goal: 'Weekly goal: a week with a paused day doesn\u2019t count toward your goal, missed or reached.',
+    pause_how_stats: 'Stats: paused days, and weeks with a paused day, are left out of your averages, trend and forecast.',
+    pause_how_study: 'Sessions during the pause are still saved: they show in your history, today\u2019s minutes and the charts, but they don\u2019t change your streak or stats.',
     pause_how_resume: 'Resume whenever you want: tracking starts again that same day, and your paused days stay left out.',
     pause_close: 'Close',
     pause_dataNote: 'Only the start and end dates of your pause are saved.',
     pause_statusOn: 'On',
     pause_statusOff: 'Off',
-    pause_since: 'Paused since {date}: your streaks and weekly goal are on hold until you resume.',
+    pause_since: 'Paused from {date}: your streaks, weekly goal and stats are frozen until you resume.',
     pause_last: 'Last pause: {start} to {end}',
     pause_lastDay: 'Last pause: {start}',
     pause_start: 'Pause my progress',
     pause_resume: 'Resume',
     pause_chip: 'Paused',
     pause_goalPaused: 'Paused week',
-    pause_goalPausedMsg: 'This week has paused days, so it won\u2019t count as a missed goal.',
+    pause_goalPausedMsg: 'This week has paused days, so it won\u2019t count toward your goal, missed or reached.',
     pause_dayTitle: 'paused',
-    pause_anNote: 'Paused days without studying ({days}) and weeks that include a paused day ({weeks}) are left out of these statistics.'
+    pause_anNote: 'Paused days ({days}) and weeks that include a paused day ({weeks}) are left out of these statistics.'
   },
   fr: {
     skipToContent: 'Passer au contenu',
@@ -737,25 +737,25 @@ const I18N = {
     pause_offDetail: 'La pause est d\u00e9sactiv\u00e9e. Ta progression est suivie normalement.',
     pause_how_heading: 'Comment \u00e7a marche',
     pause_how_who: 'Pour la fin de session\u00a0: une fois tes examens finaux termin\u00e9s, tu peux te reposer sans perdre ta progression.',
-    pause_how_streak: 'S\u00e9ries\u00a0: un jour de pause sans \u00e9tude est ignor\u00e9, donc ta s\u00e9rie ne se brise pas.',
-    pause_how_goal: 'Objectif hebdomadaire\u00a0: une semaine qui contient un jour de pause ne compte jamais comme un objectif manqu\u00e9.',
-    pause_how_stats: 'Statistiques\u00a0: les jours de pause sans \u00e9tude et les semaines qui contiennent un jour de pause sont exclus de tes moyennes, de ta tendance et de ta pr\u00e9vision.',
-    pause_how_study: 'L\u2019\u00e9tude compte quand m\u00eame\u00a0: une session faite pendant la pause est ajout\u00e9e comme d\u2019habitude.',
+    pause_how_streak: 'S\u00e9ries\u00a0: les jours de pause sont gel\u00e9s. Ta s\u00e9rie ne monte pas et ne se brise pas jusqu\u2019\u00e0 ta reprise.',
+    pause_how_goal: 'Objectif hebdomadaire\u00a0: une semaine qui contient un jour de pause ne compte pas dans ton objectif, ni manqu\u00e9 ni atteint.',
+    pause_how_stats: 'Statistiques\u00a0: les jours de pause et les semaines qui contiennent un jour de pause sont exclus de tes moyennes, de ta tendance et de ta pr\u00e9vision.',
+    pause_how_study: 'Tes sessions pendant la pause sont quand m\u00eame enregistr\u00e9es\u00a0: elles apparaissent dans ton historique, tes minutes du jour et les graphiques, mais ne changent ni ta s\u00e9rie ni tes statistiques.',
     pause_how_resume: 'Reprends quand tu veux\u00a0: le suivi recommence le jour m\u00eame, et tes jours de pause restent exclus.',
     pause_close: 'Fermer',
     pause_dataNote: 'Seules les dates de d\u00e9but et de fin de ta pause sont enregistr\u00e9es.',
     pause_statusOn: 'Activ\u00e9e',
     pause_statusOff: 'D\u00e9sactiv\u00e9e',
-    pause_since: 'En pause depuis le {date}\u00a0: tes s\u00e9ries et ton objectif hebdomadaire sont gel\u00e9s jusqu\u2019\u00e0 ta reprise.',
+    pause_since: 'En pause \u00e0 partir du {date}\u00a0: tes s\u00e9ries, ton objectif hebdomadaire et tes statistiques sont gel\u00e9s jusqu\u2019\u00e0 ta reprise.',
     pause_last: 'Derni\u00e8re pause\u00a0: du {start} au {end}',
     pause_lastDay: 'Derni\u00e8re pause\u00a0: le {start}',
     pause_start: 'Mettre en pause',
     pause_resume: 'Reprendre',
     pause_chip: 'En pause',
     pause_goalPaused: 'Semaine en pause',
-    pause_goalPausedMsg: 'Cette semaine contient des jours de pause\u00a0: elle ne comptera pas comme un objectif manqu\u00e9.',
+    pause_goalPausedMsg: 'Cette semaine contient des jours de pause\u00a0: elle ne comptera pas dans ton objectif, ni manqu\u00e9 ni atteint.',
     pause_dayTitle: 'en pause',
-    pause_anNote: 'Les jours de pause sans \u00e9tude ({days}) et les semaines qui contiennent un jour de pause ({weeks}) sont exclus de ces statistiques.'
+    pause_anNote: 'Les jours de pause ({days}) et les semaines qui contiennent un jour de pause ({weeks}) sont exclus de ces statistiques.'
   }
 };
 
@@ -2658,8 +2658,8 @@ function renderGoal() {
   els.goalRing.style.setProperty('--goal-progress', percent);
   els.goalProgressPercent.textContent = `${percent}%`;
   els.goalProgressLabel.textContent = `${progressMinutes} / ${goal} min`;
-  // Pause my progress: a week with paused days is not shown as "min left" (it can't be missed).
-  const pausedWeek = remaining > 0 && currentWeekTouchesPause();
+  // Pause my progress (strict freeze): a week with paused days doesn't count, missed or reached.
+  const pausedWeek = currentWeekTouchesPause();
   els.goalRemaining.textContent = pausedWeek ? t('pause_goalPaused') : remaining > 0 ? t('goal_minLeft', { n: remaining }) : t('goal_complete');
   els.goalMessage.textContent = pausedWeek ? t('pause_goalPausedMsg') : remaining > 0 ? t('goal_keepGoing') : t('goal_niceWork');
   if (els.goalMinutesInput) els.goalMinutesInput.value = goal;
@@ -2855,8 +2855,8 @@ function renderAnalytics() {
   // chart and the per-project list spanning the full width.
   const column = (...panels) => `<div class="an-col">${panels.join('')}</div>`;
   // Pause my progress: say how many days/weeks were left out (only when something was).
-  const pauseNote = r.pause && (r.pause.idleDays || r.pause.weeks)
-    ? anPanel(t('pause_eyebrow'), t('pause_heading'), anNote(t('pause_anNote', { days: r.pause.idleDays, weeks: r.pause.weeks })), 'an-wide')
+  const pauseNote = r.pause && (r.pause.days || r.pause.weeks)
+    ? anPanel(t('pause_eyebrow'), t('pause_heading'), anNote(t('pause_anNote', { days: r.pause.days, weeks: r.pause.weeks })), 'an-wide')
     : '';
   els.analyticsBody.innerHTML = [
     pauseNote,
@@ -3158,11 +3158,11 @@ function getDailyTotals(daysBack, sessions = state.sessions) {
   });
 }
 function getStreaks(sessions = state.sessions) {
-  // Pause my progress: paused days without study are skipped, so they never break a streak.
+  // Pause my progress (strict freeze): paused days are removed, so they never grow or break a streak.
   // Today with no study yet doesn't break the streak: the day isn't over, so we count up to yesterday.
   const days = getDailyTotals(365, sessions);
   if (days.length && days[days.length - 1].total === 0) days.pop();
-  const daily = days.filter((day) => day.total > 0 || !isDayPaused(day.date)).map((day) => day.total > 0 ? 1 : 0);
+  const daily = days.filter((day) => !isDayPaused(day.date)).map((day) => day.total > 0 ? 1 : 0);
   let best = 0, current = 0, running = 0;
   for (const value of daily) { running = value ? running + 1 : 0; if (running > best) best = running; }
   for (let i = daily.length - 1; i >= 0; i--) { if (daily[i]) current++; else break; }
@@ -3178,10 +3178,10 @@ function getThisWeekMinutes(sessions = state.sessions) {
 
 // --- Pause my progress (term break) ------------------------------------
 // After final exams, a student can pause their progress. While a day is paused:
-//   - a paused day WITHOUT study never breaks a streak (it is skipped),
-//   - a week that contains a paused day never counts as a missed weekly goal,
+//   - STRICT FREEZE: a paused day never grows or breaks a streak, even if you studied,
+//   - a week that contains a paused day doesn't count toward the weekly goal (missed or reached),
 //   - analytics (assets/analytics.js) leave those days/weeks out of averages.
-// Studying on a paused day still counts normally.
+// Sessions done during a pause are still saved and still show in history, today's minutes and charts.
 // Loi 25 (data minimisation): we only store the start and end DATE of each
 // pause, as local 'YYYY-MM-DD' strings in state.settings.pausePeriods:
 //   [{ start: '2026-12-18', end: null }]   end === null -> pause is still on.
@@ -3231,10 +3231,13 @@ async function togglePause() {
   if (!active) {
     const last = periods[periods.length - 1];
     // Pausing again the day after resuming simply continues the previous pause.
+    // Already studied today? The pause starts tomorrow so today's work still counts.
+    const studiedToday = state.sessions.some((session) => isToday(session.completedAt));
     if (last && last.end && last.end >= yesterday) last.end = null;
-    else periods.push({ start: today, end: null });
+    else periods.push({ start: studiedToday ? localDayKeyOffset(1) : today, end: null });
   } else {
-    // Today counts again; the pause ends yesterday. Paused and resumed the same day: nothing to keep.
+    // Today counts again; the pause ends yesterday. Paused and resumed the same day (or before a
+    // pause that starts tomorrow even began): nothing to keep.
     if (active.start >= today) periods.pop();
     else active.end = yesterday;
   }

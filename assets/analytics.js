@@ -11,11 +11,11 @@
  *    yesterday); today is still in progress and would drag the mean down.
  *  - Week-level statistics use COMPLETE weeks only, starting at the first full
  *    week after the first session, so a partial first week can't fake a trend.
- *  - "Pause my progress" (term break): a paused day WITHOUT study is removed
- *    from every day-level series (so it neither breaks a streak nor lowers an
- *    average), and a week that touches a paused day is removed from every
- *    week-level series (goal attainment, trend, forecast, planned vs actual).
- *    Study done on a paused day still counts normally.
+ *  - "Pause my progress" (term break) is a STRICT FREEZE: every paused day,
+ *    studied or not, is removed from every day-level series (so it neither
+ *    grows nor breaks a streak, and never moves an average), and a week that
+ *    touches a paused day is removed from every week-level series (goal
+ *    attainment, trend, forecast, planned vs actual).
  */
 (function (root) {
   'use strict';
@@ -213,9 +213,9 @@
     return (date) => { const k = dayKey(date); return list.some((p) => k >= p.start && k <= p.end); };
   }
 
-  // Remove paused days where nothing was studied: they neither help nor hurt.
-  function dropPausedIdleDays(daily, isPaused) {
-    return daily.filter((d) => d.minutes > 0 || !isPaused(d.date));
+  // Strict freeze: remove every paused day, even one with study, so the pause changes nothing.
+  function dropPausedDays(daily, isPaused) {
+    return daily.filter((d) => !isPaused(d.date));
   }
 
   // Remove weeks that contain at least one paused day.
@@ -378,16 +378,16 @@
     const dayMap = sessionDayMap(input.sessions || []);
     const first = firstDay(dayMap);
 
-    // Paused days without study and weeks touching a pause are left out (see pauseChecker).
+    // Paused days and weeks touching a pause are left out (see pauseChecker / dropPausedDays).
     const isPaused = pauseChecker(input.pauses, today);
     const allDaily = dailySeries(dayMap, first, yesterday);
     const allWeeks = weeklySeries(dayMap, first, today);
-    const daily = dropPausedIdleDays(allDaily, isPaused);
+    const daily = dropPausedDays(allDaily, isPaused);
     const weeks = dropPausedWeeks(allWeeks, isPaused);
     const weekMinutes = weeks.map((w) => w.minutes);
 
     const activeToday = (dayMap.get(dayKey(today)) || 0) > 0;
-    const streakDaily = dropPausedIdleDays(dailySeries(dayMap, first, activeToday ? today : yesterday), isPaused);
+    const streakDaily = dropPausedDays(dailySeries(dayMap, first, activeToday ? today : yesterday), isPaused);
 
     // Planned vs actual always looks at every sphere over the same weeks, whatever scope is selected.
     const globalFirst = input.allSessions ? firstDay(sessionDayMap(input.allSessions)) : first;
@@ -417,7 +417,7 @@
       planned,
       tasks: taskStats(input.projects || [], today),
       // How much the pause removed, so the page can say so.
-      pause: { idleDays: allDaily.length - daily.length, weeks: allWeeks.length - weeks.length }
+      pause: { days: allDaily.length - daily.length, weeks: allWeeks.length - weeks.length }
     };
   }
 
@@ -427,7 +427,7 @@
     mean, median, sd, variance, welchTTest, linearRegression, twoProportionTest,
     tTwoTailedP, zTwoTailedP, regIncBeta, streakAnalysis, forecastNextWeek, weeklySeries,
     dailySeries, sessionDayMap, taskStats, goalAttainment, weekdayProfile, dayKey, parseKey, dayDiff,
-    pauseChecker, dropPausedIdleDays, dropPausedWeeks
+    pauseChecker, dropPausedDays, dropPausedWeeks
   };
   root.CTAnalytics = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
