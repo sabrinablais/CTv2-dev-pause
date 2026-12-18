@@ -2681,7 +2681,8 @@ function renderHeatmapAndStreaks() {
 
 function renderGoal() {
   const goal = getGoalTarget(currentRoute);
-  const progressMinutes = getThisWeekMinutes(currentSphereSessions());
+  // Sessions started during a pause never count toward the weekly goal (they stay in history and charts).
+  const progressMinutes = getThisWeekMinutes(currentSphereSessions().filter((session) => !session.inPause));
   const percent = Math.min(100, Math.round((progressMinutes / goal) * 100));
   const remaining = Math.max(0, goal - progressMinutes);
   els.goalRing.style.setProperty('--goal-progress', percent);
