@@ -359,7 +359,17 @@ const I18N = {
     // "Pause my progress" (term break)
     pause_eyebrow: 'Term break',
     pause_heading: 'Pause my progress',
-    pause_intro: 'Finals over? Turn on the pause: days without studying won\u2019t break your streak, count as a missed weekly goal, or lower your stats. Any studying you do still counts.',
+    pause_open: 'Pause',
+    pause_openAria: 'Pause my progress: open the explanation',
+    pause_offDetail: 'The pause is off. Your progress is tracked as usual.',
+    pause_how_heading: 'How it works',
+    pause_how_who: 'For the term break: once your final exams are over, you can rest without losing your progress.',
+    pause_how_streak: 'Streaks: a paused day without studying is skipped, so your streak doesn\u2019t break.',
+    pause_how_goal: 'Weekly goal: a week with a paused day never counts as a missed goal.',
+    pause_how_stats: 'Stats: paused days without studying, and weeks with a paused day, are left out of your averages, trend and forecast.',
+    pause_how_study: 'Studying still counts: a session done during the pause is added as usual.',
+    pause_how_resume: 'Resume whenever you want: tracking starts again that same day, and your paused days stay left out.',
+    pause_close: 'Close',
     pause_dataNote: 'Only the start and end dates of your pause are saved.',
     pause_statusOn: 'On',
     pause_statusOff: 'Off',
@@ -368,12 +378,6 @@ const I18N = {
     pause_lastDay: 'Last pause: {start}',
     pause_start: 'Pause my progress',
     pause_resume: 'Resume',
-    pause_confirmTitle: 'Pause your progress?',
-    pause_confirmMessage: 'Starting today, days without studying won\u2019t count against you. Any studying you do still counts. You can resume whenever you want.',
-    pause_confirmOk: 'Pause',
-    pause_resumeTitle: 'Resume your progress?',
-    pause_resumeMessage: 'Tracking starts again today. Your paused days stay left out of your streaks, weekly goal and stats.',
-    pause_resumeOk: 'Resume',
     pause_chip: 'Paused',
     pause_goalPaused: 'Paused week',
     pause_goalPausedMsg: 'This week has paused days, so it won\u2019t count as a missed goal.',
@@ -728,7 +732,17 @@ const I18N = {
     // « Mettre ma progression en pause » (fin de session)
     pause_eyebrow: 'Fin de session',
     pause_heading: 'Mettre ma progression en pause',
-    pause_intro: 'Tes examens finaux sont termin\u00e9s\u00a0? Active la pause\u00a0: les jours sans \u00e9tude ne briseront pas ta s\u00e9rie, ne compteront pas comme un objectif hebdomadaire manqu\u00e9 et ne feront pas baisser tes statistiques. Tes sessions d\u2019\u00e9tude comptent quand m\u00eame.',
+    pause_open: 'Pause',
+    pause_openAria: 'Mettre ma progression en pause\u00a0: ouvrir l\u2019explication',
+    pause_offDetail: 'La pause est d\u00e9sactiv\u00e9e. Ta progression est suivie normalement.',
+    pause_how_heading: 'Comment \u00e7a marche',
+    pause_how_who: 'Pour la fin de session\u00a0: une fois tes examens finaux termin\u00e9s, tu peux te reposer sans perdre ta progression.',
+    pause_how_streak: 'S\u00e9ries\u00a0: un jour de pause sans \u00e9tude est ignor\u00e9, donc ta s\u00e9rie ne se brise pas.',
+    pause_how_goal: 'Objectif hebdomadaire\u00a0: une semaine qui contient un jour de pause ne compte jamais comme un objectif manqu\u00e9.',
+    pause_how_stats: 'Statistiques\u00a0: les jours de pause sans \u00e9tude et les semaines qui contiennent un jour de pause sont exclus de tes moyennes, de ta tendance et de ta pr\u00e9vision.',
+    pause_how_study: 'L\u2019\u00e9tude compte quand m\u00eame\u00a0: une session faite pendant la pause est ajout\u00e9e comme d\u2019habitude.',
+    pause_how_resume: 'Reprends quand tu veux\u00a0: le suivi recommence le jour m\u00eame, et tes jours de pause restent exclus.',
+    pause_close: 'Fermer',
     pause_dataNote: 'Seules les dates de d\u00e9but et de fin de ta pause sont enregistr\u00e9es.',
     pause_statusOn: 'Activ\u00e9e',
     pause_statusOff: 'D\u00e9sactiv\u00e9e',
@@ -737,12 +751,6 @@ const I18N = {
     pause_lastDay: 'Derni\u00e8re pause\u00a0: le {start}',
     pause_start: 'Mettre en pause',
     pause_resume: 'Reprendre',
-    pause_confirmTitle: 'Mettre ta progression en pause\u00a0?',
-    pause_confirmMessage: '\u00c0 partir d\u2019aujourd\u2019hui, les jours sans \u00e9tude ne compteront pas contre toi. Tes sessions d\u2019\u00e9tude comptent quand m\u00eame. Tu peux reprendre quand tu veux.',
-    pause_confirmOk: 'Mettre en pause',
-    pause_resumeTitle: 'Reprendre ta progression\u00a0?',
-    pause_resumeMessage: 'Le suivi recommence aujourd\u2019hui. Tes jours de pause restent exclus de tes s\u00e9ries, de ton objectif hebdomadaire et de tes statistiques.',
-    pause_resumeOk: 'Reprendre',
     pause_chip: 'En pause',
     pause_goalPaused: 'Semaine en pause',
     pause_goalPausedMsg: 'Cette semaine contient des jours de pause\u00a0: elle ne comptera pas comme un objectif manqu\u00e9.',
@@ -1163,7 +1171,7 @@ const els = {
   todayMinutes: document.getElementById('todayMinutes'), todaySessions: document.getElementById('todaySessions'), activeProjectMinutes: document.getElementById('activeProjectMinutes'), breakLength: document.getElementById('breakLength'), breakdownList: document.getElementById('breakdownList'),
   currentStreak: document.getElementById('currentStreak'), bestStreak: document.getElementById('bestStreak'), activeDays30: document.getElementById('activeDays30'), heatmap: document.getElementById('heatmap'),
   goalForm: document.getElementById('goalForm'), goalMinutesInput: document.getElementById('goalMinutesInput'), goalRing: document.getElementById('goalRing'), goalProgressPercent: document.getElementById('goalProgressPercent'), goalProgressLabel: document.getElementById('goalProgressLabel'), goalRemaining: document.getElementById('goalRemaining'), goalMessage: document.getElementById('goalMessage'),
-  pausePanel: document.getElementById('pausePanel'), pauseStatus: document.getElementById('pauseStatus'), pauseDetail: document.getElementById('pauseDetail'), pauseToggleBtn: document.getElementById('pauseToggleBtn'), // Pause my progress
+  pauseOpenBtn: document.getElementById('pauseOpenBtn'), pauseOpenLabel: document.getElementById('pauseOpenLabel'), pauseDialog: document.getElementById('pauseDialog'), pauseStatus: document.getElementById('pauseStatus'), pauseDetail: document.getElementById('pauseDetail'), pauseToggleBtn: document.getElementById('pauseToggleBtn'), // Pause my progress
   sessionList: document.getElementById('sessionList'), weeklyChart: document.getElementById('weeklyChart'), soundToggle: document.getElementById('soundToggle'),
   taskForm: document.getElementById('taskForm'), taskTitleInput: document.getElementById('taskTitleInput'), taskDueDateInput: document.getElementById('taskDueDateInput'), taskPriorityInput: document.getElementById('taskPriorityInput'), taskList: document.getElementById('taskList'), taskProjectMeta: document.getElementById('taskProjectMeta'), deadlineList: document.getElementById('deadlineList'),
   signInBtn: document.getElementById('signInBtn'), signOutBtn: document.getElementById('signOutBtn'), authScreen: document.getElementById('authScreen'), appShell: document.getElementById('appShell'), accountAvatar: document.getElementById('accountAvatar'), accountName: document.getElementById('accountName'), accountEmail: document.getElementById('accountEmail'), authStatus: document.getElementById('authStatus'), syncStatus: document.getElementById('syncStatus'), authQuoteText: document.getElementById('authQuoteText'),
@@ -2388,7 +2396,8 @@ els.emailSignUpBtn?.addEventListener(
     renderAll();
     await persistState();
   });
-  els.pauseToggleBtn?.addEventListener('click', togglePause); // Pause my progress / Resume
+  els.pauseOpenBtn?.addEventListener('click', openPauseDialog); // topbar "Pause" button -> explanation popup
+  els.pauseToggleBtn?.addEventListener('click', togglePause); // Pause my progress / Resume (inside the popup)
   els.goalForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     setGoalTarget(currentRoute, els.goalMinutesInput.value);
@@ -3212,19 +3221,19 @@ function currentWeekTouchesPause() {
   return false;
 }
 
+// Called by the button inside the pause popup. The popup already explains what happens,
+// so there is no extra confirmation; the popup stays open and shows the new state.
 async function togglePause() {
   const periods = getPausePeriods().map((p) => ({ ...p }));
   const today = localDayKey(new Date());
   const yesterday = localDayKeyOffset(-1);
   const active = periods.length && periods[periods.length - 1].end === null ? periods[periods.length - 1] : null;
   if (!active) {
-    if (!(await confirmAction({ title: t('pause_confirmTitle'), message: t('pause_confirmMessage'), confirmLabel: t('pause_confirmOk') }))) return;
     const last = periods[periods.length - 1];
     // Pausing again the day after resuming simply continues the previous pause.
     if (last && last.end && last.end >= yesterday) last.end = null;
     else periods.push({ start: today, end: null });
   } else {
-    if (!(await confirmAction({ title: t('pause_resumeTitle'), message: t('pause_resumeMessage'), confirmLabel: t('pause_resumeOk') }))) return;
     // Today counts again; the pause ends yesterday. Paused and resumed the same day: nothing to keep.
     if (active.start >= today) periods.pop();
     else active.end = yesterday;
@@ -3234,19 +3243,31 @@ async function togglePause() {
   await persistState();
 }
 
-// The "Pause my progress" panel on the dashboard, plus the small "Paused" chips.
+// Open the "Pause my progress" popup (explanation + Pause/Resume button).
+function openPauseDialog() {
+  if (!els.pauseDialog || typeof els.pauseDialog.showModal !== 'function' || els.pauseDialog.open) return;
+  renderPause();
+  els.pauseDialog.showModal();
+}
+
+// The topbar "Pause" button, the popup's status/dates/button, and the small "Paused" chips.
 function renderPause() {
   if (!els.pauseToggleBtn) return;
   const active = getActivePause();
   const periods = getPausePeriods();
   const last = periods[periods.length - 1];
-  els.pausePanel.classList.toggle('is-paused', Boolean(active));
+  if (els.pauseOpenBtn) {
+    els.pauseOpenBtn.classList.toggle('is-paused', Boolean(active)); // orange while the pause is on
+    els.pauseOpenBtn.setAttribute('aria-label', t('pause_openAria'));
+    els.pauseOpenLabel.textContent = active ? t('pause_chip') : t('pause_open');
+  }
+  els.pauseDialog?.classList.toggle('is-paused', Boolean(active));
   els.pauseStatus.textContent = active ? t('pause_statusOn') : t('pause_statusOff');
   els.pauseToggleBtn.textContent = active ? t('pause_resume') : t('pause_start');
   els.pauseToggleBtn.setAttribute('aria-pressed', String(Boolean(active)));
   els.pauseToggleBtn.classList.toggle('btn-primary', !active);
   els.pauseToggleBtn.classList.toggle('btn-secondary', Boolean(active));
-  let detail = t('pause_intro');
+  let detail = t('pause_offDetail');
   if (active) detail = t('pause_since', { date: formatDate(active.start) });
   else if (last) detail += ' ' + (last.start === last.end ? t('pause_lastDay', { start: formatDate(last.start) }) : t('pause_last', { start: formatDate(last.start), end: formatDate(last.end) }));
   els.pauseDetail.textContent = detail;

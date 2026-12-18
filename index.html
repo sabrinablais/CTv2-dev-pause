@@ -9,7 +9,7 @@
   <title>Cégep Tracker</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="./assets/styles.css?v=pause-4" />
   <style>
     [hidden] { display: none !important; }
     .password-field { position: relative; }
@@ -288,6 +288,11 @@
           <button class="icon-btn mobile-only" id="sidebarToggle" aria-label="Open or close sidebar" data-i18n-aria="topbar_sidebarAria">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6H20M4 12H20M4 18H20" stroke-linecap="round"/></svg>
           </button>
+          <!-- Pause my progress: opens the explanation popup (#pauseDialog), see openPauseDialog() in app.js -->
+          <button class="lang-toggle pause-open-btn" id="pauseOpenBtn" type="button" aria-haspopup="dialog" aria-label="Pause my progress: open the explanation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke-linecap="round"/></svg>
+            <span id="pauseOpenLabel">Pause</span>
+          </button>
           <button class="lang-toggle" id="langToggleBtn" type="button">FR</button>
           <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" data-i18n-aria="topbar_themeAria">
             <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -393,19 +398,6 @@
             </div>
           </div>
           <div id="breakdownList" class="breakdown-list"></div>
-        </article>
-      </section>
-
-      <!-- Pause my progress (term break): see renderPause() / togglePause() in app.js -->
-      <section class="pause-strip dash-section">
-        <article class="panel pause-panel" id="pausePanel">
-          <div class="pause-copy">
-            <p class="eyebrow" data-i18n="pause_eyebrow">Term break</p>
-            <div class="head-title"><h2 data-i18n="pause_heading">Pause my progress</h2><span class="pause-status" id="pauseStatus">Off</span></div>
-            <p class="helper-text" id="pauseDetail"></p>
-            <p class="helper-text pause-data-note" data-i18n="pause_dataNote">Only the start and end dates of your pause are saved.</p>
-          </div>
-          <button class="btn btn-primary" id="pauseToggleBtn" type="button" aria-pressed="false">Pause my progress</button>
         </article>
       </section>
 
@@ -600,10 +592,33 @@
     </form>
   </dialog>
 
+  <!-- Pause my progress (term break) popup: opened by the topbar "Pause" button -->
+  <dialog class="confirm-dialog pause-dialog" id="pauseDialog" aria-labelledby="pauseDialogTitle">
+    <form method="dialog">
+      <p class="eyebrow" data-i18n="pause_eyebrow">Term break</p>
+      <div class="pause-dialog-head"><h2 id="pauseDialogTitle" data-i18n="pause_heading">Pause my progress</h2><span class="pause-status" id="pauseStatus">Off</span></div>
+      <p class="pause-dialog-now" id="pauseDetail"></p>
+      <h3 data-i18n="pause_how_heading">How it works</h3>
+      <ul class="pause-dialog-list">
+        <li data-i18n="pause_how_who">For the term break: once your final exams are over, you can rest without losing your progress.</li>
+        <li data-i18n="pause_how_streak">Streaks: a paused day without studying is skipped, so your streak doesn’t break.</li>
+        <li data-i18n="pause_how_goal">Weekly goal: a week with a paused day never counts as a missed goal.</li>
+        <li data-i18n="pause_how_stats">Stats: paused days without studying, and weeks with a paused day, are left out of your averages, trend and forecast.</li>
+        <li data-i18n="pause_how_study">Studying still counts: a session done during the pause is added as usual.</li>
+        <li data-i18n="pause_how_resume">Resume whenever you want: tracking starts again that same day, and your paused days stay left out.</li>
+      </ul>
+      <p class="pause-data-note" data-i18n="pause_dataNote">Only the start and end dates of your pause are saved.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" type="submit" value="close" data-i18n="pause_close">Close</button>
+        <button class="btn btn-primary" id="pauseToggleBtn" type="button" aria-pressed="false">Pause my progress</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
-  <script src="./assets/analytics.js" defer></script>
-  <script src="./assets/app.js" defer></script>
+  <script src="./assets/analytics.js?v=pause-4" defer></script>
+  <script src="./assets/app.js?v=pause-4" defer></script>
 </body>
 </html>
