@@ -396,6 +396,19 @@
         </article>
       </section>
 
+      <!-- Pause my progress (term break): see renderPause() / togglePause() in app.js -->
+      <section class="pause-strip dash-section">
+        <article class="panel pause-panel" id="pausePanel">
+          <div class="pause-copy">
+            <p class="eyebrow" data-i18n="pause_eyebrow">Term break</p>
+            <div class="head-title"><h2 data-i18n="pause_heading">Pause my progress</h2><span class="pause-status" id="pauseStatus">Off</span></div>
+            <p class="helper-text" id="pauseDetail"></p>
+            <p class="helper-text pause-data-note" data-i18n="pause_dataNote">Only the start and end dates of your pause are saved.</p>
+          </div>
+          <button class="btn btn-primary" id="pauseToggleBtn" type="button" aria-pressed="false">Pause my progress</button>
+        </article>
+      </section>
+
       <section class="content-grid progress-grid dash-section">
         <article class="panel">
           <div class="section-head compact">
@@ -408,6 +421,7 @@
             <div class="stat-card accent-card">
               <span data-i18n="streak_current">Current streak</span>
               <strong id="currentStreak">0 days</strong>
+              <span class="pause-chip" data-pause-chip data-i18n="pause_chip" hidden>Paused</span>
             </div>
             <div class="stat-card">
               <span data-i18n="streak_best">Best streak</span>
@@ -444,7 +458,7 @@
               </div>
             </div>
             <div class="goal-copy">
-              <div class="goal-line"><strong id="goalRemaining">300 min left</strong></div>
+              <div class="goal-line"><strong id="goalRemaining">300 min left</strong> <span class="pause-chip" data-pause-chip data-i18n="pause_chip" hidden>Paused</span></div>
               <div class="helper-text" id="goalMessage" data-i18n="goal_keepGoing">Start a session to begin this week’s progress.</div>
             </div>
           </div>

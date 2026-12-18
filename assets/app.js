@@ -354,7 +354,30 @@ const I18N = {
     an_sub_sig: 'The gap is statistically significant ({p}).',
     an_sub_ns: 'The gap is too small to rule out chance ({p}). Add more tasks to be sure.',
     an_sub_need: 'Needs tasks both with and without subtasks.',
-    an_sub_done: '{done} of {n} done'
+    an_sub_done: '{done} of {n} done',
+    // "Pause my progress" (term break)
+    pause_eyebrow: 'Term break',
+    pause_heading: 'Pause my progress',
+    pause_intro: 'Finals over? Turn on the pause: days without studying won\u2019t break your streak, count as a missed weekly goal, or lower your stats. Any studying you do still counts.',
+    pause_dataNote: 'Only the start and end dates of your pause are saved.',
+    pause_statusOn: 'On',
+    pause_statusOff: 'Off',
+    pause_since: 'Paused since {date}: your streaks and weekly goal are on hold until you resume.',
+    pause_last: 'Last pause: {start} to {end}',
+    pause_lastDay: 'Last pause: {start}',
+    pause_start: 'Pause my progress',
+    pause_resume: 'Resume',
+    pause_confirmTitle: 'Pause your progress?',
+    pause_confirmMessage: 'Starting today, days without studying won\u2019t count against you. Any studying you do still counts. You can resume whenever you want.',
+    pause_confirmOk: 'Pause',
+    pause_resumeTitle: 'Resume your progress?',
+    pause_resumeMessage: 'Tracking starts again today. Your paused days stay left out of your streaks, weekly goal and stats.',
+    pause_resumeOk: 'Resume',
+    pause_chip: 'Paused',
+    pause_goalPaused: 'Paused week',
+    pause_goalPausedMsg: 'This week has paused days, so it won\u2019t count as a missed goal.',
+    pause_dayTitle: 'paused',
+    pause_anNote: 'Paused days without studying ({days}) and weeks that include a paused day ({weeks}) are left out of these statistics.'
   },
   fr: {
     skipToContent: 'Passer au contenu',
@@ -699,7 +722,30 @@ const I18N = {
     an_sub_sig: 'L’écart est statistiquement significatif ({p}).',
     an_sub_ns: 'L’écart est trop petit pour exclure le hasard ({p}). Ajoute plus de tâches pour en être sûr.',
     an_sub_need: 'Il faut des tâches avec et sans sous-tâches.',
-    an_sub_done: '{done} sur {n} terminées'
+    an_sub_done: '{done} sur {n} terminées',
+    // « Mettre ma progression en pause » (fin de session)
+    pause_eyebrow: 'Fin de session',
+    pause_heading: 'Mettre ma progression en pause',
+    pause_intro: 'Tes examens finaux sont termin\u00e9s\u00a0? Active la pause\u00a0: les jours sans \u00e9tude ne briseront pas ta s\u00e9rie, ne compteront pas comme un objectif hebdomadaire manqu\u00e9 et ne feront pas baisser tes statistiques. Tes sessions d\u2019\u00e9tude comptent quand m\u00eame.',
+    pause_dataNote: 'Seules les dates de d\u00e9but et de fin de ta pause sont enregistr\u00e9es.',
+    pause_statusOn: 'Activ\u00e9e',
+    pause_statusOff: 'D\u00e9sactiv\u00e9e',
+    pause_since: 'En pause depuis le {date}\u00a0: tes s\u00e9ries et ton objectif hebdomadaire sont gel\u00e9s jusqu\u2019\u00e0 ta reprise.',
+    pause_last: 'Derni\u00e8re pause\u00a0: du {start} au {end}',
+    pause_lastDay: 'Derni\u00e8re pause\u00a0: le {start}',
+    pause_start: 'Mettre en pause',
+    pause_resume: 'Reprendre',
+    pause_confirmTitle: 'Mettre ta progression en pause\u00a0?',
+    pause_confirmMessage: '\u00c0 partir d\u2019aujourd\u2019hui, les jours sans \u00e9tude ne compteront pas contre toi. Tes sessions d\u2019\u00e9tude comptent quand m\u00eame. Tu peux reprendre quand tu veux.',
+    pause_confirmOk: 'Mettre en pause',
+    pause_resumeTitle: 'Reprendre ta progression\u00a0?',
+    pause_resumeMessage: 'Le suivi recommence aujourd\u2019hui. Tes jours de pause restent exclus de tes s\u00e9ries, de ton objectif hebdomadaire et de tes statistiques.',
+    pause_resumeOk: 'Reprendre',
+    pause_chip: 'En pause',
+    pause_goalPaused: 'Semaine en pause',
+    pause_goalPausedMsg: 'Cette semaine contient des jours de pause\u00a0: elle ne comptera pas comme un objectif manqu\u00e9.',
+    pause_dayTitle: 'en pause',
+    pause_anNote: 'Les jours de pause sans \u00e9tude ({days}) et les semaines qui contiennent un jour de pause ({weeks}) sont exclus de ces statistiques.'
   }
 };
 
@@ -1076,6 +1122,7 @@ function createDefaultState() {
       schemaVersion: 3,
       weeklyGoalMinutes: 300,
       sphereGoals: { ...DEFAULT_SPHERE_GOALS },
+      pausePeriods: [], // "Pause my progress": [{ start, end }] dates only (see sanitizePausePeriods)
       lastBackupAt: null,
       activeTab: 'timer',
       language: getInitialLanguage()
@@ -1114,6 +1161,7 @@ const els = {
   todayMinutes: document.getElementById('todayMinutes'), todaySessions: document.getElementById('todaySessions'), activeProjectMinutes: document.getElementById('activeProjectMinutes'), breakLength: document.getElementById('breakLength'), breakdownList: document.getElementById('breakdownList'),
   currentStreak: document.getElementById('currentStreak'), bestStreak: document.getElementById('bestStreak'), activeDays30: document.getElementById('activeDays30'), heatmap: document.getElementById('heatmap'),
   goalForm: document.getElementById('goalForm'), goalMinutesInput: document.getElementById('goalMinutesInput'), goalRing: document.getElementById('goalRing'), goalProgressPercent: document.getElementById('goalProgressPercent'), goalProgressLabel: document.getElementById('goalProgressLabel'), goalRemaining: document.getElementById('goalRemaining'), goalMessage: document.getElementById('goalMessage'),
+  pausePanel: document.getElementById('pausePanel'), pauseStatus: document.getElementById('pauseStatus'), pauseDetail: document.getElementById('pauseDetail'), pauseToggleBtn: document.getElementById('pauseToggleBtn'), // Pause my progress
   sessionList: document.getElementById('sessionList'), weeklyChart: document.getElementById('weeklyChart'), soundToggle: document.getElementById('soundToggle'),
   taskForm: document.getElementById('taskForm'), taskTitleInput: document.getElementById('taskTitleInput'), taskDueDateInput: document.getElementById('taskDueDateInput'), taskPriorityInput: document.getElementById('taskPriorityInput'), taskList: document.getElementById('taskList'), taskProjectMeta: document.getElementById('taskProjectMeta'), deadlineList: document.getElementById('deadlineList'),
   signInBtn: document.getElementById('signInBtn'), signOutBtn: document.getElementById('signOutBtn'), authScreen: document.getElementById('authScreen'), appShell: document.getElementById('appShell'), accountAvatar: document.getElementById('accountAvatar'), accountName: document.getElementById('accountName'), accountEmail: document.getElementById('accountEmail'), authStatus: document.getElementById('authStatus'), syncStatus: document.getElementById('syncStatus'), authQuoteText: document.getElementById('authQuoteText'),
@@ -2338,6 +2386,7 @@ els.emailSignUpBtn?.addEventListener(
     renderAll();
     await persistState();
   });
+  els.pauseToggleBtn?.addEventListener('click', togglePause); // Pause my progress / Resume
   els.goalForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     setGoalTarget(currentRoute, els.goalMinutesInput.value);
@@ -2443,6 +2492,7 @@ function buildSanitizedState(parsed) {
   if (!Number.isFinite(Number(next.settings.weeklyGoalMinutes))) next.settings.weeklyGoalMinutes = 300;
   next.settings.sphereGoals = { ...DEFAULT_SPHERE_GOALS, ...(next.settings.sphereGoals || {}) };
   PROJECT_CATEGORIES.forEach((cat) => { if (!Number.isFinite(Number(next.settings.sphereGoals[cat]))) next.settings.sphereGoals[cat] = DEFAULT_SPHERE_GOALS[cat]; });
+  next.settings.pausePeriods = sanitizePausePeriods(next.settings.pausePeriods); // keep start/end dates only
   next.settings.schemaVersion = 3;
   return next;
 }
@@ -2474,7 +2524,7 @@ function setTimerSettings(focusMinutes, breakMinutes) {
 }
 
 function renderAll() {
-  renderProjects(); renderTimer(); renderStats(); renderHeatmapAndStreaks(); renderGoal(); renderTasks(); renderDeadlines(); renderSessions(); renderWeeklyChart(); renderAnalytics();
+  renderProjects(); renderTimer(); renderStats(); renderPause(); renderHeatmapAndStreaks(); renderGoal(); renderTasks(); renderDeadlines(); renderSessions(); renderWeeklyChart(); renderAnalytics();
   if (els.soundToggle) els.soundToggle.checked = state.settings.soundEnabled !== false;
 }
 
@@ -2584,7 +2634,8 @@ function renderHeatmapAndStreaks() {
   els.activeDays30.textContent = t('streak_active', { n: activeDays });
   els.heatmap.innerHTML = daily.map(({ date, total }) => {
     const level = total === 0 ? 0 : total < max * 0.25 ? 1 : total < max * 0.5 ? 2 : total < max * 0.75 ? 3 : 4;
-    return `<div class="heatmap-cell heatmap-level-${level}" title="${formatDateISO(date)} · ${total} minutes"><span>${date.getDate()}</span></div>`;
+    const paused = isDayPaused(date); // striped tile for paused days
+    return `<div class="heatmap-cell heatmap-level-${level}${paused ? ' is-paused' : ''}" title="${formatDateISO(date)} · ${total} minutes${paused ? ` · ${t('pause_dayTitle')}` : ''}"><span>${date.getDate()}</span></div>`;
   }).join('');
 }
 
@@ -2596,8 +2647,10 @@ function renderGoal() {
   els.goalRing.style.setProperty('--goal-progress', percent);
   els.goalProgressPercent.textContent = `${percent}%`;
   els.goalProgressLabel.textContent = `${progressMinutes} / ${goal} min`;
-  els.goalRemaining.textContent = remaining > 0 ? t('goal_minLeft', { n: remaining }) : t('goal_complete');
-  els.goalMessage.textContent = remaining > 0 ? t('goal_keepGoing') : t('goal_niceWork');
+  // Pause my progress: a week with paused days is not shown as "min left" (it can't be missed).
+  const pausedWeek = remaining > 0 && currentWeekTouchesPause();
+  els.goalRemaining.textContent = pausedWeek ? t('pause_goalPaused') : remaining > 0 ? t('goal_minLeft', { n: remaining }) : t('goal_complete');
+  els.goalMessage.textContent = pausedWeek ? t('pause_goalPausedMsg') : remaining > 0 ? t('goal_keepGoing') : t('goal_niceWork');
   if (els.goalMinutesInput) els.goalMinutesInput.value = goal;
 }
 
@@ -2739,7 +2792,7 @@ function renderWeeklyChart() {
   const days = Array.from({ length: 7 }, (_, offset) => { const date = new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate() - (6 - offset)); return date; });
   const totals = days.map((date) => ({ date, total: sessions.filter((session) => sameDay(new Date(session.completedAt), date)).reduce((sum, session) => sum + session.minutes, 0) }));
   const max = Math.max(...totals.map((item) => item.total), 1);
-  els.weeklyChart.innerHTML = totals.map(({ date, total }) => `<div class="day-column"><div class="day-minutes">${total}m</div><div class="day-bar-wrap"><div class="day-bar" style="height:${Math.max(8, (total / max) * 180)}px;"></div></div><div class="day-label">${date.toLocaleDateString(currentLocale(), { weekday: 'short' })}</div></div>`).join('');
+  els.weeklyChart.innerHTML = totals.map(({ date, total }) => `<div class="day-column${isDayPaused(date) ? ' is-paused' : ''}"${isDayPaused(date) ? ` title="${t('pause_dayTitle')}"` : ''}><div class="day-minutes">${total}m</div><div class="day-bar-wrap"><div class="day-bar" style="height:${Math.max(8, (total / max) * 180)}px;"></div></div><div class="day-label">${date.toLocaleDateString(currentLocale(), { weekday: 'short' })}</div></div>`).join('');
 }
 
 // --- Analytics page ----------------------------------------------------
@@ -2782,6 +2835,7 @@ function renderAnalytics() {
   const { projects, sessions, goal } = analyticsScopeData();
   const r = window.CTAnalytics.compute({
     sessions, projects, goal, allSessions: state.sessions,
+    pauses: getPausePeriods(), // Pause my progress: paused days/weeks are left out
     sphereData: PROJECT_CATEGORIES.map((sphere) => ({ sphere, goal: getGoalTarget(sphere), sessions: sphereSessions(sphere) }))
   });
   if (!r.hasData && !r.tasks.totalTasks) { els.analyticsBody.innerHTML = `<div class="an-wide">${anEmpty(t('an_noData'))}</div>`; return; }
@@ -2789,7 +2843,12 @@ function renderAnalytics() {
   // Two balanced columns per block (so short panels never leave gaps), with the
   // chart and the per-project list spanning the full width.
   const column = (...panels) => `<div class="an-col">${panels.join('')}</div>`;
+  // Pause my progress: say how many days/weeks were left out (only when something was).
+  const pauseNote = r.pause && (r.pause.idleDays || r.pause.weeks)
+    ? anPanel(t('pause_eyebrow'), t('pause_heading'), anNote(t('pause_anNote', { days: r.pause.idleDays, weeks: r.pause.weeks })), 'an-wide')
+    : '';
   els.analyticsBody.innerHTML = [
+    pauseNote,
     column(anDailyPanel(r), anWeekendPanel(r)), column(anWeekdayPanel(r), anGoalPanel(r, goal)),
     anTrendPanel(r, goal),
     column(anForecastPanel(r, goal), anStreakPanel(r)), column(anPlanPanel(r), anLatePanel(r), anSubtaskPanel(r)),
@@ -3088,7 +3147,11 @@ function getDailyTotals(daysBack, sessions = state.sessions) {
   });
 }
 function getStreaks(sessions = state.sessions) {
-  const daily = getDailyTotals(365, sessions).map((day) => day.total > 0 ? 1 : 0);
+  // Pause my progress: paused days without study are skipped, so they never break a streak.
+  // Today with no study yet doesn't break the streak: the day isn't over, so we count up to yesterday.
+  const days = getDailyTotals(365, sessions);
+  if (days.length && days[days.length - 1].total === 0) days.pop();
+  const daily = days.filter((day) => day.total > 0 || !isDayPaused(day.date)).map((day) => day.total > 0 ? 1 : 0);
   let best = 0, current = 0, running = 0;
   for (const value of daily) { running = value ? running + 1 : 0; if (running > best) best = running; }
   for (let i = daily.length - 1; i >= 0; i--) { if (daily[i]) current++; else break; }
@@ -3100,6 +3163,92 @@ function getThisWeekMinutes(sessions = state.sessions) {
   const diffToMonday = (day + 6) % 7;
   const monday = new Date(now); monday.setHours(0,0,0,0); monday.setDate(now.getDate() - diffToMonday);
   return sessions.filter((session) => new Date(session.completedAt) >= monday).reduce((sum, session) => sum + session.minutes, 0);
+}
+
+// --- Pause my progress (term break) ------------------------------------
+// After final exams, a student can pause their progress. While a day is paused:
+//   - a paused day WITHOUT study never breaks a streak (it is skipped),
+//   - a week that contains a paused day never counts as a missed weekly goal,
+//   - analytics (assets/analytics.js) leave those days/weeks out of averages.
+// Studying on a paused day still counts normally.
+// Loi 25 (data minimisation): we only store the start and end DATE of each
+// pause, as local 'YYYY-MM-DD' strings in state.settings.pausePeriods:
+//   [{ start: '2026-12-18', end: null }]   end === null -> pause is still on.
+// Past pauses are kept (dates only) so streaks/stats stay the same after resuming.
+const PAUSE_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_PAUSE_PERIODS = 50; // safety cap so the list can't grow forever
+
+// Local calendar day as 'YYYY-MM-DD' (formatDateISO uses UTC, which can be the wrong day in Quebec evenings).
+function localDayKey(date) {
+  const d = new Date(date);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function localDayKeyOffset(days) { const d = new Date(); d.setDate(d.getDate() + days); return localDayKey(d); }
+
+// Keep only well-formed periods (start/end dates, nothing else), oldest first.
+function sanitizePausePeriods(raw) {
+  if (!Array.isArray(raw)) return [];
+  const list = raw
+    .filter((p) => p && PAUSE_DAY_RE.test(p.start) && (p.end == null || (PAUSE_DAY_RE.test(p.end) && p.end >= p.start)))
+    .map((p) => ({ start: p.start, end: p.end == null ? null : p.end }))
+    .sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+  // Only the last period may still be open; close any other at its own start day.
+  list.forEach((p, i) => { if (p.end === null && i < list.length - 1) p.end = p.start; });
+  return list.slice(-MAX_PAUSE_PERIODS);
+}
+function getPausePeriods() { return Array.isArray(state.settings.pausePeriods) ? state.settings.pausePeriods : []; }
+function getActivePause() { const list = getPausePeriods(); const last = list[list.length - 1]; return last && last.end === null ? last : null; }
+function isDayPaused(date) {
+  const key = localDayKey(date), today = localDayKey(new Date());
+  return getPausePeriods().some((p) => key >= p.start && key <= (p.end || today));
+}
+// True if any day from this Monday up to today is paused (same week as getThisWeekMinutes).
+function currentWeekTouchesPause() {
+  const day = new Date(); day.setHours(0, 0, 0, 0);
+  const daysSinceMonday = (day.getDay() + 6) % 7;
+  for (let i = 0; i <= daysSinceMonday; i++) { const d = new Date(day); d.setDate(day.getDate() - i); if (isDayPaused(d)) return true; }
+  return false;
+}
+
+async function togglePause() {
+  const periods = getPausePeriods().map((p) => ({ ...p }));
+  const today = localDayKey(new Date());
+  const yesterday = localDayKeyOffset(-1);
+  const active = periods.length && periods[periods.length - 1].end === null ? periods[periods.length - 1] : null;
+  if (!active) {
+    if (!(await confirmAction({ title: t('pause_confirmTitle'), message: t('pause_confirmMessage'), confirmLabel: t('pause_confirmOk') }))) return;
+    const last = periods[periods.length - 1];
+    // Pausing again the day after resuming simply continues the previous pause.
+    if (last && last.end && last.end >= yesterday) last.end = null;
+    else periods.push({ start: today, end: null });
+  } else {
+    if (!(await confirmAction({ title: t('pause_resumeTitle'), message: t('pause_resumeMessage'), confirmLabel: t('pause_resumeOk') }))) return;
+    // Today counts again; the pause ends yesterday. Paused and resumed the same day: nothing to keep.
+    if (active.start >= today) periods.pop();
+    else active.end = yesterday;
+  }
+  state.settings.pausePeriods = sanitizePausePeriods(periods);
+  renderAll();
+  await persistState();
+}
+
+// The "Pause my progress" panel on the dashboard, plus the small "Paused" chips.
+function renderPause() {
+  if (!els.pauseToggleBtn) return;
+  const active = getActivePause();
+  const periods = getPausePeriods();
+  const last = periods[periods.length - 1];
+  els.pausePanel.classList.toggle('is-paused', Boolean(active));
+  els.pauseStatus.textContent = active ? t('pause_statusOn') : t('pause_statusOff');
+  els.pauseToggleBtn.textContent = active ? t('pause_resume') : t('pause_start');
+  els.pauseToggleBtn.setAttribute('aria-pressed', String(Boolean(active)));
+  els.pauseToggleBtn.classList.toggle('btn-primary', !active);
+  els.pauseToggleBtn.classList.toggle('btn-secondary', Boolean(active));
+  let detail = t('pause_intro');
+  if (active) detail = t('pause_since', { date: formatDate(active.start) });
+  else if (last) detail += ' ' + (last.start === last.end ? t('pause_lastDay', { start: formatDate(last.start) }) : t('pause_last', { start: formatDate(last.start), end: formatDate(last.end) }));
+  els.pauseDetail.textContent = detail;
+  document.querySelectorAll('[data-pause-chip]').forEach((chip) => { chip.hidden = !active; });
 }
 function ensureAudioContext() { if (!audioContext) { const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; audioContext = new Ctx(); } if (audioContext && audioContext.state === 'suspended') audioContext.resume(); }
 function playAlarm() { if (!state.settings.soundEnabled) return; try { ensureAudioContext(); if (!audioContext) return; const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain(); oscillator.type = 'square'; oscillator.frequency.value = 880; gain.gain.value = 0.3; oscillator.connect(gain); gain.connect(audioContext.destination); const now = audioContext.currentTime; oscillator.start(now); oscillator.stop(now + 0.4); } catch (e) { console.warn('Could not play alarm sound', e); } }
