@@ -370,6 +370,13 @@ const I18N = {
     pause_how_study: 'Sessions during the pause are still saved: they show in your history, today\u2019s minutes and the charts, but they don\u2019t change your streak or stats.',
     pause_how_resume: 'Resume whenever you want: tracking starts again that same day, and your paused days stay left out.',
     pause_close: 'Close',
+    // Warning when a new study session starts during the pause
+    pauseStart_eyebrow: 'Pause is on',
+    pauseStart_title: 'Your progress is paused',
+    pauseStart_message: 'This session will be saved in your history, but it won\u2019t count toward your streak, weekly goal or stats while the pause is on.',
+    pauseStart_start: 'Start anyway',
+    pauseStart_resume: 'Resume progress and start',
+    pauseStart_cancel: 'Cancel',
     pause_dataNote: 'Only the start and end dates of your pause are saved.',
     pause_statusOn: 'On',
     pause_statusOff: 'Off',
@@ -743,6 +750,13 @@ const I18N = {
     pause_how_study: 'Tes sessions pendant la pause sont quand m\u00eame enregistr\u00e9es\u00a0: elles apparaissent dans ton historique, tes minutes du jour et les graphiques, mais ne changent ni ta s\u00e9rie ni tes statistiques.',
     pause_how_resume: 'Reprends quand tu veux\u00a0: le suivi recommence le jour m\u00eame, et tes jours de pause restent exclus.',
     pause_close: 'Fermer',
+    // Avertissement quand une nouvelle session d'étude commence pendant la pause
+    pauseStart_eyebrow: 'Pause activ\u00e9e',
+    pauseStart_title: 'Ta progression est en pause',
+    pauseStart_message: 'Cette session sera enregistr\u00e9e dans ton historique, mais elle ne comptera pas dans ta s\u00e9rie, ton objectif hebdomadaire ni tes statistiques tant que la pause est activ\u00e9e.',
+    pauseStart_start: 'Commencer quand m\u00eame',
+    pauseStart_resume: 'Reprendre ma progression et commencer',
+    pauseStart_cancel: 'Annuler',
     pause_dataNote: 'Seules les dates de d\u00e9but et de fin de ta pause sont enregistr\u00e9es.',
     pause_statusOn: 'Activ\u00e9e',
     pause_statusOff: 'D\u00e9sactiv\u00e9e',
@@ -1171,6 +1185,7 @@ const els = {
   todayMinutes: document.getElementById('todayMinutes'), todaySessions: document.getElementById('todaySessions'), activeProjectMinutes: document.getElementById('activeProjectMinutes'), breakLength: document.getElementById('breakLength'), breakdownList: document.getElementById('breakdownList'),
   currentStreak: document.getElementById('currentStreak'), bestStreak: document.getElementById('bestStreak'), activeDays30: document.getElementById('activeDays30'), heatmap: document.getElementById('heatmap'),
   goalForm: document.getElementById('goalForm'), goalMinutesInput: document.getElementById('goalMinutesInput'), goalRing: document.getElementById('goalRing'), goalProgressPercent: document.getElementById('goalProgressPercent'), goalProgressLabel: document.getElementById('goalProgressLabel'), goalRemaining: document.getElementById('goalRemaining'), goalMessage: document.getElementById('goalMessage'),
+  pauseStartDialog: document.getElementById('pauseStartDialog'), // warning when a session starts during the pause
   pauseOpenBtn: document.getElementById('pauseOpenBtn'), pauseOpenLabel: document.getElementById('pauseOpenLabel'), pauseDialog: document.getElementById('pauseDialog'), pauseStatus: document.getElementById('pauseStatus'), pauseDetail: document.getElementById('pauseDetail'), pauseToggleBtn: document.getElementById('pauseToggleBtn'), // Pause my progress
   sessionList: document.getElementById('sessionList'), weeklyChart: document.getElementById('weeklyChart'), soundToggle: document.getElementById('soundToggle'),
   taskForm: document.getElementById('taskForm'), taskTitleInput: document.getElementById('taskTitleInput'), taskDueDateInput: document.getElementById('taskDueDateInput'), taskPriorityInput: document.getElementById('taskPriorityInput'), taskList: document.getElementById('taskList'), taskProjectMeta: document.getElementById('taskProjectMeta'), deadlineList: document.getElementById('deadlineList'),
@@ -2408,6 +2423,15 @@ els.emailSignUpBtn?.addEventListener(
     if (!state.timer.isBreak && !getActiveProject()) return alert(t('alert_selectProjectFirst'));
     if (state.timer.isRunning) stopRunningTimer();
     else {
+      // Pause my progress: before a NEW focus session (not a resumed one, not a break) on a paused day,
+      // warn that it won't count, and offer to resume progress first.
+      if (!state.timer.isBreak && !isSessionInProgress() && isDayPaused(new Date())) {
+        const choice = await askPausedSessionStart();
+        if (choice === 'cancel') return;
+        // Ends the pause yesterday so today counts. togglePause updates the state right away (before its
+        // first await), so the timer can start now; the persistState() below saves both changes.
+        if (choice === 'resume' && getActivePause()) togglePause().catch((error) => console.error('Resume failed:', error));
+      }
       ensureAudioContext();
       state.timer.isRunning = true;
       state.timer.startedAt = Date.now();
@@ -3244,6 +3268,27 @@ async function togglePause() {
   state.settings.pausePeriods = sanitizePausePeriods(periods);
   renderAll();
   await persistState();
+}
+
+// Warning popup shown when a new study session starts while today is paused.
+// Resolves to 'start' (start anyway), 'resume' (resume progress, then start) or 'cancel' (Esc counts as cancel).
+function askPausedSessionStart() {
+  const dialog = els.pauseStartDialog;
+  if (!dialog || typeof dialog.showModal !== 'function') {
+    return Promise.resolve(window.confirm(`${t('pauseStart_title')}\n\n${t('pauseStart_message')}`) ? 'start' : 'cancel');
+  }
+  if (dialog.open) return Promise.resolve('cancel');
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (value) => { if (done) return; done = true; dialog.removeEventListener('click', onClick); resolve(value); };
+    // Answer as soon as a button is clicked (the dialog's 'close' event can arrive a bit later),
+    // so the timer starts right away; Esc still closes the dialog and counts as 'cancel'.
+    const onClick = (event) => { const button = event.target.closest('button[value]'); if (button) finish(button.value); };
+    dialog.returnValue = '';
+    dialog.addEventListener('click', onClick);
+    dialog.addEventListener('close', () => finish(dialog.returnValue || 'cancel'), { once: true });
+    dialog.showModal();
+  });
 }
 
 // Open the "Pause my progress" popup (explanation + Pause/Resume button).

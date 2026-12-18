@@ -9,7 +9,7 @@
   <title>Cégep Tracker</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/styles.css?v=pause-5" />
+  <link rel="stylesheet" href="./assets/styles.css?v=pause-9" />
   <style>
     [hidden] { display: none !important; }
     .password-field { position: relative; }
@@ -615,10 +615,24 @@
     </form>
   </dialog>
 
+  <!-- Pause my progress: warning when a new study session starts during the pause (askPausedSessionStart in app.js) -->
+  <dialog class="confirm-dialog pause-start-dialog" id="pauseStartDialog" aria-labelledby="pauseStartTitle" aria-describedby="pauseStartMessage">
+    <form method="dialog">
+      <p class="eyebrow pause-warn-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke-linecap="round"/></svg><span data-i18n="pauseStart_eyebrow">Pause is on</span></p>
+      <h2 id="pauseStartTitle" data-i18n="pauseStart_title">Your progress is paused</h2>
+      <p id="pauseStartMessage" data-i18n="pauseStart_message">This session will be saved in your history, but it won’t count toward your streak, weekly goal or stats while the pause is on.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" type="submit" value="cancel" data-i18n="pauseStart_cancel">Cancel</button>
+        <button class="btn btn-secondary" type="submit" value="resume" data-i18n="pauseStart_resume">Resume progress and start</button>
+        <button class="btn btn-primary" type="submit" value="start" data-i18n="pauseStart_start" autofocus>Start anyway</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
-  <script src="./assets/analytics.js?v=pause-5" defer></script>
-  <script src="./assets/app.js?v=pause-5" defer></script>
+  <script src="./assets/analytics.js?v=pause-9" defer></script>
+  <script src="./assets/app.js?v=pause-9" defer></script>
 </body>
 </html>
