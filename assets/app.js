@@ -183,6 +183,7 @@ const I18N = {
     streak_days: '{n} day',
     streak_days_plural: '{n} days',
     heatmap_helper: 'Each square represents one of the last 30 days. Darker tiles mean more focused minutes.',
+    heatmap_helper_dark: 'Each square represents one of the last 30 days. Lighter tiles mean more focused minutes.', // dark theme: more study = lighter tile
     goal_eyebrow: 'Weekly goal',
     goal_heading: 'Set a target',
     goal_targetLabel: 'Target minutes / week',
@@ -551,6 +552,7 @@ const I18N = {
     streak_days: '{n} jour',
     streak_days_plural: '{n} jours',
     heatmap_helper: 'Chaque case représente un jour des 30 derniers jours. Plus la case est foncée, plus tu as étudié.',
+    heatmap_helper_dark: 'Chaque case représente un jour des 30 derniers jours. Plus la case est pâle, plus tu as étudié.', // thème foncé : plus d’étude = case plus pâle
     goal_eyebrow: 'Objectif hebdomadaire',
     goal_heading: 'Fixe un objectif',
     goal_targetLabel: 'Minutes cibles / semaine',
@@ -3252,7 +3254,15 @@ function renderPause() {
 }
 function ensureAudioContext() { if (!audioContext) { const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; audioContext = new Ctx(); } if (audioContext && audioContext.state === 'suspended') audioContext.resume(); }
 function playAlarm() { if (!state.settings.soundEnabled) return; try { ensureAudioContext(); if (!audioContext) return; const oscillator = audioContext.createOscillator(); const gain = audioContext.createGain(); oscillator.type = 'square'; oscillator.frequency.value = 880; gain.gain.value = 0.3; oscillator.connect(gain); gain.connect(audioContext.destination); const now = audioContext.currentTime; oscillator.start(now); oscillator.stop(now + 0.4); } catch (e) { console.warn('Could not play alarm sound', e); } }
-function applyTheme() { let theme = state.settings.theme; if (theme === 'system') theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', theme); els.themeToggle.setAttribute('aria-label', `Theme: ${state.settings.theme}`); els.themeIcon.innerHTML = theme === 'dark' ? '<path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/><circle cx="12" cy="12" r="4"></circle>' : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'; }
+function applyTheme() { let theme = state.settings.theme; if (theme === 'system') theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', theme); syncHeatmapHelper(theme); els.themeToggle.setAttribute('aria-label', `Theme: ${state.settings.theme}`); els.themeIcon.innerHTML = theme === 'dark' ? '<path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/><circle cx="12" cy="12" r="4"></circle>' : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'; }
+// Heatmap caption: in the light theme busy days are DARKER tiles, in the dark theme they are LIGHTER.
+// Switching the data-i18n key keeps the right sentence when the language changes too.
+function syncHeatmapHelper(theme) {
+  const helper = document.getElementById('heatmapHelper');
+  if (!helper) return;
+  helper.setAttribute('data-i18n', theme === 'dark' ? 'heatmap_helper_dark' : 'heatmap_helper');
+  helper.textContent = t(helper.getAttribute('data-i18n'));
+}
 function exportBackup() { state.settings.lastBackupAt = new Date().toISOString(); const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'study-focus-backup.json'; a.click(); URL.revokeObjectURL(url); }
 async function hydrateState() {
   // Start with a clean in-memory state.
